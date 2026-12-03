@@ -135,7 +135,8 @@ class KwtSmsApi(SmsApiBase):
                 return {
                     'code': 'ERR_NO_BALANCE',
                     'description': (
-                        'Insufficient SMS balance (%d credits). '
+                        # 2026-12-03 21:59 +03: %s, balance may be decimal (#2172)
+                        'Insufficient SMS balance (%s credits). '
                         'Recharge at kwtsms.com'
                     ) % balance,
                 }
@@ -699,7 +700,8 @@ class KwtSmsApi(SmsApiBase):
         if balance_after is not None:
             try:
                 config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
-                config.write({'balance_available': int(balance_after)})
+                # 2026-12-03 21:59 +03: float, decimal credits (#2172)
+                config.write({'balance_available': float(balance_after)})
             except Exception as e:
                 _logger.warning('kwtSMS: Could not update balance: %s', e)
 
