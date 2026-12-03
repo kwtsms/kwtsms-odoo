@@ -8,6 +8,10 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+### Fixed
+
+- Decimal credit values from the kwtSMS API are kept (balance, credits charged, SMS log); before, a balance of 0.5 read as 0 and stopped sending. Upgrade the module to update the columns.
+
 ## [0.4.2] - 2026-11-18
 
 ### Fixed
