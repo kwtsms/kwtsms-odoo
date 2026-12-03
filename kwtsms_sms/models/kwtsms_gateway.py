@@ -44,12 +44,15 @@ class KwtSmsGatewayConfig(models.Model):
         string='Coverage Data (JSON)',
         default='[]',
     )
-    balance_available = fields.Integer(
+    # 2026-12-03 21:59 +03: Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending (#2172)
+    balance_available = fields.Float(
         string='Available Balance',
+        digits=(12, 2),
         default=0,
     )
-    balance_purchased = fields.Integer(
+    balance_purchased = fields.Float(
         string='Purchased Balance',
+        digits=(12, 2),
         default=0,
     )
     last_verified = fields.Datetime(
