@@ -10,6 +10,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ### Fixed
 - Arabic: Sender ID now reads "اسم المرسل", the wording used in the kwtSMS account.
+- Decimal credit values from the kwtSMS API are kept (balance, credits charged, SMS log); before, a balance of 0.5 read as 0 and stopped sending. Upgrade the module to update the columns.
 
 ### Added
 - Odoo 17.0 branch (17.0.4.0.0), ported from 19.0. Fixes a fresh-install failure caused by the data file order.
