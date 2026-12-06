@@ -8,6 +8,9 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+### Changed
+- The dashboard, gateway and help pages now follow Odoo's light and dark mode; the light look is unchanged.
+
 ## [0.4.2] - 2026-11-18
 
 ### Fixed
