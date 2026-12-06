@@ -19,6 +19,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 - Odoo 20.0 branch (20.0.4.0.0), ported from 19.0. Fixes a fresh-install failure caused by the data file order.
 
 ### Changed
+- The dashboard, gateway and help pages now follow Odoo's light and dark mode; the light look is unchanged.
 - Phone examples show 965XXXXXXXX.
 - Clearer help on test mode.
 
