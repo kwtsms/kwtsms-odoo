@@ -1,13 +1,14 @@
+# 2026-12-08 12:21 +03: regenerated from this Odoo version; the old template had stale references, so Odoo dropped the new Arabic strings and the whole Settings page translation; #2258
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* kwtsms_sms
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260305\n"
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-16 15:02+0000\n"
-"PO-Revision-Date: 2026-03-16 15:02+0000\n"
+"POT-Creation-Date: 2026-12-08 09:21+0000\n"
+"PO-Revision-Date: 2026-12-08 09:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -34,6 +35,11 @@ msgid "%d number(s) skipped: %s"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__cfg_otp_mode__2fa
+msgid "2FA"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
 msgid ""
 "965XXXXXXXX, 965XXXXXXXX\n"
@@ -41,58 +47,22 @@ msgid ""
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{amount_paid}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{amount}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{company_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{customer_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{invoice_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{order_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{payment_ref}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{picking_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{tracking_ref}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid "<i class=\"fa fa-bell\" title=\"Notifications\"/> SMS Notifications"
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid ""
+"<i class=\"fa fa-bell\" title=\"Customer Notifications\"/> Customer "
+"Notifications"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "<i class=\"fa fa-bolt\" title=\"Balance\"/>"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid ""
+"<i class=\"fa fa-bullhorn\" title=\"Admin Notifications\"/> Admin "
+"Notifications"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -142,18 +112,13 @@ msgid "<i class=\"fa fa-clock-o\" title=\"Last Updated\"/>"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "<i class=\"fa fa-cog\" title=\"Settings\"/> General Settings"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid "<i class=\"fa fa-external-link\" title=\"Resources\"/> Resources"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<i class=\"fa fa-file-text-o\" title=\"Templates\"/> Template Placeholders"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -177,6 +142,11 @@ msgstr ""
 msgid ""
 "<i class=\"fa fa-lock\" title=\"Locked\"/> This is a system template. Only "
 "the message body can be edited."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "<i class=\"fa fa-lock\" title=\"OTP\"/> OTP / Two-Factor Authentication"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -213,6 +183,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
 msgid "<i class=\"fa fa-warning\" title=\"Error\"/>"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "<span class=\"input-group-text\">+</span>"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -287,7 +263,12 @@ msgid "<span class=\"o_form_label\">Unicode</span>"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+msgid "<span class=\"text-muted\">or</span>"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid ""
 "<span invisible=\"has_crm_module\" class=\"text-muted fst-italic mb-2 d-block\">\n"
 "                                            CRM module not installed\n"
@@ -307,7 +288,7 @@ msgid ""
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "<span>days</span>"
 msgstr ""
 
@@ -394,8 +375,13 @@ msgid "Access denied."
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Accounting"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__action
+msgid "Action"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -413,11 +399,6 @@ msgstr ""
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_log__recipient_type__admin
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_search
 msgid "Admin"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid "Admin Notifications"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -581,6 +562,11 @@ msgid "Admin: Payment Received (English)"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__ambiguous_phone
+msgid "Ambiguous Phone"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_template__lang__ar
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_search
 msgid "Arabic"
@@ -589,6 +575,11 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_search
 msgid "Archived"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__attempt_count
+msgid "Attempts"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -602,8 +593,19 @@ msgid "Available Credits"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__backend_login
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__backend_login
+msgid "Backend Login"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__balance_after
 msgid "Balance After"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__cfg_otp_mode__both
+msgid "Both"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -612,7 +614,12 @@ msgid "Buy Credits"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__captcha_failed
+msgid "CAPTCHA Failed"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "CRM"
 msgstr ""
 
@@ -622,6 +629,8 @@ msgid "CRM Module Installed"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_test_sms_wizard_form
 msgid "Cancel"
@@ -638,11 +647,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_sms_template.py:0
 msgid "Cannot delete system template \"%s\". You can archive it instead."
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Carrier tracking number"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -664,12 +668,21 @@ msgid "Code"
 msgstr ""
 
 #. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Code expired. Please request a new one."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model,name:kwtsms_sms.model_res_company
 msgid "Companies"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__company_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__company_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__company_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__company_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__company_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__company_id
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_form
@@ -679,13 +692,41 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid ""
-"Configure <strong>SMS Notifications</strong> toggles (Sales, Inventory, "
-"Accounting)"
+"Configure <strong>SMS Notifications</strong> and <strong>OTP</strong> "
+"settings in the <strong>Settings</strong> page"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Confirm Password"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__api_status__connected
 msgid "Connected"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Could not send code. Please try again."
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Could not send verification code. Please try again."
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Could not set password. Please try again."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -695,6 +736,9 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__create_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__create_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__create_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__create_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__create_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__create_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__create_uid
@@ -704,6 +748,9 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__create_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__create_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__create_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__create_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__create_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__create_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__create_date
@@ -723,16 +770,6 @@ msgid "Customer"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid "Customer Notifications"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Customer's display name"
-msgstr ""
-
-#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
 #: model:ir.actions.server,name:kwtsms_sms.action_kwtsms_dashboard
@@ -747,7 +784,7 @@ msgid "Date"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Days overdue"
 msgstr ""
 
@@ -779,13 +816,23 @@ msgid "Delivery Completed (English)"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Delivery order reference"
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__device_hash
+msgid "Device Hash"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Description"
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__device_revoked
+msgid "Device Revoked"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__device_skip
+msgid "Device Skip"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__device_trusted
+msgid "Device Trusted"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -795,11 +842,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_admin_notification_mixin__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_notification_mixin__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_test_sms_wizard__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_res_company__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_partner__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_users__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_sale_order__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_stock_picking__display_name
 msgid "Display Name"
@@ -822,8 +874,18 @@ msgid "Enter SMS message..."
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Enter code"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_sms_compose__phone
 msgid "Enter one or more phone numbers, separated by commas or one per line."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Enter the verification code sent to your phone"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -853,9 +915,26 @@ msgid "Error Details"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__error_reason
+msgid "Error Reason"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__event_type
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_search
 msgid "Event Type"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__expired
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__expired
+msgid "Expired"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__expires_at
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__expires_at
+msgid "Expires At"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -880,7 +959,12 @@ msgid "Gateway"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "General"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Global admin phone number"
 msgstr ""
 
@@ -908,18 +992,47 @@ msgstr ""
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_admin_notification_mixin__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_notification_mixin__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_test_sms_wizard__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_res_company__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_partner__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_users__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_sale_order__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__ip_address
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__ip_address
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__ip_address
+msgid "IP Address"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "If this number is registered, a code has been sent."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__invalid_phone
+msgid "Invalid Phone"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Invalid code. %d attempt(s) remaining."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Inventory"
 msgstr ""
 
@@ -943,11 +1056,6 @@ msgstr ""
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_invoice_posted_en
 msgid "Invoice Posted (English)"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Invoice reference"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -985,6 +1093,9 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__write_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__write_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__write_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__write_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__write_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__write_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__write_uid
@@ -994,6 +1105,9 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__write_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__write_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__write_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__write_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__write_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__write_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__write_date
@@ -1007,8 +1121,19 @@ msgid "Lead"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__locked
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_tree
 msgid "Locked"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__locked_out
+msgid "Locked Out"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_lockout_minutes
+msgid "Lockout Duration (minutes)"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1018,7 +1143,13 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Login"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+msgid "Login with Phone"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1032,6 +1163,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_tree
 msgid "Logs"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_max_attempts
+msgid "Max Failed Attempts"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_ip_daily_limit
+msgid "Max Requests per IP/Day"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1077,6 +1218,11 @@ msgid "Message sent to %s"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Minimum 8 characters"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__name
@@ -1084,8 +1230,92 @@ msgid "Name"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "New Password"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "No phone number on your account. Contact your administrator."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_partner__kwtsms_phone_normalized
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_users__kwtsms_phone_normalized
+msgid "Normalized Phone"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__api_status__not_configured
 msgid "Not Configured"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_log__recipient_type__otp
+msgid "OTP"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_expiry_minutes
+msgid "OTP Expiry (minutes)"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__otp_hash
+msgid "OTP Hash"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_length
+msgid "OTP Length"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_mode
+msgid "OTP Mode"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__request
+msgid "OTP Requested"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__resend
+msgid "OTP Resent"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__otp_type
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__otp_type
+msgid "OTP Type"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_backend_login
+msgid "OTP for Backend Login"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_password_reset
+msgid "OTP for Password Reset"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_portal_login
+msgid "OTP for Portal Login"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_signup
+msgid "OTP for Signup"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,name:kwtsms_sms.template_otp_verification_ar
+#: model:kwtsms.sms.template,name:kwtsms_sms.template_otp_verification_en
+msgid "OTP: Verification Code"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1105,6 +1335,13 @@ msgid "Order Cancelled"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_order_cancel_en
+msgid ""
+"Order Cancelled\n"
+"Dear {customer_name}, your order {order_name} has been cancelled. If you have questions, please contact {company_name}."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_order_cancel_ar
 msgid "Order Cancelled (Arabic)"
 msgstr ""
@@ -1112,13 +1349,6 @@ msgstr ""
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_order_cancel_en
 msgid "Order Cancelled (English)"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model:kwtsms.sms.template,body:kwtsms_sms.template_order_cancel_en
-msgid ""
-"Order Cancelled ll\n"
-"Dear {customer_name}, your order {order_name} has been cancelled. If you have questions, please contact {company_name}."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1144,33 +1374,68 @@ msgid "Order Confirmation (English)"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Order/invoice total with currency"
-msgstr ""
-
-#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_overdue_invoice_days
 msgid "Overdue Invoice Days"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for CRM alerts"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for accounting alerts"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for inventory alerts"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for sales alerts"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__password_changed
+msgid "Password Changed"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__password_reset
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__password_reset
+msgid "Password Reset"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Password must be at least 8 characters."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Password reset successful. Please log in."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__cfg_otp_mode__passwordless
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__passwordless
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__passwordless
+msgid "Passwordless"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless
+msgid "Passwordless Phone Login"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Passwords do not match."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1196,18 +1461,19 @@ msgid "Payment Received (English)"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Payment amount with currency"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Payment reference"
-msgstr ""
-
-#. module: kwtsms_sms
 #: model:ir.model,name:kwtsms_sms.model_account_payment
 msgid "Payments"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__phone
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__phone
+msgid "Phone"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1223,15 +1489,16 @@ msgid "Phone Number(s)"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Phone number"
+msgstr ""
+
+#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/wizard/sms_compose_wizard.py:0
 #: code:addons/kwtsms_sms/wizard/test_sms_wizard.py:0
 msgid "Phone number is required."
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Placeholder"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1242,8 +1509,26 @@ msgstr ""
 
 #. module: kwtsms_sms
 #. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Please enter a new password."
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
 msgid "Please enter a phone number."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Please enter a valid phone number."
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Please enter the verification code."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1253,8 +1538,20 @@ msgid "Please enter your API username and password first."
 msgstr ""
 
 #. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Please wait before requesting another code."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__points_charged
 msgid "Points Charged"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__portal_login
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__portal_login
+msgid "Portal Login"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1275,6 +1572,11 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "Quick Actions"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Re-enter password"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1305,6 +1607,31 @@ msgstr ""
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__res_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__res_id
 msgid "Related Record ID"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_remember_days
+msgid "Remember Device (days)"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Resend Code"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_cooldown_seconds
+msgid "Resend Cooldown (seconds)"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Resend available in"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Reset password via phone"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1433,12 +1760,7 @@ msgid "SMS sent to %s successfully."
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Sale order reference (e.g. SO001)"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Sales"
 msgstr ""
 
@@ -1458,10 +1780,20 @@ msgid "Search Templates"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "Security"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid ""
 "Select your <strong>Sender ID</strong> from the dropdown (auto-populated "
 "after login)"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Send Reset Code"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1478,6 +1810,11 @@ msgstr ""
 #: model:ir.model,name:kwtsms_sms.model_kwtsms_test_sms_wizard
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_test_sms_wizard_form
 msgid "Send Test SMS"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+msgid "Send Verification Code"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1502,6 +1839,36 @@ msgstr ""
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__sms_today
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "Sent Today"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Set New Password"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Set Password"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
+#: model:ir.actions.server,name:kwtsms_sms.action_kwtsms_settings
+#: model:ir.ui.menu,name:kwtsms_sms.menu_kwtsms_settings
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "Settings"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__signup
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__signup
+msgid "Signup"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__state
+msgid "State"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1620,13 +1987,25 @@ msgid "This Week"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Threshold"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_search
 msgid "Today"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Too many attempts. Try again in %d minutes."
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Too many requests. Try again tomorrow."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1665,10 +2044,72 @@ msgid ""
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Use these placeholders in SMS templates. They are replaced with real values "
-"when the message is sent:"
+#: model:ir.model,name:kwtsms_sms.model_res_users
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__user_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__user_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__user_id
+msgid "User"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__user_agent
+msgid "User Agent"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__user_agent_hash
+msgid "User Agent Hash"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__user_not_found
+msgid "User Not Found"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "Verification"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Verification Code"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__verify_failed
+msgid "Verification Failed"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Verification code sent."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Verification expired. Please try again."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__verified
+msgid "Verified"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__verify_ok
+msgid "Verified OK"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Verify"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Verify Your Identity"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1677,8 +2118,8 @@ msgid "When enabled, SMS messages are queued but not delivered."
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Your company name"
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Your identity has been verified. Enter a new password below."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1696,6 +2137,11 @@ msgstr ""
 #: code:addons/kwtsms_sms/static/src/xml/test_sms_widget.xml:0
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_test_sms_wizard_form
 msgid "e.g. 965XXXXXXXX"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "ending in"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1735,6 +2181,21 @@ msgid "kwtSMS Notification Mixin"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_kwtsms_otp_log
+msgid "kwtSMS OTP Log"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_kwtsms_otp_token
+msgid "kwtSMS OTP Token"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_kwtsms_otp_device
+msgid "kwtSMS OTP Trusted Device"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_log_cleanup_ir_actions_server
 msgid "kwtSMS: Cleanup Old Logs"
 msgstr ""
@@ -1745,6 +2206,21 @@ msgid "kwtSMS: Low Stock Alert"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_otp_device_cleanup_ir_actions_server
+msgid "kwtSMS: OTP Device Cleanup"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_otp_log_cleanup_ir_actions_server
+msgid "kwtSMS: OTP Log Cleanup"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_otp_token_cleanup_ir_actions_server
+msgid "kwtSMS: OTP Token Cleanup"
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_admin_overdue_invoices_ir_actions_server
 msgid "kwtSMS: Overdue Invoice Alert"
 msgstr ""
@@ -1752,6 +2228,11 @@ msgstr ""
 #. module: kwtsms_sms
 #: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_balance_refresh_ir_actions_server
 msgid "kwtSMS: Refresh All"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "s"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1799,6 +2280,13 @@ msgstr ""
 msgid ""
 "{company_name}: Shipment {picking_name} received from {supplier_name}, "
 "{product_count} product(s)"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_otp_verification_en
+msgid ""
+"{company_name}: Your verification code is {otp_code}. Valid for {expiry} "
+"minutes."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1857,6 +2345,12 @@ msgstr ""
 msgid ""
 "{company_name}: تنبيه طلب كبير! {order_name} بمبلغ {amount} من "
 "{customer_name}"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_otp_verification_ar
+msgid ""
+"{company_name}: رمز التحقق الخاص بك هو {otp_code}. صالح لمدة {expiry} دقائق."
 msgstr ""
 
 #. module: kwtsms_sms
