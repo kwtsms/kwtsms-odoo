@@ -1,6 +1,6 @@
 {
     'name': 'kwtSMS Gateway',
-    'version': '19.0.4.0.2',  # 2026-11-18 02:05 +03: hotfix, login 403 + Missing Action + Arabic Sender ID term (was 19.0.4.0.1 load order fix), int-backport
+    'version': '19.0.4.0.3',  # 2026-12-08 14:39 +03: full Arabic, decimal credits, light/dark pages (was 19.0.4.0.2 hotfix), #2258
     'summary': 'Send SMS via kwtSMS gateway with business event notifications',
     'description': """
 kwtSMS Gateway for Odoo
