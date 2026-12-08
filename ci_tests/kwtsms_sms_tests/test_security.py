@@ -89,7 +89,7 @@ class TestKwtSmsAccessRights(TransactionCase):
     # kwtsms.sms.log access rights
     # ---------------------------------------------------------------
 
-    # 2026-12-08 17:38 +03: Onyx #2280 item 1: the SMS log is read by kwtSMS Manager + system only (OTP texts). #2258
+    # 2026-12-08 17:38 +03: SMS log read is kwtSMS Manager + system only, #2258
     def test_log_basic_user_cannot_read(self):
         """Test basic users cannot read SMS logs; kwtSMS Managers can."""
         log = self.env['kwtsms.sms.log'].sudo().create({
@@ -301,7 +301,7 @@ class TestKwtSmsRecordRules(TransactionCase):
             'email': 'nasser@alsalam-electronics.kw',
             'company_id': cls.company_a.id,
             'company_ids': [(6, 0, [cls.company_a.id])],
-            # 2026-12-08 17:38 +03: manager group, SMS log read needs it (Onyx #2280), #2258
+            # 2026-12-08 17:38 +03: manager group, SMS log read needs it, #2258
             'groups_id': [(6, 0, [cls.env.ref('kwtsms_sms.group_kwtsms_manager').id])],
         })
         cls.user_b = cls.env['res.users'].create({
@@ -310,7 +310,7 @@ class TestKwtSmsRecordRules(TransactionCase):
             'email': 'amina@gulfstar-trading.kw',
             'company_id': cls.company_b.id,
             'company_ids': [(6, 0, [cls.company_b.id])],
-            # 2026-12-08 17:38 +03: manager group, SMS log read needs it (Onyx #2280), #2258
+            # 2026-12-08 17:38 +03: manager group, SMS log read needs it, #2258
             'groups_id': [(6, 0, [cls.env.ref('kwtsms_sms.group_kwtsms_manager').id])],
         })
 
