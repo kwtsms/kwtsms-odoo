@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with Odoo version prefix (e.g., 19.0.1.0.0).
 
-## [Unreleased]
+## [0.4.3] - 2026-12-08
 
 ### Fixed
 - Arabic: every screen is now in Arabic (dashboard, gateway, help, settings, OTP pages); test mode reads "الإرسال التجريبي".
@@ -16,7 +16,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 - Decimal credit values from the kwtSMS API are kept (balance, credits charged, SMS log); before, a balance of 0.5 read as 0 and stopped sending. Upgrade the module to update the columns.
 
 ### Added
-- Odoo 18.0 branch (18.0.4.0.0), ported from 19.0. Fixes a fresh-install failure caused by the data file order.
+- Odoo 18.0 branch (18.0.4.0.3), ported from 19.0. Fixes a fresh-install failure caused by the data file order.
 
 ### Changed
 - The dashboard, gateway and help pages now follow Odoo's light and dark mode; the light look is unchanged.
