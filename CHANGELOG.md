@@ -9,6 +9,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 ## [Unreleased]
 
 ### Fixed
+- Arabic: every screen is now in Arabic (dashboard, gateway, help, settings, OTP pages); test mode reads "الإرسال التجريبي".
 - Signing in to Odoo failed (error 403) once the module was installed on current Odoo releases; sign-in works again.
 - After Login or Logout on the Gateway page, Odoo showed "Missing Action"; the page now reloads normally.
 - Arabic: Sender ID now reads "اسم المرسل", the wording used in the kwtSMS account.
