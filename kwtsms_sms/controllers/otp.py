@@ -37,10 +37,10 @@ class KwtSmsOtpController(http.Controller):
         }
 
     def _get_ip(self):
-        """Get client IP address (handles proxy mode)."""
-        return request.httprequest.environ.get(
-            'HTTP_X_FORWARDED_FOR', request.httprequest.remote_addr,
-        ).split(',')[0].strip()
+        """Get client IP address (Odoo proxy_mode sets remote_addr from the trusted proxy)."""
+        # 2026-12-08 15:39 +03: Onyx #2280 item 2: X-Forwarded-For came from the client and let anyone bypass the per-IP
+        # limits on public SMS routes; remote_addr is the real client (proxy_mode handles proxies). #2258
+        return request.httprequest.remote_addr or ''
 
     def _get_user_agent(self):
         """Get client User-Agent string."""
