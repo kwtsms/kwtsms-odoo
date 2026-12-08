@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
     <!-- Dashboard Form View -->
     <record id="view_kwtsms_dashboard_form" model="ir.ui.view">
         <field name="name">kwtsms.gateway.config.dashboard</field>
@@ -66,7 +67,7 @@
                             <field name="cfg_auto_payment_received" invisible="1"/>
                             <div class="kwtsms_dash_header_right">
                                 <span class="kwtsms_dash_updated">
-                                    <i class="fa fa-clock-o" title="Last Updated"/>
+                                    <i class="oi" data-icon="schedule" title="Last Updated"/>
                                     <field name="last_verified" readonly="1"
                                            style="display: inline; white-space: nowrap;"
                                            invisible="not last_verified"/>
@@ -76,20 +77,20 @@
                                         string="Refresh"
                                         type="object"
                                         class="kwtsms_dash_refresh_btn"
-                                        icon="fa-refresh"/>
+                                        icon="refresh"/>
                             </div>
                         </div>
 
                         <!-- Error banner -->
                         <div invisible="api_status != 'error'" class="kwtsms_dash_error" role="alert">
-                            <i class="fa fa-warning" title="Error"/> <field name="api_error" readonly="1"/>
+                            <i class="oi" data-icon="warning" title="Error"/> <field name="api_error" readonly="1"/>
                         </div>
 
                         <!-- Top cards: Balance, Purchased, Sender -->
                         <div class="kwtsms_dash_cards_top">
                             <div class="kwtsms_dash_card kwtsms_dash_card_balance">
                                 <div class="kwtsms_dash_card_icon">
-                                    <i class="fa fa-bolt" title="Balance"/>
+                                    <i class="oi" data-icon="flash_on" title="Balance"/>
                                 </div>
                                 <div class="kwtsms_dash_card_body">
                                     <div class="kwtsms_dash_card_value">
@@ -100,7 +101,7 @@
                             </div>
                             <div class="kwtsms_dash_card kwtsms_dash_card_purchased">
                                 <div class="kwtsms_dash_card_icon">
-                                    <i class="fa fa-shopping-cart" title="Purchased"/>
+                                    <i class="oi" data-icon="shopping_cart" title="Purchased"/>
                                 </div>
                                 <div class="kwtsms_dash_card_body">
                                     <div class="kwtsms_dash_card_value">
@@ -111,7 +112,7 @@
                             </div>
                             <div class="kwtsms_dash_card kwtsms_dash_card_sender">
                                 <div class="kwtsms_dash_card_icon">
-                                    <i class="fa fa-id-badge" title="Sender ID"/>
+                                    <i class="oi" data-icon="badge" title="Sender ID"/>
                                 </div>
                                 <div class="kwtsms_dash_card_body">
                                     <div class="kwtsms_dash_card_value kwtsms_dash_card_value_text">
@@ -162,32 +163,32 @@
                                         string="Send SMS"
                                         type="action"
                                         class="kwtsms_dash_action_btn kwtsms_action_primary"
-                                        icon="fa-paper-plane"/>
+                                        icon="send"/>
                                 <button name="action_goto_gateway"
                                         string="Gateway"
                                         type="object"
                                         class="kwtsms_dash_action_btn kwtsms_action_secondary"
-                                        icon="fa-cog"/>
+                                        icon="settings"/>
                                 <button name="action_goto_templates"
                                         string="Templates"
                                         type="object"
                                         class="kwtsms_dash_action_btn kwtsms_action_secondary"
-                                        icon="fa-file-text-o"/>
+                                        icon="description"/>
                                 <button name="action_goto_logs"
                                         string="Logs"
                                         type="object"
                                         class="kwtsms_dash_action_btn kwtsms_action_secondary"
-                                        icon="fa-list-alt"/>
+                                        icon="list_alt"/>
                                 <button name="action_goto_help"
                                         string="Help"
                                         type="object"
                                         class="kwtsms_dash_action_btn kwtsms_action_secondary"
-                                        icon="fa-question-circle"/>
+                                        icon="help"/>
                                 <button name="action_open_buy_credits"
                                         string="Buy Credits"
                                         type="object"
                                         class="kwtsms_dash_action_btn kwtsms_action_secondary"
-                                        icon="fa-shopping-cart"/>
+                                        icon="shopping_cart"/>
                             </div>
                         </div>
 
@@ -196,37 +197,37 @@
                             <div class="kwtsms_dash_actions_title">SMS Notifications</div>
                             <div class="kwtsms_dash_notif_grid">
                                 <div class="kwtsms_dash_notif_item">
-                                    <i class="fa fa-check-circle kwtsms_notif_on" title="Enabled"
+                                    <i class="oi kwtsms_notif_on" data-icon="check_circle" title="Enabled"
                                        invisible="not cfg_auto_order_confirm"/>
-                                    <i class="fa fa-times-circle kwtsms_notif_off" title="Disabled"
+                                    <i class="oi kwtsms_notif_off" data-icon="cancel" title="Disabled"
                                        invisible="cfg_auto_order_confirm"/>
                                     <span>Order Confirmation</span>
                                 </div>
                                 <div class="kwtsms_dash_notif_item">
-                                    <i class="fa fa-check-circle kwtsms_notif_on" title="Enabled"
+                                    <i class="oi kwtsms_notif_on" data-icon="check_circle" title="Enabled"
                                        invisible="not cfg_auto_order_cancel"/>
-                                    <i class="fa fa-times-circle kwtsms_notif_off" title="Disabled"
+                                    <i class="oi kwtsms_notif_off" data-icon="cancel" title="Disabled"
                                        invisible="cfg_auto_order_cancel"/>
                                     <span>Order Cancellation</span>
                                 </div>
                                 <div class="kwtsms_dash_notif_item">
-                                    <i class="fa fa-check-circle kwtsms_notif_on" title="Enabled"
+                                    <i class="oi kwtsms_notif_on" data-icon="check_circle" title="Enabled"
                                        invisible="not cfg_auto_delivery_done"/>
-                                    <i class="fa fa-times-circle kwtsms_notif_off" title="Disabled"
+                                    <i class="oi kwtsms_notif_off" data-icon="cancel" title="Disabled"
                                        invisible="cfg_auto_delivery_done"/>
                                     <span>Delivery Completed</span>
                                 </div>
                                 <div class="kwtsms_dash_notif_item">
-                                    <i class="fa fa-check-circle kwtsms_notif_on" title="Enabled"
+                                    <i class="oi kwtsms_notif_on" data-icon="check_circle" title="Enabled"
                                        invisible="not cfg_auto_invoice_posted"/>
-                                    <i class="fa fa-times-circle kwtsms_notif_off" title="Disabled"
+                                    <i class="oi kwtsms_notif_off" data-icon="cancel" title="Disabled"
                                        invisible="cfg_auto_invoice_posted"/>
                                     <span>Invoice Posted</span>
                                 </div>
                                 <div class="kwtsms_dash_notif_item">
-                                    <i class="fa fa-check-circle kwtsms_notif_on" title="Enabled"
+                                    <i class="oi kwtsms_notif_on" data-icon="check_circle" title="Enabled"
                                        invisible="not cfg_auto_payment_received"/>
-                                    <i class="fa fa-times-circle kwtsms_notif_off" title="Disabled"
+                                    <i class="oi kwtsms_notif_off" data-icon="cancel" title="Disabled"
                                        invisible="cfg_auto_payment_received"/>
                                     <span>Payment Received</span>
                                 </div>

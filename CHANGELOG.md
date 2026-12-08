@@ -9,6 +9,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 ## [Unreleased]
 
 ### Fixed
+- Icons show on Odoo 20 (Odoo 20 replaced Font Awesome).
 - Signing in to Odoo failed (error 403) once the module was installed on current Odoo releases; sign-in works again.
 - After Login or Logout on the Gateway page, Odoo showed "Missing Action"; the page now reloads normally.
 - The Send Test SMS box on the Gateway page failed to open on Odoo 20; it works now.

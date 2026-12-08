@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
     <!-- SMS Log Tree View -->
     <record id="view_kwtsms_sms_log_tree" model="ir.ui.view">
         <field name="name">kwtsms.sms.log.tree</field>
@@ -62,7 +63,7 @@
                                 string="Open Related Record"
                                 type="object"
                                 class="btn-link"
-                                icon="fa-external-link"
+                                icon="open_in_new"
                                 invisible="not res_model"/>
                     </group>
                     <group string="API Response">
