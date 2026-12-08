@@ -9,6 +9,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 ## [Unreleased]
 
 ### Fixed
+- Arabic: every screen is now in Arabic (dashboard, gateway, help, settings, OTP pages); test mode reads "الإرسال التجريبي".
 - Arabic: Sender ID now reads "اسم المرسل", the wording used in the kwtSMS account.
 - Decimal credit values from the kwtSMS API are kept (balance, credits charged, SMS log); before, a balance of 0.5 read as 0 and stopped sending. Upgrade the module to update the columns.
 
