@@ -715,7 +715,7 @@ msgstr "عميل"
 #: model:ir.actions.server,name:kwtsms_sms.action_kwtsms_dashboard
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "Dashboard"
-msgstr "لوحة القيادة"
+msgstr "الصفحة الرئيسية"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_search
@@ -741,7 +741,7 @@ msgstr "تم التسليم"
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_delivery_done_en
 msgid "Delivery Completed\nDear {customer_name}, your order {picking_name} from {company_name} has been shipped. Tracking: {tracking_ref}"
-msgstr "اكتمال التسليم\nعزيزنا {customer_name}، تم شحن طلبك {picking_name} من {company_name}. رقم التتبع: {tracking_ref}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_delivery_done_ar
@@ -960,7 +960,7 @@ msgstr "تم ترحيل الفاتورة"
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_invoice_posted_en
 msgid "Invoice Posted\nDear {customer_name}, invoice {invoice_name} for {amount} has been issued by {company_name}. Please arrange payment at your earliest convenience."
-msgstr "ترحيل الفاتورة\nعزيزنا {customer_name}، صدرت الفاتورة {invoice_name} بمبلغ {amount} من {company_name}. نرجو تسديد المبلغ في أقرب وقت."
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_invoice_posted_ar
@@ -1249,7 +1249,7 @@ msgstr "إلغاء الطلب"
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_order_cancel_en
 msgid "Order Cancelled\nDear {customer_name}, your order {order_name} has been cancelled. If you have questions, please contact {company_name}."
-msgstr "إلغاء الطلب\nعزيزنا {customer_name}، تم إلغاء طلبك {order_name}. للاستفسار يرجى التواصل مع {company_name}."
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_order_cancel_ar
@@ -1269,7 +1269,7 @@ msgstr "تأكيد الطلب"
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_order_confirm_en
 msgid "Order Confirmation\nDear {customer_name}, your order {order_name} ({amount}) has been confirmed. Thank you for shopping with {company_name}!"
-msgstr "تأكيد الطلب\nعزيزنا {customer_name}، تم تأكيد طلبك {order_name} ({amount}). شكراً لتسوقك من {company_name}!"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_order_confirm_ar
@@ -1354,7 +1354,7 @@ msgstr "تم استلام الدفعة"
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_payment_received_en
 msgid "Payment Received\nDear {customer_name}, we received your payment of {amount_paid} ({payment_ref}). Thank you! - {company_name}"
-msgstr "استلام الدفعة\nعزيزنا {customer_name}، استلمنا دفعتك بمبلغ {amount_paid} ({payment_ref}). شكراً لك! - {company_name}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_payment_received_ar
@@ -1706,7 +1706,7 @@ msgstr "إرسال رمز الاستعادة"
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
 msgid "Send SMS"
-msgstr "إرسال رسالة قصيرة"
+msgstr "أرسل SMS"
 
 #. module: kwtsms_sms
 #. odoo-javascript
@@ -2135,52 +2135,52 @@ msgstr ""
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_large_order_en
 msgid "{company_name}: Large order alert! {order_name} for {amount} from {customer_name}"
-msgstr "{company_name}: تنبيه طلب كبير! {order_name} بمبلغ {amount} من {customer_name}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_lead_stage_changed_en
 msgid "{company_name}: Lead \"{lead_name}\" moved from {old_stage} to {new_stage}"
-msgstr "{company_name}: تم نقل العميل المحتمل \"{lead_name}\" من {old_stage} إلى {new_stage}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_new_lead_en
 msgid "{company_name}: New lead \"{lead_name}\" assigned to {salesperson}. Contact: {contact_name}"
-msgstr "{company_name}: عميل محتمل جديد \"{lead_name}\" أُسند إلى {salesperson}. جهة الاتصال: {contact_name}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_new_quotation_en
 msgid "{company_name}: New quotation {order_name} by {salesperson} for {customer_name}, {amount}"
-msgstr "{company_name}: عرض سعر جديد {order_name} من {salesperson} للعميل {customer_name}، {amount}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_order_cancelled_en
 msgid "{company_name}: Order {order_name} cancelled. Customer: {customer_name}, amount: {amount}"
-msgstr "{company_name}: تم إلغاء الطلب {order_name}. العميل: {customer_name}، المبلغ: {amount}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_payment_received_en
 msgid "{company_name}: Payment {amount} received from {customer_name} for {invoice_name}"
-msgstr "{company_name}: تم استلام دفعة {amount} من {customer_name} للفاتورة {invoice_name}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_incoming_shipment_en
 msgid "{company_name}: Shipment {picking_name} received from {supplier_name}, {product_count} product(s)"
-msgstr "{company_name}: تم استلام الشحنة {picking_name} من {supplier_name}، عدد المنتجات: {product_count}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_otp_verification_en
 msgid "{company_name}: Your verification code is {otp_code}. Valid for {expiry} minutes."
-msgstr "{company_name}: رمز التحقق الخاص بك هو {otp_code}. الصلاحية بالدقائق: {expiry}."
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_invoice_overdue_en
 msgid "{company_name}: {count} overdue invoice(s) totaling {total_amount}. {details}"
-msgstr "{company_name}: الفواتير المتأخرة: {count}، الإجمالي: {total_amount}. {details}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_low_stock_en
 msgid "{company_name}: {count} product(s) below reorder level. {details}"
-msgstr "{company_name}: منتجات تحت حد إعادة الطلب: {count}. {details}"
+msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_invoice_overdue_ar
