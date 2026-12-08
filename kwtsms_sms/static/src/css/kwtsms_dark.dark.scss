@@ -6,7 +6,7 @@ AUTHOR:    M Alhassoun
 WHAT:      Dark values of the --kwtsms-* theme tokens used by kwtsms_styles.css.
 WHY:       Every kwtSMS screen follows Odoo's dark mode with no hard-coded colours in the screens.
 USAGE:     Registered only in 'web.assets_web_dark' (manifest), never in the light bundle.
-DEPENDS:   Odoo 19 web.assets_web_dark; tokens defined on :root in kwtsms_styles.css.
+DEPENDS:   Odoo 18.0 web.assets_web_dark (same bundle in 17.0 to 20.0, checked 2026-12-08, #2258); tokens defined on :root in kwtsms_styles.css.
 */
 :root {
     --kwtsms-surface: #2a2e35;

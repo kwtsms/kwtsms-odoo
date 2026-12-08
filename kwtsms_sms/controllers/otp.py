@@ -84,7 +84,8 @@ class KwtSmsOtpController(http.Controller):
         """Determine OTP type based on user and flow."""
         if passwordless:
             return 'passwordless'
-        if user.has_group('base.group_user'):
+        # 2026-12-08 11:42 +03: Odoo 18 has_group() refuses other users; share = not internal, 19.0 parity, #2258
+        if not user.share:
             return 'backend_login'
         return 'portal_login'
 
