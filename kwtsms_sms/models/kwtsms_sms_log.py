@@ -50,12 +50,15 @@ class KwtSmsLog(models.Model):
         string='Message ID',
         index=True,
     )
-    points_charged = fields.Integer(
+    # 2026-12-03 21:59 +03: Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending (#2172)
+    points_charged = fields.Float(
         string='Points Charged',
+        digits=(12, 2),
         default=0,
     )
-    balance_after = fields.Integer(
+    balance_after = fields.Float(
         string='Balance After',
+        digits=(12, 2),
         default=0,
     )
     error_code = fields.Char(

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
     <!-- Help Page Form View -->
     <record id="view_kwtsms_help_form" model="ir.ui.view">
         <field name="name">kwtsms.gateway.config.help</field>
@@ -13,7 +14,7 @@
                         <!-- Setup Guide -->
                         <div class="kwtsms_help_section">
                             <div class="kwtsms_help_section_title">
-                                <i class="fa fa-rocket" title="Getting Started"/> Getting Started
+                                <i class="oi" data-icon="rocket_launch" title="Getting Started"/> Getting Started
                             </div>
                             <div class="kwtsms_help_section_body">
                                 <ol class="kwtsms_help_steps">
@@ -32,13 +33,13 @@
                         <!-- Resources -->
                         <div class="kwtsms_help_section">
                             <div class="kwtsms_help_section_title">
-                                <i class="fa fa-external-link" title="Resources"/> Resources
+                                <i class="oi" data-icon="open_in_new" title="Resources"/> Resources
                             </div>
                             <div class="kwtsms_help_section_body">
                                 <div class="kwtsms_help_links">
                                     <a href="https://www.kwtsms.com/login/" target="_blank"
                                        class="kwtsms_help_link">
-                                        <i class="fa fa-tachometer" title="Dashboard"/>
+                                        <i class="oi" data-icon="speed" title="Dashboard"/>
                                         <div>
                                             <strong>kwtSMS Dashboard</strong>
                                             <span>Manage your account, view queue, check balance</span>
@@ -46,7 +47,7 @@
                                     </a>
                                     <a href="https://www.kwtsms.com/faq/" target="_blank"
                                        class="kwtsms_help_link">
-                                        <i class="fa fa-question-circle" title="FAQ"/>
+                                        <i class="oi" data-icon="help" title="FAQ"/>
                                         <div>
                                             <strong>FAQ</strong>
                                             <span>Common questions about kwtSMS service</span>
@@ -54,7 +55,7 @@
                                     </a>
                                     <a href="https://www.kwtsms.com/sender-id-help.html" target="_blank"
                                        class="kwtsms_help_link">
-                                        <i class="fa fa-id-badge" title="Sender ID"/>
+                                        <i class="oi" data-icon="badge" title="Sender ID"/>
                                         <div>
                                             <strong>Sender ID Help</strong>
                                             <span>How to register and manage sender IDs</span>
@@ -62,7 +63,7 @@
                                     </a>
                                     <a href="https://www.kwtsms.com/#contact" target="_blank"
                                        class="kwtsms_help_link">
-                                        <i class="fa fa-life-ring" title="Support"/>
+                                        <i class="oi" data-icon="support" title="Support"/>
                                         <div>
                                             <strong>Contact Support</strong>
                                             <span>Get help from the kwtSMS team</span>
@@ -70,7 +71,7 @@
                                     </a>
                                     <a href="https://www.kwtsms.com/integrations.html" target="_blank"
                                        class="kwtsms_help_link">
-                                        <i class="fa fa-plug" title="Integrations"/>
+                                        <i class="oi" data-icon="power" title="Integrations"/>
                                         <div>
                                             <strong>Other Integrations</strong>
                                             <span>kwtSMS plugins for other platforms</span>

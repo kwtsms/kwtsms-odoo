@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
     <!-- Gateway Configuration Form View -->
     <record id="view_kwtsms_gateway_form" model="ir.ui.view">
         <field name="name">kwtsms.gateway.config.gateway</field>
@@ -36,7 +37,7 @@
                             <div class="kwtsms_gateway_statusbar_right">
                                 <span class="kwtsms_dash_updated"
                                       invisible="not last_verified">
-                                    <i class="fa fa-clock-o" title="Last Updated"/>
+                                    <i class="oi" data-icon="schedule" title="Last Updated"/>
                                     <field name="last_verified" readonly="1"
                                            style="display: inline; white-space: nowrap;"/>
                                 </span>
@@ -47,14 +48,14 @@
                         <!-- Error banner -->
                         <div invisible="api_status != 'error'"
                              class="kwtsms_dash_error" role="alert">
-                            <i class="fa fa-warning" title="Error"/>
+                            <i class="oi" data-icon="warning" title="Error"/>
                             <field name="api_error" readonly="1"/>
                         </div>
 
                         <!-- Section: Gateway Credentials -->
                         <div class="kwtsms_gw_section">
                             <div class="kwtsms_gw_section_title">
-                                <i class="fa fa-key" title="Credentials"/> Gateway Credentials
+                                <i class="oi" data-icon="key" title="Credentials"/> Gateway Credentials
                             </div>
                             <div class="kwtsms_gw_section_body">
                                 <group>
@@ -75,18 +76,18 @@
                                             string="Login"
                                             type="object"
                                             class="btn-primary"
-                                            icon="fa-sign-in"/>
+                                            icon="login"/>
                                     <button name="action_logout"
                                             invisible="api_status != 'connected'"
                                             string="Logout"
                                             type="object"
                                             class="btn-warning"
-                                            icon="fa-sign-out"/>
+                                            icon="logout"/>
                                     <button name="action_refresh_dashboard"
                                             string="Refresh"
                                             type="object"
                                             class="btn-secondary"
-                                            icon="fa-refresh"/>
+                                            icon="refresh"/>
                                 </div>
                             </div>
                         </div>
@@ -94,7 +95,7 @@
                         <!-- Section: Gateway Test -->
                         <div class="kwtsms_gw_section">
                             <div class="kwtsms_gw_section_title">
-                                <i class="fa fa-paper-plane" title="Test SMS"/> Send Test SMS
+                                <i class="oi" data-icon="send" title="Test SMS"/> Send Test SMS
                             </div>
                             <div class="kwtsms_gw_section_body">
                                 <widget name="kwtsms_test_sms"/>

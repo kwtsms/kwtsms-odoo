@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
     <record id="view_kwtsms_test_sms_wizard_form" model="ir.ui.view">
         <field name="name">kwtsms.test.sms.wizard.form</field>
         <field name="model">kwtsms.test.sms.wizard</field>
@@ -15,7 +16,7 @@
                             string="Send Test SMS"
                             type="object"
                             class="btn-primary"
-                            icon="fa-paper-plane"/>
+                            icon="send"/>
                     <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>

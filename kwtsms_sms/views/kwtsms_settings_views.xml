@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
     <!-- Settings Form View -->
     <record id="view_kwtsms_settings_form" model="ir.ui.view">
         <field name="name">kwtsms.gateway.config.settings</field>
@@ -13,7 +14,7 @@
                         <!-- Section: General Settings -->
                         <div class="kwtsms_gw_section">
                             <div class="kwtsms_gw_section_title">
-                                <i class="fa fa-cog" title="Settings"/> General Settings
+                                <i class="oi" data-icon="settings" title="Settings"/> General Settings
                             </div>
                             <div class="kwtsms_gw_section_body">
                                 <group>
@@ -36,7 +37,7 @@
                         <!-- Section: Customer Notifications -->
                         <div class="kwtsms_gw_section">
                             <div class="kwtsms_gw_section_title">
-                                <i class="fa fa-bell" title="Customer Notifications"/> Customer Notifications
+                                <i class="oi" data-icon="notifications" title="Customer Notifications"/> Customer Notifications
                             </div>
                             <div class="kwtsms_gw_section_body">
                                 <group>
@@ -61,7 +62,7 @@
                         <!-- Section: Admin Notifications -->
                         <div class="kwtsms_gw_section">
                             <div class="kwtsms_gw_section_title">
-                                <i class="fa fa-bullhorn" title="Admin Notifications"/> Admin Notifications
+                                <i class="oi" data-icon="campaign" title="Admin Notifications"/> Admin Notifications
                             </div>
                             <div class="kwtsms_gw_section_body">
                                 <group>
@@ -128,7 +129,7 @@
                         <!-- Section: OTP / Two-Factor Authentication -->
                         <div class="kwtsms_gw_section">
                             <div class="kwtsms_gw_section_title">
-                                <i class="fa fa-lock" title="OTP"/> OTP / Two-Factor Authentication
+                                <i class="oi" data-icon="lock" title="OTP"/> OTP / Two-Factor Authentication
                             </div>
                             <div class="kwtsms_gw_section_body">
                                 <!-- General -->

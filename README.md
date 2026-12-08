@@ -1,11 +1,18 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme-header-dark.png">
+  <img alt="kwtSMS for Odoo" src=".github/assets/readme-header-light.png">
+</picture>
+
 # kwtSMS Gateway for Odoo
 
 [![CI](https://github.com/kwtsms/kwtsms-odoo/actions/workflows/ci.yml/badge.svg)](https://github.com/kwtsms/kwtsms-odoo/actions/workflows/ci.yml)
-![Odoo 19.0](https://img.shields.io/badge/Odoo-19.0-714B67)
+![Odoo 20.0](https://img.shields.io/badge/Odoo-20.0-714B67)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License: OPL-1](https://img.shields.io/badge/License-OPL--1-blue)
 
 Send SMS messages from Odoo using the [kwtSMS](https://www.kwtsms.com) gateway. Replaces Odoo's built-in IAP SMS credits with a direct kwtSMS integration for Kuwait and international messaging.
+
+Setup guide and use cases: [kwtsms.com/integrations/odoo.html](https://www.kwtsms.com/integrations/odoo.html)
 
 ## Features
 
@@ -28,16 +35,18 @@ Send SMS messages from Odoo using the [kwtSMS](https://www.kwtsms.com) gateway. 
 
 | Version | Status |
 |---------|--------|
+| 20.0 | Supported |
 | 19.0 | Supported (primary) |
-| 18.0 | Planned |
-| 16.0 | Planned |
+| 18.0 | Supported |
+| 17.0 | Supported |
 
 ## Requirements
 
-- Odoo 19.0 (Community or Enterprise)
+- Odoo 20.0 (Community or Enterprise); other versions: see the 17.0, 18.0, 19.0 and 20.0 branches
 - Python 3.10+
 - A kwtSMS account with API access ([kwtsms.com](https://www.kwtsms.com))
 - An approved Sender ID (for production use)
+- Behind a reverse proxy (nginx, Apache, a load balancer): start Odoo with `proxy_mode = True`, otherwise every visitor shares the proxy's IP address and the per-IP limits on sign-up and login codes can block everyone
 
 ## Installation
 
