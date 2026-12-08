@@ -88,16 +88,18 @@ class TestKwtSmsAccessRights(TransactionCase):
     # kwtsms.sms.log access rights
     # ---------------------------------------------------------------
 
-    def test_log_user_can_read(self):
-        """Test basic users can read SMS logs."""
+    # 2026-12-08 17:38 +03: Onyx #2280 item 1: the SMS log is read by kwtSMS Manager + system only (OTP texts). #2258
+    def test_log_basic_user_cannot_read(self):
+        """Test basic users cannot read SMS logs; kwtSMS Managers can."""
         log = self.env['kwtsms.sms.log'].sudo().create({
             'phone_number': '96550000000',
             'message_body': 'Test message',
             'status': 'success',
             'company_id': self.env.company.id,
         })
-        # Should not raise
-        log.with_user(self.basic_user).read(['phone_number'])
+        with self.assertRaises(AccessError):
+            log.with_user(self.basic_user).read(['phone_number'])
+        log.with_user(self.manager_user).read(['phone_number'])
 
     def test_log_user_cannot_write(self):
         """Test basic users cannot write to SMS logs."""
@@ -298,7 +300,8 @@ class TestKwtSmsRecordRules(TransactionCase):
             'email': 'nasser@alsalam-electronics.kw',
             'company_id': cls.company_a.id,
             'company_ids': [(6, 0, [cls.company_a.id])],
-            'group_ids': [(6, 0, [cls.env.ref('base.group_user').id])],
+            # 2026-12-08 17:38 +03: manager group, SMS log read needs it (Onyx #2280), #2258
+            'group_ids': [(6, 0, [cls.env.ref('kwtsms_sms.group_kwtsms_manager').id])],
         })
         cls.user_b = cls.env['res.users'].create({
             'name': 'Amina Al-Fadhli',
@@ -306,7 +309,8 @@ class TestKwtSmsRecordRules(TransactionCase):
             'email': 'amina@gulfstar-trading.kw',
             'company_id': cls.company_b.id,
             'company_ids': [(6, 0, [cls.company_b.id])],
-            'group_ids': [(6, 0, [cls.env.ref('base.group_user').id])],
+            # 2026-12-08 17:38 +03: manager group, SMS log read needs it (Onyx #2280), #2258
+            'group_ids': [(6, 0, [cls.env.ref('kwtsms_sms.group_kwtsms_manager').id])],
         })
 
     def test_log_company_isolation(self):
