@@ -8,8 +8,21 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-08
+
+### Security
+- Verification codes are no longer readable in the SMS log (masked; codes stored by older versions are masked on upgrade). The SMS log is now visible to kwtSMS Managers and administrators only.
+- The per-IP limits on sign-up and login codes now use the real visitor address; a forged header can no longer bypass them.
+
+### Fixed
+- Arabic: every screen is now in Arabic (dashboard, gateway, help, settings, OTP pages); test mode reads "الإرسال التجريبي".
+- Decimal credit values from the kwtSMS API are kept (balance, credits charged, SMS log); before, a balance of 0.5 read as 0 and stopped sending.
+
 ### Changed
 - The dashboard, gateway and help pages now follow Odoo's light and dark mode; the light look is unchanged.
+
+### Upgrade notice
+- Upgrade the module (Apps > kwtSMS Gateway > Upgrade, or `odoo -u kwtsms_sms -d <your database>`) so the credit columns change to decimals and the new Arabic texts load. The upgrade replaces the module's Arabic screen texts; your SMS template texts are kept as you wrote them.
 
 ## [0.4.2] - 2026-11-18
 

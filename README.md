@@ -35,16 +35,18 @@ Setup guide and use cases: [kwtsms.com/integrations/odoo.html](https://www.kwtsm
 
 | Version | Status |
 |---------|--------|
+| 20.0 | Supported |
 | 19.0 | Supported (primary) |
-| 18.0 | Planned |
-| 16.0 | Planned |
+| 18.0 | Supported |
+| 17.0 | Supported |
 
 ## Requirements
 
-- Odoo 19.0 (Community or Enterprise)
+- Odoo 19.0 (Community or Enterprise); other versions: see the 17.0, 18.0, 19.0 and 20.0 branches
 - Python 3.10+
 - A kwtSMS account with API access ([kwtsms.com](https://www.kwtsms.com))
 - An approved Sender ID (for production use)
+- Behind a reverse proxy (nginx, Apache, a load balancer): start Odoo with `proxy_mode = True`, otherwise every visitor shares the proxy's IP address and the per-IP limits on sign-up and login codes can block everyone
 
 ## Installation
 
