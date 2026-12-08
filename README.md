@@ -6,7 +6,7 @@
 # kwtSMS Gateway for Odoo
 
 [![CI](https://github.com/kwtsms/kwtsms-odoo/actions/workflows/ci.yml/badge.svg)](https://github.com/kwtsms/kwtsms-odoo/actions/workflows/ci.yml)
-![Odoo 19.0](https://img.shields.io/badge/Odoo-19.0-714B67)
+![Odoo 17.0](https://img.shields.io/badge/Odoo-17.0-714B67)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License: OPL-1](https://img.shields.io/badge/License-OPL--1-blue)
 
@@ -35,13 +35,14 @@ Setup guide and use cases: [kwtsms.com/integrations/odoo.html](https://www.kwtsm
 
 | Version | Status |
 |---------|--------|
+| 20.0 | Supported |
 | 19.0 | Supported (primary) |
-| 18.0 | Planned |
-| 16.0 | Planned |
+| 18.0 | Supported |
+| 17.0 | Supported |
 
 ## Requirements
 
-- Odoo 19.0 (Community or Enterprise)
+- Odoo 17.0 (Community or Enterprise); other versions: see the 17.0, 18.0, 19.0 and 20.0 branches
 - Python 3.10+
 - A kwtSMS account with API access ([kwtsms.com](https://www.kwtsms.com))
 - An approved Sender ID (for production use)
