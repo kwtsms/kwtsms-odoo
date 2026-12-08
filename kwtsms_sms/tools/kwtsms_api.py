@@ -5,7 +5,7 @@ import ast  # 2026-11-05 14:50 +03: read the manifest version for the User-Agent
 import json
 import logging
 import os  # 2026-11-05 14:50 +03: locate __manifest__.py for the User-Agent, #939
-import re  # 2026-12-08 15:39 +03: mask OTP codes in the SMS log (Onyx #2280 item 1)
+import re  # 2026-12-08 15:39 +03: mask OTP codes in the SMS log, #2258
 import time
 import urllib.request
 import urllib.error
@@ -724,8 +724,7 @@ class KwtSmsApi(SmsApiBase):
             res_id: Related record ID.
             recipient_type: 'customer' or 'admin'.
         """
-        # 2026-12-08 15:39 +03: Onyx #2280 item 1 (HIGH): the SMS log is readable in the back end, so never store a live
-        # verification code; every run of 4+ digits in an OTP message is masked. #2258
+        # 2026-12-08 15:39 +03: OTP messages are logged with every run of 4+ digits masked, #2258 (wording 2026-12-08 21:21 +03)
         if recipient_type == 'otp' and message:
             message = re.sub(r'\d{4,}', lambda m: '*' * len(m.group()), message)
         try:
