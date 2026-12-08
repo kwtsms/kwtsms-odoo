@@ -8,6 +8,9 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+### Fixed
+- Arabic: every screen is now in Arabic (dashboard, gateway, help, settings, OTP pages); test mode reads "الإرسال التجريبي".
+
 ### Changed
 - The dashboard, gateway and help pages now follow Odoo's light and dark mode; the light look is unchanged.
 

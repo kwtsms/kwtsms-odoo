@@ -1,3 +1,4 @@
+# 2026-12-08 12:06 +03: every screen string translated (160 added), Test mode = الإرسال التجريبي, ID = رقم (kwtSMS terms); #2258
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* kwtsms_sms
@@ -22,7 +23,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/kwtsms_sms/wizard/test_sms_wizard.py:0
 msgid " WARNING: System test mode is OFF."
-msgstr " تحذير: وضع الاختبار معطل."
+msgstr " تحذير: الإرسال التجريبي معطل."
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -37,61 +38,19 @@ msgid "%d number(s) skipped: %s"
 msgstr "تم تخطي %d رقم(أرقام): %s"
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__cfg_otp_mode__2fa
+msgid "2FA"
+msgstr "2FA"
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
-msgid ""
-"965XXXXXXXX, 965XXXXXXXX\n"
-"or one per line"
-msgstr ""
+msgid "965XXXXXXXX, 965XXXXXXXX\nor one per line"
+msgstr "965XXXXXXXX, 965XXXXXXXX\nأو رقم في كل سطر"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{amount_paid}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{amount}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{company_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{customer_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{invoice_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{order_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{payment_ref}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{picking_name}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "<code>{tracking_ref}</code>"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid "<i class=\"fa fa-bell\" title=\"Notifications\"/> SMS Notifications"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "<i class=\"fa fa-bell\" title=\"Customer Notifications\"/> Customer Notifications"
+msgstr "<i class=\"fa fa-bell\" title=\"Customer Notifications\"/> إشعارات العملاء"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -99,58 +58,34 @@ msgid "<i class=\"fa fa-bolt\" title=\"Balance\"/>"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" "
-"invisible=\"not cfg_auto_delivery_done\"/>\n"
-"                                    <i class=\"fa fa-times-circle "
-"kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_delivery_done\"/"
-">\n"
-"                                    <span>Delivery Completed</span>"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "<i class=\"fa fa-bullhorn\" title=\"Admin Notifications\"/> Admin Notifications"
+msgstr "<i class=\"fa fa-bullhorn\" title=\"Admin Notifications\"/> إشعارات المدير"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" "
-"invisible=\"not cfg_auto_invoice_posted\"/>\n"
-"                                    <i class=\"fa fa-times-circle "
-"kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_invoice_posted\"/"
-">\n"
-"                                    <span>Invoice Posted</span>"
-msgstr ""
+msgid "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_delivery_done\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_delivery_done\"/>\n                                    <span>Delivery Completed</span>"
+msgstr "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_delivery_done\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_delivery_done\"/>\n                                    <span>اكتمال التسليم</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" "
-"invisible=\"not cfg_auto_order_cancel\"/>\n"
-"                                    <i class=\"fa fa-times-circle "
-"kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_order_cancel\"/>\n"
-"                                    <span>Order Cancellation</span>"
-msgstr ""
+msgid "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_invoice_posted\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_invoice_posted\"/>\n                                    <span>Invoice Posted</span>"
+msgstr "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_invoice_posted\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_invoice_posted\"/>\n                                    <span>ترحيل الفاتورة</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" "
-"invisible=\"not cfg_auto_order_confirm\"/>\n"
-"                                    <i class=\"fa fa-times-circle "
-"kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_order_confirm\"/"
-">\n"
-"                                    <span>Order Confirmation</span>"
-msgstr ""
+msgid "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_order_cancel\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_order_cancel\"/>\n                                    <span>Order Cancellation</span>"
+msgstr "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_order_cancel\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_order_cancel\"/>\n                                    <span>إلغاء الطلب</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" "
-"invisible=\"not cfg_auto_payment_received\"/>\n"
-"                                    <i class=\"fa fa-times-circle "
-"kwtsms_notif_off\" title=\"Disabled\" "
-"invisible=\"cfg_auto_payment_received\"/>\n"
-"                                    <span>Payment Received</span>"
-msgstr ""
+msgid "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_order_confirm\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_order_confirm\"/>\n                                    <span>Order Confirmation</span>"
+msgstr "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_order_confirm\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_order_confirm\"/>\n                                    <span>تأكيد الطلب</span>"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
+msgid "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_payment_received\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_payment_received\"/>\n                                    <span>Payment Received</span>"
+msgstr "<i class=\"fa fa-check-circle kwtsms_notif_on\" title=\"Enabled\" invisible=\"not cfg_auto_payment_received\"/>\n                                    <i class=\"fa fa-times-circle kwtsms_notif_off\" title=\"Disabled\" invisible=\"cfg_auto_payment_received\"/>\n                                    <span>استلام الدفعة</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -159,20 +94,14 @@ msgid "<i class=\"fa fa-clock-o\" title=\"Last Updated\"/>"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "<i class=\"fa fa-cog\" title=\"Settings\"/> General Settings"
-msgstr ""
+msgstr "<i class=\"fa fa-cog\" title=\"Settings\"/> الإعدادات العامة"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid "<i class=\"fa fa-external-link\" title=\"Resources\"/> Resources"
-msgstr ""
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"<i class=\"fa fa-file-text-o\" title=\"Templates\"/> Template Placeholders"
-msgstr ""
+msgstr "<i class=\"fa fa-external-link\" title=\"Resources\"/> الموارد"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -183,7 +112,7 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
 msgid "<i class=\"fa fa-key\" title=\"Credentials\"/> Gateway Credentials"
-msgstr ""
+msgstr "<i class=\"fa fa-key\" title=\"Credentials\"/> بيانات اعتماد البوابة"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
@@ -192,15 +121,18 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_form
-msgid ""
-"<i class=\"fa fa-lock\" title=\"Locked\"/> This is a system template. Only "
-"the message body can be edited."
-msgstr ""
+msgid "<i class=\"fa fa-lock\" title=\"Locked\"/> This is a system template. Only the message body can be edited."
+msgstr "<i class=\"fa fa-lock\" title=\"Locked\"/> هذا قالب نظام. يمكن تعديل نص الرسالة فقط."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "<i class=\"fa fa-lock\" title=\"OTP\"/> OTP / Two-Factor Authentication"
+msgstr "<i class=\"fa fa-lock\" title=\"OTP\"/> OTP / رمز التحقق بخطوتين (2FA)"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
 msgid "<i class=\"fa fa-paper-plane\" title=\"Test SMS\"/> Send Test SMS"
-msgstr ""
+msgstr "<i class=\"fa fa-paper-plane\" title=\"Test SMS\"/> إرسال رسالة تجريبية"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
@@ -215,7 +147,7 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid "<i class=\"fa fa-rocket\" title=\"Getting Started\"/> Getting Started"
-msgstr ""
+msgstr "<i class=\"fa fa-rocket\" title=\"Getting Started\"/> البدء"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -234,60 +166,50 @@ msgid "<i class=\"fa fa-warning\" title=\"Error\"/>"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<span class=\"kwtsms_pill_dot kwtsms_dot_gray\"/>\n"
-"                                    Gateway Disabled"
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "<span class=\"input-group-text\">+</span>"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<span class=\"kwtsms_pill_dot kwtsms_dot_gray\"/>\n"
-"                                    Not Configured"
-msgstr ""
+msgid "<span class=\"kwtsms_pill_dot kwtsms_dot_gray\"/>\n                                    Gateway Disabled"
+msgstr "<span class=\"kwtsms_pill_dot kwtsms_dot_gray\"/>\n                                    البوابة معطلة"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<span class=\"kwtsms_pill_dot kwtsms_dot_green\"/>\n"
-"                                    Connected"
-msgstr ""
+msgid "<span class=\"kwtsms_pill_dot kwtsms_dot_gray\"/>\n                                    Not Configured"
+msgstr "<span class=\"kwtsms_pill_dot kwtsms_dot_gray\"/>\n                                    غير مهيأ"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<span class=\"kwtsms_pill_dot kwtsms_dot_green\"/>\n"
-"                                    Gateway Enabled"
-msgstr ""
+msgid "<span class=\"kwtsms_pill_dot kwtsms_dot_green\"/>\n                                    Connected"
+msgstr "<span class=\"kwtsms_pill_dot kwtsms_dot_green\"/>\n                                    متصل"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
-msgid ""
-"<span class=\"kwtsms_pill_dot kwtsms_dot_red\"/>\n"
-"                                    Error"
-msgstr ""
+msgid "<span class=\"kwtsms_pill_dot kwtsms_dot_green\"/>\n                                    Gateway Enabled"
+msgstr "<span class=\"kwtsms_pill_dot kwtsms_dot_green\"/>\n                                    البوابة مفعلة"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
+msgid "<span class=\"kwtsms_pill_dot kwtsms_dot_red\"/>\n                                    Error"
+msgstr "<span class=\"kwtsms_pill_dot kwtsms_dot_red\"/>\n                                    خطأ"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid ""
-"<span class=\"kwtsms_status_dot\"/>\n"
-"                                    Connected"
-msgstr ""
+msgid "<span class=\"kwtsms_status_dot\"/>\n                                    Connected"
+msgstr "<span class=\"kwtsms_status_dot\"/>\n                                    متصل"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid ""
-"<span class=\"kwtsms_status_dot\"/>\n"
-"                                    Error"
-msgstr ""
+msgid "<span class=\"kwtsms_status_dot\"/>\n                                    Error"
+msgstr "<span class=\"kwtsms_status_dot\"/>\n                                    خطأ"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid ""
-"<span class=\"kwtsms_status_dot\"/>\n"
-"                                    Not Configured"
-msgstr ""
+msgid "<span class=\"kwtsms_status_dot\"/>\n                                    Not Configured"
+msgstr "<span class=\"kwtsms_status_dot\"/>\n                                    غير مهيأ"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
@@ -305,80 +227,59 @@ msgid "<span class=\"o_form_label\">Unicode</span>"
 msgstr "<span class=\"o_form_label\">يونيكود</span>"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid ""
-"<span invisible=\"has_crm_module\" class=\"text-muted fst-italic mb-2 d-"
-"block\">\n"
-"                                            CRM module not installed\n"
-"                                        </span>"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+msgid "<span class=\"text-muted\">or</span>"
+msgstr "<span class=\"text-muted\">أو</span>"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "<span invisible=\"has_crm_module\" class=\"text-muted fst-italic mb-2 d-block\">\n                                            CRM module not installed\n                                        </span>"
+msgstr "<span invisible=\"has_crm_module\" class=\"text-muted fst-italic mb-2 d-block\">\n                                            وحدة CRM غير مثبتة\n                                        </span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "<span invisible=\"last_verified\">Never</span>"
-msgstr ""
+msgstr "<span invisible=\"last_verified\">أبداً</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
-msgid ""
-"<span invisible=\"not test_mode\" class=\"badge rounded-pill text-bg-danger "
-"ms-2\">TEST MODE</span>"
-msgstr ""
+msgid "<span invisible=\"not test_mode\" class=\"badge rounded-pill text-bg-danger ms-2\">TEST MODE</span>"
+msgstr "<span invisible=\"not test_mode\" class=\"badge rounded-pill text-bg-danger ms-2\">الإرسال التجريبي</span>"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "<span>days</span>"
-msgstr ""
+msgstr "<span>أيام</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_form
-msgid ""
-"<strong>Available Placeholders:</strong>\n"
-"                        {order_name}, {customer_name}, {amount}, "
-"{company_name},\n"
-"                        {picking_name}, {tracking_ref}, {invoice_name},\n"
-"                        {payment_ref}, {amount_paid}"
-msgstr ""
+msgid "<strong>Available Placeholders:</strong>\n                        {order_name}, {customer_name}, {amount}, {company_name},\n                        {picking_name}, {tracking_ref}, {invoice_name},\n                        {payment_ref}, {amount_paid}"
+msgstr "<strong>المتغيرات المتاحة:</strong>\n                        {order_name}, {customer_name}, {amount}, {company_name},\n                        {picking_name}, {tracking_ref}, {invoice_name},\n                        {payment_ref}, {amount_paid}"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"<strong>Contact Support</strong>\n"
-"                                            <span>Get help from the kwtSMS "
-"team</span>"
-msgstr ""
+msgid "<strong>Contact Support</strong>\n                                            <span>Get help from the kwtSMS team</span>"
+msgstr "<strong>الدعم الفني</strong>\n                                            <span>احصل على المساعدة من فريق kwtSMS</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"<strong>FAQ</strong>\n"
-"                                            <span>Common questions about "
-"kwtSMS service</span>"
-msgstr ""
+msgid "<strong>FAQ</strong>\n                                            <span>Common questions about kwtSMS service</span>"
+msgstr "<strong>الأسئلة الشائعة</strong>\n                                            <span>أسئلة شائعة حول خدمة kwtSMS</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"<strong>Other Integrations</strong>\n"
-"                                            <span>kwtSMS plugins for other "
-"platforms</span>"
-msgstr ""
+msgid "<strong>Other Integrations</strong>\n                                            <span>kwtSMS plugins for other platforms</span>"
+msgstr "<strong>تكاملات أخرى</strong>\n                                            <span>إضافات kwtSMS لمنصات أخرى</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"<strong>Sender ID Help</strong>\n"
-"                                            <span>How to register and manage "
-"sender IDs</span>"
-msgstr ""
+msgid "<strong>Sender ID Help</strong>\n                                            <span>How to register and manage sender IDs</span>"
+msgstr "<strong>مساعدة اسم المرسل</strong>\n                                            <span>كيفية تسجيل أسماء المرسل وإدارتها</span>"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"<strong>kwtSMS Dashboard</strong>\n"
-"                                            <span>Manage your account, view "
-"queue, check balance</span>"
-msgstr ""
+msgid "<strong>kwtSMS Dashboard</strong>\n                                            <span>Manage your account, view queue, check balance</span>"
+msgstr "<strong>الصفحة الرئيسية في kwtSMS</strong>\n                                            <span>أدر حسابك، وتابع طابور الإرسال، وتحقق من الرصيد</span>"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__api_error
@@ -419,9 +320,14 @@ msgid "Access denied."
 msgstr "تم رفض الوصول."
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Accounting"
 msgstr "المحاسبة"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__action
+msgid "Action"
+msgstr "الإجراء"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__active
@@ -432,18 +338,13 @@ msgstr "نشط"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "Active Sender ID"
-msgstr ""
+msgstr "اسم المرسل النشط"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_log__recipient_type__admin
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_search
 msgid "Admin"
 msgstr "مدير"
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid "Admin Notifications"
-msgstr "إشعارات المدير"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_admin_phone_accounting
@@ -606,6 +507,11 @@ msgid "Admin: Payment Received (English)"
 msgstr "مدير: استلام دفعة (إنجليزي)"
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__ambiguous_phone
+msgid "Ambiguous Phone"
+msgstr "رقم هاتف غامض"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_template__lang__ar
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_search
 msgid "Arabic"
@@ -615,6 +521,11 @@ msgstr "العربية"
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_search
 msgid "Archived"
 msgstr "مؤرشف"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__attempt_count
+msgid "Attempts"
+msgstr "المحاولات"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__balance_available
@@ -627,9 +538,20 @@ msgid "Available Credits"
 msgstr "الرصيد المتاح"
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__backend_login
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__backend_login
+msgid "Backend Login"
+msgstr "دخول لوحة الإدارة"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__balance_after
 msgid "Balance After"
 msgstr "الرصيد بعد الإرسال"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__cfg_otp_mode__both
+msgid "Both"
+msgstr "كلاهما"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -637,7 +559,12 @@ msgid "Buy Credits"
 msgstr "شراء رصيد"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__captcha_failed
+msgid "CAPTCHA Failed"
+msgstr "فشل CAPTCHA"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "CRM"
 msgstr "إدارة العملاء"
 
@@ -647,6 +574,8 @@ msgid "CRM Module Installed"
 msgstr "وحدة إدارة العملاء مثبتة"
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_test_sms_wizard_form
 msgid "Cancel"
@@ -655,20 +584,14 @@ msgstr "إلغاء"
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_sms_template.py:0
-msgid ""
-"Cannot change %s on system templates. Only the message body can be edited."
-msgstr ""
+msgid "Cannot change %s on system templates. Only the message body can be edited."
+msgstr "لا يمكن تغيير %s في قوالب النظام. يمكن تعديل نص الرسالة فقط."
 
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_sms_template.py:0
 msgid "Cannot delete system template \"%s\". You can archive it instead."
 msgstr "لا يمكن حذف قالب النظام \"%s\". يمكنك أرشفته بدلاً من ذلك."
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Carrier tracking number"
-msgstr "رقم تتبع الشحنة"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__char_count
@@ -678,15 +601,19 @@ msgstr "الأحرف"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Click <strong>Login</strong> to verify credentials and fetch your account "
-"data"
-msgstr ""
+msgid "Click <strong>Login</strong> to verify credentials and fetch your account data"
+msgstr "اضغط <strong>تسجيل الدخول</strong> للتحقق من البيانات وجلب بيانات حسابك"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_form
 msgid "Code"
 msgstr "الرمز"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Code expired. Please request a new one."
+msgstr "انتهت صلاحية الرمز. يرجى طلب رمز جديد."
 
 #. module: kwtsms_sms
 #: model:ir.model,name:kwtsms_sms.model_res_company
@@ -695,6 +622,9 @@ msgstr "الشركات"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__company_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__company_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__company_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__company_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__company_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__company_id
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_form
@@ -703,15 +633,41 @@ msgstr "الشركة"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Configure <strong>SMS Notifications</strong> toggles (Sales, Inventory, "
-"Accounting)"
-msgstr ""
+msgid "Configure <strong>SMS Notifications</strong> and <strong>OTP</strong> settings in the <strong>Settings</strong> page"
+msgstr "اضبط إعدادات <strong>إشعارات الرسائل القصيرة</strong> و<strong>OTP</strong> في صفحة <strong>الإعدادات</strong>"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Confirm Password"
+msgstr "تأكيد كلمة المرور"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__api_status__connected
 msgid "Connected"
 msgstr "متصل"
+
+#. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Could not send code. Please try again."
+msgstr "تعذر إرسال الرمز. يرجى المحاولة مرة أخرى."
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Could not send verification code. Please try again."
+msgstr "تعذر إرسال رمز التحقق. يرجى المحاولة مرة أخرى."
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Could not set password. Please try again."
+msgstr "تعذر تعيين كلمة المرور. يرجى المحاولة مرة أخرى."
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__coverage_json
@@ -720,6 +676,9 @@ msgstr "بيانات التغطية (JSON)"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__create_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__create_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__create_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__create_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__create_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__create_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__create_uid
@@ -729,6 +688,9 @@ msgstr "أنشئ بواسطة"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__create_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__create_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__create_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__create_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__create_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__create_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__create_date
@@ -748,16 +710,6 @@ msgid "Customer"
 msgstr "عميل"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
-msgid "Customer Notifications"
-msgstr "إشعارات العملاء"
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Customer's display name"
-msgstr "اسم العميل"
-
-#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
 #: model:ir.actions.server,name:kwtsms_sms.action_kwtsms_dashboard
@@ -772,7 +724,7 @@ msgid "Date"
 msgstr "التاريخ"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Days overdue"
 msgstr "أيام التأخر"
 
@@ -788,11 +740,8 @@ msgstr "تم التسليم"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_delivery_done_en
-msgid ""
-"Delivery Completed\n"
-"Dear {customer_name}, your order {picking_name} from {company_name} has been "
-"shipped. Tracking: {tracking_ref}"
-msgstr ""
+msgid "Delivery Completed\nDear {customer_name}, your order {picking_name} from {company_name} has been shipped. Tracking: {tracking_ref}"
+msgstr "اكتمال التسليم\nعزيزنا {customer_name}، تم شحن طلبك {picking_name} من {company_name}. رقم التتبع: {tracking_ref}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_delivery_done_ar
@@ -805,14 +754,24 @@ msgid "Delivery Completed (English)"
 msgstr "تم التسليم (إنجليزي)"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Delivery order reference"
-msgstr "مرجع أمر التسليم"
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__device_hash
+msgid "Device Hash"
+msgstr "بصمة الجهاز"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Description"
-msgstr "الوصف"
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__device_revoked
+msgid "Device Revoked"
+msgstr "تم إلغاء الجهاز"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__device_skip
+msgid "Device Skip"
+msgstr "تخطي الجهاز"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__device_trusted
+msgid "Device Trusted"
+msgstr "جهاز موثوق"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_account_move__display_name
@@ -821,11 +780,16 @@ msgstr "الوصف"
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_admin_notification_mixin__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_notification_mixin__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_test_sms_wizard__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_res_company__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_partner__display_name
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_users__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_sale_order__display_name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_stock_picking__display_name
 msgid "Display Name"
@@ -848,9 +812,19 @@ msgid "Enter SMS message..."
 msgstr "أدخل نص الرسالة..."
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Enter code"
+msgstr "أدخل الرمز"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_sms_compose__phone
 msgid "Enter one or more phone numbers, separated by commas or one per line."
 msgstr "أدخل رقم هاتف واحد أو أكثر، مفصولة بفواصل أو واحد في كل سطر."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Enter the verification code sent to your phone"
+msgstr "أدخل رمز التحقق المرسل إلى هاتفك"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_compose_form
@@ -879,10 +853,27 @@ msgid "Error Details"
 msgstr "تفاصيل الخطأ"
 
 #. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__error_reason
+msgid "Error Reason"
+msgstr "سبب الخطأ"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__event_type
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_search
 msgid "Event Type"
 msgstr "نوع الحدث"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__expired
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__expired
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__expires_at
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__expires_at
+msgid "Expires At"
+msgstr "تنتهي الصلاحية في"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__sms_failed_30d
@@ -906,16 +897,19 @@ msgid "Gateway"
 msgstr "البوابة"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "General"
+msgstr "عام"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Global admin phone number"
 msgstr "رقم هاتف المدير العام"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Go to <strong>Gateway</strong> and enter your kwtSMS API Username and "
-"Password"
-msgstr ""
+msgid "Go to <strong>Gateway</strong> and enter your kwtSMS API Username and Password"
+msgstr "اذهب إلى <strong>البوابة</strong> وأدخل اسم المستخدم وكلمة المرور الخاصين بـ kwtSMS API"
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -934,18 +928,47 @@ msgstr "المساعدة"
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_admin_notification_mixin__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_notification_mixin__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_test_sms_wizard__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_res_company__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_partner__id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_users__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_sale_order__id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_stock_picking__id
 msgid "ID"
-msgstr "المعرف"
+msgstr "الرقم"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__ip_address
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__ip_address
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__ip_address
+msgid "IP Address"
+msgstr "عنوان الأي بي"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "If this number is registered, a code has been sent."
+msgstr "إذا كان هذا الرقم مسجلاً، فقد تم إرسال رمز."
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__invalid_phone
+msgid "Invalid Phone"
+msgstr "رقم هاتف غير صالح"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Invalid code. %d attempt(s) remaining."
+msgstr "رمز غير صحيح. المحاولات المتبقية: %d."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Inventory"
 msgstr "المخزون"
 
@@ -956,11 +979,8 @@ msgstr "تم ترحيل الفاتورة"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_invoice_posted_en
-msgid ""
-"Invoice Posted\n"
-"Dear {customer_name}, invoice {invoice_name} for {amount} has been issued by "
-"{company_name}. Please arrange payment at your earliest convenience."
-msgstr ""
+msgid "Invoice Posted\nDear {customer_name}, invoice {invoice_name} for {amount} has been issued by {company_name}. Please arrange payment at your earliest convenience."
+msgstr "ترحيل الفاتورة\nعزيزنا {customer_name}، صدرت الفاتورة {invoice_name} بمبلغ {amount} من {company_name}. نرجو تسديد المبلغ في أقرب وقت."
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_invoice_posted_ar
@@ -973,24 +993,14 @@ msgid "Invoice Posted (English)"
 msgstr "نشر فاتورة (إنجليزي)"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Invoice reference"
-msgstr "مرجع الفاتورة"
-
-#. module: kwtsms_sms
 #: model:ir.model,name:kwtsms_sms.model_account_move
 msgid "Journal Entry"
 msgstr "قيد يومية"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Keep <strong>Test Mode ON</strong> during development (SMS queued but not "
-"delivered; credits held until you delete them from the Sending Queue)"
-msgstr ""
-"أبقِ <strong>وضع الاختبار مفعلاً</strong> أثناء التطوير (توضع الرسائل في "
-"قائمة الانتظار ولا تُسلَّم، ويبقى رصيدها محجوزاً حتى تحذفها من قائمة انتظار "
-"الإرسال)"
+msgid "Keep <strong>Test Mode ON</strong> during development (SMS queued but not delivered; credits held until you delete them from the Sending Queue)"
+msgstr "أبقِ <strong>الإرسال التجريبي مفعلاً</strong> أثناء التطوير (توضع الرسائل في قائمة الانتظار ولا تُسلَّم، ويبقى رصيدها محجوزاً حتى تحذفها من قائمة انتظار الإرسال)"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -1015,6 +1025,9 @@ msgstr "آخر تحديث"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__write_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__write_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__write_uid
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__write_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__write_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__write_uid
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__write_uid
@@ -1024,6 +1037,9 @@ msgstr "آخر تحديث بواسطة"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__write_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__write_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__write_date
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__write_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__write_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__write_date
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__write_date
@@ -1037,9 +1053,20 @@ msgid "Lead"
 msgstr "فرصة"
 
 #. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__locked
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_template_tree
 msgid "Locked"
 msgstr "مقفل"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__locked_out
+msgid "Locked Out"
+msgstr "مقفل"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_lockout_minutes
+msgid "Lockout Duration (minutes)"
+msgstr "مدة القفل (بالدقائق)"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_log_retention_days
@@ -1048,8 +1075,14 @@ msgstr "الاحتفاظ بالسجلات (أيام)"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Login"
 msgstr "تسجيل الدخول"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+msgid "Login with Phone"
+msgstr "تسجيل الدخول بالهاتف"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
@@ -1063,6 +1096,16 @@ msgstr "تسجيل الخروج"
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_tree
 msgid "Logs"
 msgstr "السجلات"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_max_attempts
+msgid "Max Failed Attempts"
+msgstr "الحد الأقصى للمحاولات الفاشلة"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_ip_daily_limit
+msgid "Max Requests per IP/Day"
+msgstr "الحد الأقصى للطلبات لكل IP يومياً"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__message
@@ -1085,7 +1128,7 @@ msgstr "تفاصيل الرسالة"
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__msg_id
 msgid "Message ID"
-msgstr "معرف الرسالة"
+msgstr "رقم الرسالة"
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -1107,6 +1150,11 @@ msgid "Message sent to %s"
 msgstr "تم إرسال الرسالة إلى %s"
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Minimum 8 characters"
+msgstr "8 أحرف على الأقل"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__name
@@ -1114,9 +1162,93 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "New Password"
+msgstr "كلمة المرور الجديدة"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "No phone number on your account. Contact your administrator."
+msgstr "لا يوجد رقم هاتف في حسابك. تواصل مع المسؤول."
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_partner__kwtsms_phone_normalized
+#: model:ir.model.fields,field_description:kwtsms_sms.field_res_users__kwtsms_phone_normalized
+msgid "Normalized Phone"
+msgstr "رقم الهاتف الموحد"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__api_status__not_configured
 msgid "Not Configured"
 msgstr "غير مهيأ"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_log__recipient_type__otp
+msgid "OTP"
+msgstr "رمز التحقق (OTP)"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_expiry_minutes
+msgid "OTP Expiry (minutes)"
+msgstr "مدة صلاحية OTP (بالدقائق)"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__otp_hash
+msgid "OTP Hash"
+msgstr "بصمة OTP"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_length
+msgid "OTP Length"
+msgstr "طول OTP"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_mode
+msgid "OTP Mode"
+msgstr "نمط OTP"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__request
+msgid "OTP Requested"
+msgstr "طلب OTP"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__resend
+msgid "OTP Resent"
+msgstr "إعادة إرسال OTP"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__otp_type
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__otp_type
+msgid "OTP Type"
+msgstr "نوع OTP"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_backend_login
+msgid "OTP for Backend Login"
+msgstr "OTP لدخول لوحة الإدارة"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_password_reset
+msgid "OTP for Password Reset"
+msgstr "OTP لاستعادة كلمة المرور"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_portal_login
+msgid "OTP for Portal Login"
+msgstr "OTP لدخول بوابة العملاء"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_signup
+msgid "OTP for Signup"
+msgstr "OTP لإنشاء حساب"
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,name:kwtsms_sms.template_otp_verification_ar
+#: model:kwtsms.sms.template,name:kwtsms_sms.template_otp_verification_en
+msgid "OTP: Verification Code"
+msgstr "OTP: رمز التحقق"
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -1135,6 +1267,11 @@ msgid "Order Cancelled"
 msgstr "إلغاء الطلب"
 
 #. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_order_cancel_en
+msgid "Order Cancelled\nDear {customer_name}, your order {order_name} has been cancelled. If you have questions, please contact {company_name}."
+msgstr "إلغاء الطلب\nعزيزنا {customer_name}، تم إلغاء طلبك {order_name}. للاستفسار يرجى التواصل مع {company_name}."
+
+#. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_order_cancel_ar
 msgid "Order Cancelled (Arabic)"
 msgstr "إلغاء الطلب (عربي)"
@@ -1145,25 +1282,14 @@ msgid "Order Cancelled (English)"
 msgstr "إلغاء الطلب (إنجليزي)"
 
 #. module: kwtsms_sms
-#: model:kwtsms.sms.template,body:kwtsms_sms.template_order_cancel_en
-msgid ""
-"Order Cancelled ll\n"
-"Dear {customer_name}, your order {order_name} has been cancelled. If you "
-"have questions, please contact {company_name}."
-msgstr ""
-
-#. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_template__event_type__order_confirm
 msgid "Order Confirmation"
 msgstr "تأكيد الطلب"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_order_confirm_en
-msgid ""
-"Order Confirmation\n"
-"Dear {customer_name}, your order {order_name} ({amount}) has been confirmed. "
-"Thank you for shopping with {company_name}!"
-msgstr ""
+msgid "Order Confirmation\nDear {customer_name}, your order {order_name} ({amount}) has been confirmed. Thank you for shopping with {company_name}!"
+msgstr "تأكيد الطلب\nعزيزنا {customer_name}، تم تأكيد طلبك {order_name} ({amount}). شكراً لتسوقك من {company_name}!"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_order_confirm_ar
@@ -1176,34 +1302,69 @@ msgid "Order Confirmation (English)"
 msgstr "تأكيد الطلب (إنجليزي)"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Order/invoice total with currency"
-msgstr "إجمالي الطلب/الفاتورة بالعملة"
-
-#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_overdue_invoice_days
 msgid "Overdue Invoice Days"
 msgstr "أيام تأخر الفاتورة"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for CRM alerts"
 msgstr "رقم بديل لتنبيهات العملاء"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for accounting alerts"
 msgstr "رقم بديل لتنبيهات المحاسبة"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for inventory alerts"
 msgstr "رقم بديل لتنبيهات المخزون"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Override phone for sales alerts"
 msgstr "رقم بديل لتنبيهات المبيعات"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__password_changed
+msgid "Password Changed"
+msgstr "تم تغيير كلمة المرور"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__password_reset
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__password_reset
+msgid "Password Reset"
+msgstr "إعادة تعيين كلمة المرور"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Password must be at least 8 characters."
+msgstr "يجب ألا تقل كلمة المرور عن 8 أحرف."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Password reset successful. Please log in."
+msgstr "تمت إعادة تعيين كلمة المرور. يرجى تسجيل الدخول."
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_gateway_config__cfg_otp_mode__passwordless
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__passwordless
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__passwordless
+msgid "Passwordless"
+msgstr "بدون كلمة مرور"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless
+msgid "Passwordless Phone Login"
+msgstr "الدخول بالهاتف بدون كلمة مرور"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Passwords do not match."
+msgstr "كلمتا المرور غير متطابقتين."
 
 #. module: kwtsms_sms
 #: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_sms_template__event_type__payment_received
@@ -1212,11 +1373,8 @@ msgstr "تم استلام الدفعة"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_payment_received_en
-msgid ""
-"Payment Received\n"
-"Dear {customer_name}, we received your payment of {amount_paid} "
-"({payment_ref}). Thank you! - {company_name}"
-msgstr ""
+msgid "Payment Received\nDear {customer_name}, we received your payment of {amount_paid} ({payment_ref}). Thank you! - {company_name}"
+msgstr "استلام الدفعة\nعزيزنا {customer_name}، استلمنا دفعتك بمبلغ {amount_paid} ({payment_ref}). شكراً لك! - {company_name}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_payment_received_ar
@@ -1229,19 +1387,20 @@ msgid "Payment Received (English)"
 msgstr "استلام دفعة (إنجليزي)"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Payment amount with currency"
-msgstr "مبلغ الدفعة بالعملة"
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Payment reference"
-msgstr "مرجع الدفعة"
-
-#. module: kwtsms_sms
 #: model:ir.model,name:kwtsms_sms.model_account_payment
 msgid "Payments"
 msgstr "الدفعات"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__pending
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__phone
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__phone
+msgid "Phone"
+msgstr "الهاتف"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__phone_number
@@ -1256,16 +1415,17 @@ msgid "Phone Number(s)"
 msgstr "رقم(أرقام) الهاتف"
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Phone number"
+msgstr "رقم الهاتف"
+
+#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/wizard/sms_compose_wizard.py:0
 #: code:addons/kwtsms_sms/wizard/test_sms_wizard.py:0
 msgid "Phone number is required."
 msgstr "رقم الهاتف مطلوب."
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Placeholder"
-msgstr "المتغير"
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -1275,9 +1435,27 @@ msgstr "يرجى إدخال رسالة."
 
 #. module: kwtsms_sms
 #. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Please enter a new password."
+msgstr "يرجى إدخال كلمة مرور جديدة."
+
+#. module: kwtsms_sms
+#. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
 msgid "Please enter a phone number."
 msgstr "يرجى إدخال رقم هاتف."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Please enter a valid phone number."
+msgstr "يرجى إدخال رقم هاتف صحيح."
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Please enter the verification code."
+msgstr "يرجى إدخال رمز التحقق."
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -1286,9 +1464,21 @@ msgid "Please enter your API username and password first."
 msgstr "يرجى إدخال اسم المستخدم وكلمة المرور أولاً."
 
 #. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Please wait before requesting another code."
+msgstr "يرجى الانتظار قبل طلب رمز آخر."
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__points_charged
 msgid "Points Charged"
 msgstr "النقاط المخصومة"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__portal_login
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__portal_login
+msgid "Portal Login"
+msgstr "دخول بوابة العملاء"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__balance_purchased
@@ -1309,6 +1499,11 @@ msgstr "في الانتظار"
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "Quick Actions"
 msgstr "إجراءات سريعة"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Re-enter password"
+msgstr "أعد إدخال كلمة المرور"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__recipient_type
@@ -1338,7 +1533,32 @@ msgstr "السجل المرتبط"
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__res_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__res_id
 msgid "Related Record ID"
-msgstr "معرف السجل المرتبط"
+msgstr "رقم السجل المرتبط"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_remember_days
+msgid "Remember Device (days)"
+msgstr "تذكر الجهاز (بالأيام)"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Resend Code"
+msgstr "إعادة إرسال الرمز"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_cooldown_seconds
+msgid "Resend Cooldown (seconds)"
+msgstr "مهلة إعادة الإرسال (بالثواني)"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Resend available in"
+msgstr "إعادة الإرسال متاحة بعد"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Reset password via phone"
+msgstr "استعادة كلمة المرور عبر الهاتف"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_pivot
@@ -1466,12 +1686,7 @@ msgid "SMS sent to %s successfully."
 msgstr "تم إرسال الرسالة إلى %s بنجاح."
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Sale order reference (e.g. SO001)"
-msgstr "مرجع أمر البيع (مثال: SO001)"
-
-#. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Sales"
 msgstr "المبيعات"
 
@@ -1491,11 +1706,19 @@ msgid "Search Templates"
 msgstr "بحث القوالب"
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "Security"
+msgstr "الأمان"
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Select your <strong>Sender ID</strong> from the dropdown (auto-populated "
-"after login)"
-msgstr ""
+msgid "Select your <strong>Sender ID</strong> from the dropdown (auto-populated after login)"
+msgstr "اختر <strong>اسم المرسل</strong> من القائمة المنسدلة (تُعبأ تلقائياً بعد تسجيل الدخول)"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Send Reset Code"
+msgstr "إرسال رمز الاستعادة"
 
 #. module: kwtsms_sms
 #: model:ir.actions.act_window,name:kwtsms_sms.action_kwtsms_send_sms
@@ -1514,6 +1737,11 @@ msgid "Send Test SMS"
 msgstr "إرسال رسالة اختبارية"
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
+msgid "Send Verification Code"
+msgstr "إرسال رمز التحقق"
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_sender_id
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__current_sender
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__sender_id
@@ -1523,7 +1751,7 @@ msgstr "اسم المرسل"
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__sender_ids_json
 msgid "Sender IDs (JSON)"
-msgstr "معرفات المرسل (JSON)"
+msgstr "أسماء المرسل (JSON)"
 
 #. module: kwtsms_sms
 #. odoo-javascript
@@ -1536,6 +1764,36 @@ msgstr "جاري الإرسال..."
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 msgid "Sent Today"
 msgstr "أرسلت اليوم"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Set New Password"
+msgstr "تعيين كلمة مرور جديدة"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Set Password"
+msgstr "تعيين كلمة المرور"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
+#: model:ir.actions.server,name:kwtsms_sms.action_kwtsms_settings
+#: model:ir.ui.menu,name:kwtsms_sms.menu_kwtsms_settings
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__otp_type__signup
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__otp_type__signup
+msgid "Signup"
+msgstr "إنشاء حساب"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__state
+msgid "State"
+msgstr "الحالة"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__status
@@ -1553,7 +1811,7 @@ msgstr "نجاح"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid "Switch <strong>Test Mode OFF</strong> when ready for production"
-msgstr ""
+msgstr "أوقف <strong>الإرسال التجريبي</strong> عند الجاهزية للإنتاج"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__is_system
@@ -1562,16 +1820,14 @@ msgstr "قالب النظام"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_sms_template__is_system
-msgid ""
-"System templates have locked name, event type, language, and model. Only the "
-"message body can be edited."
-msgstr ""
+msgid "System templates have locked name, event type, language, and model. Only the message body can be edited."
+msgstr "قوالب النظام لها اسم ونوع حدث ولغة وموديل مقفلة. يمكن تعديل نص الرسالة فقط."
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
 msgid "TEST MODE"
-msgstr "وضع الاختبار"
+msgstr "الإرسال التجريبي"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__template_id
@@ -1604,7 +1860,7 @@ msgstr "اختبار"
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_compose__test_mode
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__test_mode
 msgid "Test Mode"
-msgstr "وضع الاختبار"
+msgstr "الإرسال التجريبي"
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -1623,13 +1879,13 @@ msgstr "فشل إرسال رسالة الاختبار: %s"
 #. odoo-python
 #: code:addons/kwtsms_sms/wizard/test_sms_wizard.py:0
 msgid "Test SMS sent to %s (test mode).%s"
-msgstr "تم إرسال رسالة اختبار إلى %s (وضع الاختبار).%s"
+msgstr "تم إرسال رسالة اختبار إلى %s (الإرسال التجريبي).%s"
 
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
 msgid "Test SMS sent to %s (test mode, not delivered)."
-msgstr "تم إرسال رسالة اختبار إلى %s (وضع الاختبار، لم يتم التسليم)."
+msgstr "تم إرسال رسالة اختبار إلى %s (الإرسال التجريبي، لم يتم التسليم)."
 
 #. module: kwtsms_sms
 #. odoo-javascript
@@ -1653,7 +1909,7 @@ msgid "This Week"
 msgstr "هذا الأسبوع"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
 msgid "Threshold"
 msgstr "الحد"
 
@@ -1661,6 +1917,18 @@ msgstr "الحد"
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_search
 msgid "Today"
 msgstr "اليوم"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Too many attempts. Try again in %d minutes."
+msgstr "محاولات كثيرة جداً. أعد المحاولة لاحقاً (المدة بالدقائق: %d)."
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Too many requests. Try again tomorrow."
+msgstr "طلبات كثيرة جداً. حاول مرة أخرى غداً."
 
 #. module: kwtsms_sms
 #: model:ir.model,name:kwtsms_sms.model_stock_picking
@@ -1685,24 +1953,81 @@ msgstr "خطأ غير معروف"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid "Use <strong>Send Test SMS</strong> to verify end-to-end"
-msgstr ""
+msgstr "استخدم <strong>إرسال رسالة تجريبية</strong> للتحقق من العملية كاملة"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_sms_template__body
-msgid ""
-"Use placeholders: {order_name}, {customer_name}, {amount}, {company_name}, "
-"{picking_name}, {tracking_ref}, {invoice_name}, {payment_ref}, "
-"{amount_paid}, {salesperson}, {supplier_name}, {product_count}, {count}, "
-"{details}, {total_amount}, {lead_name}, {contact_name}, {old_stage}, "
-"{new_stage}"
-msgstr ""
+msgid "Use placeholders: {order_name}, {customer_name}, {amount}, {company_name}, {picking_name}, {tracking_ref}, {invoice_name}, {payment_ref}, {amount_paid}, {salesperson}, {supplier_name}, {product_count}, {count}, {details}, {total_amount}, {lead_name}, {contact_name}, {old_stage}, {new_stage}"
+msgstr "استخدم المتغيرات: {order_name}, {customer_name}, {amount}, {company_name}, {picking_name}, {tracking_ref}, {invoice_name}, {payment_ref}, {amount_paid}, {salesperson}, {supplier_name}, {product_count}, {count}, {details}, {total_amount}, {lead_name}, {contact_name}, {old_stage}, {new_stage}"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid ""
-"Use these placeholders in SMS templates. They are replaced with real values "
-"when the message is sent:"
-msgstr ""
+#: model:ir.model,name:kwtsms_sms.model_res_users
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__user_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__user_id
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_token__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_log__user_agent
+msgid "User Agent"
+msgstr "وكيل المستخدم"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_otp_device__user_agent_hash
+msgid "User Agent Hash"
+msgstr "بصمة وكيل المستخدم"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__user_not_found
+msgid "User Not Found"
+msgstr "المستخدم غير موجود"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_settings_form
+msgid "Verification"
+msgstr "التحقق"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Verification Code"
+msgstr "رمز التحقق"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__verify_failed
+msgid "Verification Failed"
+msgstr "فشل التحقق"
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/controllers/otp.py:0
+msgid "Verification code sent."
+msgstr "تم إرسال رمز التحقق."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+msgid "Verification expired. Please try again."
+msgstr "انتهت صلاحية التحقق. يرجى المحاولة مرة أخرى."
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_token__state__verified
+msgid "Verified"
+msgstr "تم التحقق"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields.selection,name:kwtsms_sms.selection__kwtsms_otp_log__action__verify_ok
+msgid "Verified OK"
+msgstr "تم التحقق بنجاح"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Verify"
+msgstr "تحقق"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "Verify Your Identity"
+msgstr "تحقق من هويتك"
 
 #. module: kwtsms_sms
 #: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_gateway_config__cfg_test_mode
@@ -1710,9 +2035,9 @@ msgid "When enabled, SMS messages are queued but not delivered."
 msgstr "عند التفعيل، يتم وضع الرسائل في قائمة الانتظار ولا يتم تسليمها."
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
-msgid "Your company name"
-msgstr "اسم شركتك"
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
+msgid "Your identity has been verified. Enter a new password below."
+msgstr "تم التحقق من هويتك. أدخل كلمة مرور جديدة أدناه."
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_gateway_form
@@ -1730,6 +2055,11 @@ msgstr "اسم مستخدم API الخاص بك"
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_test_sms_wizard_form
 msgid "e.g. 965XXXXXXXX"
 msgstr "مثال: 965XXXXXXXX"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "ending in"
+msgstr "تنتهي بـ"
 
 #. module: kwtsms_sms
 #: model:ir.ui.menu,name:kwtsms_sms.menu_kwtsms_root
@@ -1768,6 +2098,21 @@ msgid "kwtSMS Notification Mixin"
 msgstr "مزيج إشعارات kwtSMS"
 
 #. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_kwtsms_otp_log
+msgid "kwtSMS OTP Log"
+msgstr "سجل OTP في kwtSMS"
+
+#. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_kwtsms_otp_token
+msgid "kwtSMS OTP Token"
+msgstr "رمز OTP في kwtSMS"
+
+#. module: kwtsms_sms
+#: model:ir.model,name:kwtsms_sms.model_kwtsms_otp_device
+msgid "kwtSMS OTP Trusted Device"
+msgstr "جهاز OTP موثوق في kwtSMS"
+
+#. module: kwtsms_sms
 #: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_log_cleanup_ir_actions_server
 msgid "kwtSMS: Cleanup Old Logs"
 msgstr "kwtSMS: تنظيف السجلات القديمة"
@@ -1776,6 +2121,21 @@ msgstr "kwtSMS: تنظيف السجلات القديمة"
 #: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_admin_low_stock_ir_actions_server
 msgid "kwtSMS: Low Stock Alert"
 msgstr "kwtSMS: تنبيه انخفاض المخزون"
+
+#. module: kwtsms_sms
+#: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_otp_device_cleanup_ir_actions_server
+msgid "kwtSMS: OTP Device Cleanup"
+msgstr "kwtSMS: تنظيف أجهزة OTP"
+
+#. module: kwtsms_sms
+#: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_otp_log_cleanup_ir_actions_server
+msgid "kwtSMS: OTP Log Cleanup"
+msgstr "kwtSMS: تنظيف سجل OTP"
+
+#. module: kwtsms_sms
+#: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_otp_token_cleanup_ir_actions_server
+msgid "kwtSMS: OTP Token Cleanup"
+msgstr "kwtSMS: تنظيف رموز OTP"
 
 #. module: kwtsms_sms
 #: model:ir.actions.server,name:kwtsms_sms.cron_kwtsms_admin_overdue_invoices_ir_actions_server
@@ -1788,69 +2148,63 @@ msgid "kwtSMS: Refresh All"
 msgstr "kwtSMS: تحديث الكل"
 
 #. module: kwtsms_sms
-#: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_large_order_en
-msgid ""
-"{company_name}: Large order alert! {order_name} for {amount} from "
-"{customer_name}"
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
+msgid "s"
 msgstr ""
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_large_order_en
+msgid "{company_name}: Large order alert! {order_name} for {amount} from {customer_name}"
+msgstr "{company_name}: تنبيه طلب كبير! {order_name} بمبلغ {amount} من {customer_name}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_lead_stage_changed_en
-msgid ""
-"{company_name}: Lead \"{lead_name}\" moved from {old_stage} to {new_stage}"
-msgstr ""
+msgid "{company_name}: Lead \"{lead_name}\" moved from {old_stage} to {new_stage}"
+msgstr "{company_name}: تم نقل العميل المحتمل \"{lead_name}\" من {old_stage} إلى {new_stage}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_new_lead_en
-msgid ""
-"{company_name}: New lead \"{lead_name}\" assigned to {salesperson}. Contact: "
-"{contact_name}"
-msgstr ""
+msgid "{company_name}: New lead \"{lead_name}\" assigned to {salesperson}. Contact: {contact_name}"
+msgstr "{company_name}: عميل محتمل جديد \"{lead_name}\" أُسند إلى {salesperson}. جهة الاتصال: {contact_name}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_new_quotation_en
-msgid ""
-"{company_name}: New quotation {order_name} by {salesperson} for "
-"{customer_name}, {amount}"
-msgstr ""
+msgid "{company_name}: New quotation {order_name} by {salesperson} for {customer_name}, {amount}"
+msgstr "{company_name}: عرض سعر جديد {order_name} من {salesperson} للعميل {customer_name}، {amount}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_order_cancelled_en
-msgid ""
-"{company_name}: Order {order_name} cancelled. Customer: {customer_name}, "
-"amount: {amount}"
-msgstr ""
+msgid "{company_name}: Order {order_name} cancelled. Customer: {customer_name}, amount: {amount}"
+msgstr "{company_name}: تم إلغاء الطلب {order_name}. العميل: {customer_name}، المبلغ: {amount}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_payment_received_en
-msgid ""
-"{company_name}: Payment {amount} received from {customer_name} for "
-"{invoice_name}"
-msgstr ""
+msgid "{company_name}: Payment {amount} received from {customer_name} for {invoice_name}"
+msgstr "{company_name}: تم استلام دفعة {amount} من {customer_name} للفاتورة {invoice_name}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_incoming_shipment_en
-msgid ""
-"{company_name}: Shipment {picking_name} received from {supplier_name}, "
-"{product_count} product(s)"
-msgstr ""
+msgid "{company_name}: Shipment {picking_name} received from {supplier_name}, {product_count} product(s)"
+msgstr "{company_name}: تم استلام الشحنة {picking_name} من {supplier_name}، عدد المنتجات: {product_count}"
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_otp_verification_en
+msgid "{company_name}: Your verification code is {otp_code}. Valid for {expiry} minutes."
+msgstr "{company_name}: رمز التحقق الخاص بك هو {otp_code}. الصلاحية بالدقائق: {expiry}."
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_invoice_overdue_en
-msgid ""
-"{company_name}: {count} overdue invoice(s) totaling {total_amount}. {details}"
-msgstr ""
+msgid "{company_name}: {count} overdue invoice(s) totaling {total_amount}. {details}"
+msgstr "{company_name}: الفواتير المتأخرة: {count}، الإجمالي: {total_amount}. {details}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_low_stock_en
 msgid "{company_name}: {count} product(s) below reorder level. {details}"
-msgstr ""
+msgstr "{company_name}: منتجات تحت حد إعادة الطلب: {count}. {details}"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_invoice_overdue_ar
-msgid ""
-"{company_name}: {count} فاتورة(فواتير) متأخرة بإجمالي {total_amount}. "
-"{details}"
+msgid "{company_name}: {count} فاتورة(فواتير) متأخرة بإجمالي {total_amount}. {details}"
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1860,292 +2214,65 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_lead_stage_changed_ar
-msgid ""
-"{company_name}: الفرصة \"{lead_name}\" انتقلت من {old_stage} إلى {new_stage}"
+msgid "{company_name}: الفرصة \"{lead_name}\" انتقلت من {old_stage} إلى {new_stage}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_order_cancelled_ar
-msgid ""
-"{company_name}: تم إلغاء الطلب {order_name}. العميل: {customer_name}، "
-"المبلغ: {amount}"
+msgid "{company_name}: تم إلغاء الطلب {order_name}. العميل: {customer_name}، المبلغ: {amount}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_incoming_shipment_ar
-msgid ""
-"{company_name}: تم استلام الشحنة {picking_name} من {supplier_name}، "
-"{product_count} منتج(ات)"
+msgid "{company_name}: تم استلام الشحنة {picking_name} من {supplier_name}، {product_count} منتج(ات)"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_payment_received_ar
-msgid ""
-"{company_name}: تم استلام دفعة {amount} من {customer_name} للفاتورة "
-"{invoice_name}"
+msgid "{company_name}: تم استلام دفعة {amount} من {customer_name} للفاتورة {invoice_name}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_large_order_ar
-msgid ""
-"{company_name}: تنبيه طلب كبير! {order_name} بمبلغ {amount} من "
-"{customer_name}"
+msgid "{company_name}: تنبيه طلب كبير! {order_name} بمبلغ {amount} من {customer_name}"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:kwtsms.sms.template,body:kwtsms_sms.template_otp_verification_ar
+msgid "{company_name}: رمز التحقق الخاص بك هو {otp_code}. صالح لمدة {expiry} دقائق."
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_new_quotation_ar
-msgid ""
-"{company_name}: عرض سعر جديد {order_name} من {salesperson} للعميل "
-"{customer_name}، {amount}"
+msgid "{company_name}: عرض سعر جديد {order_name} من {salesperson} للعميل {customer_name}، {amount}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_new_lead_ar
-msgid ""
-"{company_name}: فرصة جديدة \"{lead_name}\" مخصصة لـ {salesperson}. جهة "
-"الاتصال: {contact_name}"
+msgid "{company_name}: فرصة جديدة \"{lead_name}\" مخصصة لـ {salesperson}. جهة الاتصال: {contact_name}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_order_cancel_ar
-msgid ""
-"إلغاء الطلب\n"
-"عزيزي {customer_name}, تم الغاء طلبك {order_name}. للاستفسار يرجى التواصل مع "
-"{company_name}."
+msgid "إلغاء الطلب\nعزيزي {customer_name}, تم الغاء طلبك {order_name}. للاستفسار يرجى التواصل مع {company_name}."
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_payment_received_ar
-msgid ""
-"استلام دفعة\n"
-"عزيزي {customer_name}, تم استلام دفعتك بمبلغ {amount_paid} ({payment_ref}). "
-"شكرا لك! - {company_name}"
+msgid "استلام دفعة\nعزيزي {customer_name}, تم استلام دفعتك بمبلغ {amount_paid} ({payment_ref}). شكرا لك! - {company_name}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_order_confirm_ar
-msgid ""
-"تأكيد الطلب\n"
-"عزيزي {customer_name}, تم تأكيد طلبك {order_name} بمبلغ {amount}. شكرا "
-"لتسوقك مع {company_name}!"
+msgid "تأكيد الطلب\nعزيزي {customer_name}, تم تأكيد طلبك {order_name} بمبلغ {amount}. شكرا لتسوقك مع {company_name}!"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_delivery_done_ar
-msgid ""
-"تم التسليم\n"
-"عزيزي {customer_name}, تم شحن طلبك {picking_name} من {company_name}. رقم "
-"التتبع: {tracking_ref}"
+msgid "تم التسليم\nعزيزي {customer_name}, تم شحن طلبك {picking_name} من {company_name}. رقم التتبع: {tracking_ref}"
 msgstr ""
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_invoice_posted_ar
-msgid ""
-"فاتورة\n"
-"عزيزي {customer_name}, تم اصدار الفاتورة {invoice_name} بمبلغ {amount} من "
-"{company_name}. يرجى ترتيب الدفع في اقرب وقت."
+msgid "فاتورة\nعزيزي {customer_name}, تم اصدار الفاتورة {invoice_name} بمبلغ {amount} من {company_name}. يرجى ترتيب الدفع في اقرب وقت."
 msgstr ""
-
-#~ msgid "<span class=\"o_form_label\">Balance</span>"
-#~ msgstr "<span class=\"o_form_label\">الرصيد</span>"
-
-#~ msgid "<span class=\"o_form_label\">Last Verified</span>"
-#~ msgstr "<span class=\"o_form_label\">آخر تحقق</span>"
-
-#~ msgid "<span class=\"o_form_label\">Status</span>"
-#~ msgstr "<span class=\"o_form_label\">الحالة</span>"
-
-#~ msgid ""
-#~ "<strong>Available Placeholders:</strong>\n"
-#~ "                        {order_name}, {customer_name}, {amount}, "
-#~ "{company_name},\n"
-#~ "                        {picking_name}, {tracking_ref}"
-#~ msgstr ""
-#~ "<strong>المتغيرات المتاحة:</strong>\n"
-#~ "                        {order_name}، {customer_name}، {amount}، "
-#~ "{company_name}،\n"
-#~ "                        {picking_name}، {tracking_ref}"
-
-#~ msgid "<strong>Links:</strong>"
-#~ msgstr "<strong>روابط:</strong>"
-
-#~ msgid "<strong>Setup Guide:</strong>"
-#~ msgstr "<strong>دليل الإعداد:</strong>"
-
-#~ msgid "Auto-delete SMS logs older than this many days."
-#~ msgstr "حذف سجلات الرسائل القصيرة الأقدم من هذا العدد من الأيام تلقائياً."
-
-#~ msgid "Automatically send SMS when a sale order is confirmed."
-#~ msgstr "إرسال رسالة قصيرة تلقائياً عند تأكيد أمر البيع."
-
-#~ msgid "Automatically send SMS when an outgoing delivery is validated."
-#~ msgstr "إرسال رسالة قصيرة تلقائياً عند التحقق من التسليم الصادر."
-
-#~ msgid "Available: %s"
-#~ msgstr "المتاح: %s"
-
-#~ msgid "Balance Updated"
-#~ msgstr "تم تحديث الرصيد"
-
-#~ msgid "Click \"Login / Verify\" to test the connection"
-#~ msgstr "اضغط \"تسجيل الدخول / تحقق\" لاختبار الاتصال"
-
-#~ msgid "Compose SMS via kwtSMS"
-#~ msgstr "إنشاء رسالة قصيرة عبر kwtSMS"
-
-#~ msgid "Config Settings"
-#~ msgstr "إعدادات التكوين"
-
-#~ msgid "Configure integration triggers (Sales, Inventory)"
-#~ msgstr "إعداد مشغلات التكامل (المبيعات، المخزون)"
-
-#~ msgid "Connection Failed"
-#~ msgstr "فشل الاتصال"
-
-#~ msgid "Connection Status"
-#~ msgstr "حالة الاتصال"
-
-#~ msgid "Could not connect to kwtSMS API."
-#~ msgstr "تعذر الاتصال بواجهة kwtSMS API."
-
-#~ msgid "Data"
-#~ msgstr "البيانات"
-
-#~ msgid "Delivery Notification Template"
-#~ msgstr "قالب إشعار التسليم"
-
-#~ msgid "Enter your kwtSMS API Username and Password above"
-#~ msgstr "أدخل اسم مستخدم وكلمة مرور API أعلاه"
-
-#~ msgid "Error Description"
-#~ msgstr "وصف الخطأ"
-
-#~ msgid "Gateway Credentials"
-#~ msgstr "بيانات اعتماد البوابة"
-
-#~ msgid "Gateway verified. Balance: %s"
-#~ msgstr "تم التحقق من البوابة. الرصيد: %s"
-
-#~ msgid "General Settings"
-#~ msgstr "الإعدادات العامة"
-
-#~ msgid "Integrations"
-#~ msgstr "التكاملات"
-
-#~ msgid "Inventory: SMS on Delivery Completion"
-#~ msgstr "المخزون: رسالة قصيرة عند اكتمال التسليم"
-
-#~ msgid "Keep Test Mode ON during development"
-#~ msgstr "أبقِ وضع الاختبار مفعلاً أثناء التطوير"
-
-#~ msgid "Last Verified"
-#~ msgstr "آخر تحقق"
-
-#~ msgid "Log Retention"
-#~ msgstr "الاحتفاظ بالسجلات"
-
-#~ msgid "Login / Verify"
-#~ msgstr "تسجيل الدخول / تحقق"
-
-#~ msgid "Manage SMS message templates with placeholders."
-#~ msgstr "إدارة قوالب الرسائل القصيرة مع المتغيرات."
-
-#~ msgid "Manage Templates"
-#~ msgstr "إدارة القوالب"
-
-#~ msgid "Master switch. When disabled, no SMS will be sent through kwtSMS."
-#~ msgstr ""
-#~ "المفتاح الرئيسي. عند التعطيل، لن يتم إرسال أي رسالة قصيرة عبر kwtSMS."
-
-#~ msgid "Messages are queued but not delivered. No credits consumed."
-#~ msgstr ""
-#~ "يتم وضع الرسائل في قائمة الانتظار ولا يتم تسليمها. لا يتم استهلاك رصيد."
-
-#~ msgid "Order Confirmation Template"
-#~ msgstr "قالب تأكيد الطلب"
-
-#~ msgid "Refresh Balance"
-#~ msgstr "تحديث الرصيد"
-
-#~ msgid "Refresh Failed"
-#~ msgstr "فشل التحديث"
-
-#~ msgid "Resources"
-#~ msgstr "الموارد"
-
-#~ msgid "SMS Logs"
-#~ msgstr "سجلات الرسائل"
-
-#~ msgid "SMS Template"
-#~ msgstr "قالب الرسالة"
-
-#~ msgid "SMS Templates"
-#~ msgstr "قوالب الرسائل"
-
-#~ msgid "Sales: SMS on Order Confirmation"
-#~ msgstr "المبيعات: رسالة قصيرة عند تأكيد الطلب"
-
-#~ msgid "Select your Sender ID"
-#~ msgstr "اختر اسم المرسل"
-
-#~ msgid "Select your registered sender ID."
-#~ msgstr "اختر اسم المرسل المسجل."
-
-#~ msgid "Sender ID Help"
-#~ msgstr "مساعدة اسم المرسل"
-
-#~ msgid "Switch Test Mode OFF when ready for production"
-#~ msgstr "أوقف وضع الاختبار عندما تكون جاهزاً للإنتاج"
-
-#~ msgid ""
-#~ "Use placeholders: {order_name}, {customer_name}, {amount}, "
-#~ "{company_name}, {picking_name}, {tracking_ref}"
-#~ msgstr ""
-#~ "استخدم المتغيرات: {order_name}، {customer_name}، {amount}، "
-#~ "{company_name}، {picking_name}، {tracking_ref}"
-
-#~ msgid "Used for numbers without a country code prefix."
-#~ msgstr "يستخدم للأرقام التي لا تحتوي على رمز دولة."
-
-#~ msgid "Verify Connection"
-#~ msgstr "التحقق من الاتصال"
-
-#~ msgid "View Logs"
-#~ msgstr "عرض السجلات"
-
-#~ msgid "View full SMS audit trail with API responses."
-#~ msgstr "عرض سجل التدقيق الكامل للرسائل القصيرة مع استجابات API."
-
-#~ msgid "days"
-#~ msgstr "أيام"
-
-#~ msgid "kwtSMS FAQ"
-#~ msgstr "الأسئلة الشائعة kwtSMS"
-
-#~ msgid "kwtSMS Gateway"
-#~ msgstr "بوابة kwtSMS"
-
-#~ msgid "kwtSMS Support"
-#~ msgstr "دعم kwtSMS"
-
-#~ msgid "kwtSMS: Refresh Balance"
-#~ msgstr "kwtSMS: تحديث الرصيد"
-
-#~ msgid ""
-#~ "{company_name}: Your delivery {picking_name} has been shipped. Tracking: "
-#~ "{tracking_ref}"
-#~ msgstr ""
-#~ "{company_name}: تم شحن طلبك {picking_name}. رقم التتبع: {tracking_ref}"
-
-#~ msgid ""
-#~ "{company_name}: Your order {order_name} for {amount} has been confirmed. "
-#~ "Thank you!"
-#~ msgstr "{company_name}: تم تأكيد طلبك {order_name} بمبلغ {amount}. شكراً لك!"
-
-#~ msgid "{company_name}: تم تأكيد طلبك {order_name} بمبلغ {amount}. شكرا لك!"
-#~ msgstr "{company_name}: تم تأكيد طلبك {order_name} بمبلغ {amount}. شكرا لك!"
-
-#~ msgid ""
-#~ "{company_name}: تم شحن طلبك {picking_name}. رقم التتبع: {tracking_ref}"
-#~ msgstr ""
-#~ "{company_name}: تم شحن طلبك {picking_name}. رقم التتبع: {tracking_ref}"
