@@ -18,7 +18,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 - The dashboard, gateway and help pages now follow Odoo's light and dark mode; the light look is unchanged.
 
 ### Upgrade notice
-- Upgrade the module (Apps > kwtSMS Gateway > Upgrade, or `odoo -u kwtsms_sms -d <your database>`) so the credit columns change to decimals and the new Arabic texts load.
+- Upgrade the module (Apps > kwtSMS Gateway > Upgrade, or `odoo -u kwtsms_sms -d <your database>`) so the credit columns change to decimals and the new Arabic texts load. The upgrade replaces the module's Arabic screen texts; your SMS template texts are kept as you wrote them.
 
 ## [0.4.2] - 2026-11-18
 
