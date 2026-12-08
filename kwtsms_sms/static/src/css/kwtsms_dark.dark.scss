@@ -1,0 +1,42 @@
+/*
+FILE:      kwtsms_sms/static/src/css/kwtsms_dark.dark.scss
+CREATED:   2026-12-06 08:03 +03
+TASK:      #2225
+AUTHOR:    M Alhassoun
+WHAT:      Dark values of the --kwtsms-* theme tokens used by kwtsms_styles.css.
+WHY:       Every kwtSMS screen follows Odoo's dark mode with no hard-coded colours in the screens.
+USAGE:     Registered only in 'web.assets_web_dark' (manifest), never in the light bundle.
+DEPENDS:   Odoo 17.0 web.assets_web_dark (same bundle in 17.0 to 20.0, checked 2026-12-08, #2258); tokens defined on :root in kwtsms_styles.css.
+*/
+:root {
+    --kwtsms-surface: #2a2e35;
+    --kwtsms-surface-alt: #23272d;
+    --kwtsms-surface-hover: #343a40;
+    --kwtsms-border: #3d434b;
+    --kwtsms-border-soft: #343a40;
+    --kwtsms-border-strong: #4b525b;
+    --kwtsms-border-form: #495057;
+    --kwtsms-text: #dee2e6;
+    --kwtsms-muted: #adb5bd;
+    --kwtsms-soft: #ced4da;
+    --kwtsms-faint: #a0a6ad;
+    --kwtsms-gray: #adb5bd;
+    --kwtsms-na-text: #a0a6ad;
+    --kwtsms-na-border: #495057;
+    --kwtsms-off: #9aa1a8;
+    --kwtsms-orange-soft: rgba(255, 162, 0, 0.16);
+    --kwtsms-orange-soft2: rgba(255, 162, 0, 0.16);
+    --kwtsms-orange-border: rgba(255, 162, 0, 0.4);
+    --kwtsms-blue: #6cc3f0;
+    --kwtsms-red: #ff8a80;
+    --kwtsms-ok: #81c784;
+    --kwtsms-ok-soft: rgba(129, 199, 132, 0.16);
+    --kwtsms-error-text: #ff9e9e;
+    --kwtsms-error-bg: linear-gradient(135deg, #4a1f27, #3d1a21);
+    --kwtsms-ok-bg: #1f3a28;
+    --kwtsms-ok-bg-text: #a5d6a7;
+    --kwtsms-bad-bg: #4a1f24;
+    --kwtsms-bad-bg-text: #f1aeb5;
+    --kwtsms-idle-bg: #343a40;
+    --kwtsms-idle-bg-text: #ced4da;
+}

@@ -4,6 +4,46 @@
  * Text: #434345
  * Background: #FFFFFF
  */
+/* 2026-12-06 08:03 +03: theme tokens, light values = the colours used before this change (light look unchanged).
+ * Why: every screen follows Odoo light/dark mode. Dark values live in kwtsms_dark.dark.scss,
+ * loaded only by web.assets_web_dark. Task #2225.
+ * Solid brand fills (orange/blue cards, solid status pills, dots) and white text on them stay
+ * literal below: same in both modes. */
+:root {
+    --kwtsms-surface: #fff;
+    --kwtsms-surface-alt: #FAFAFA;
+    --kwtsms-surface-hover: #f5f5f5;
+    --kwtsms-border: #eee;
+    --kwtsms-border-soft: #f0f0f0;
+    --kwtsms-border-strong: #ddd;
+    --kwtsms-border-form: #dee2e6;
+    --kwtsms-text: #434345;
+    --kwtsms-muted: #888;
+    --kwtsms-soft: #666;
+    --kwtsms-faint: #aaa;
+    --kwtsms-gray: #6c757d;
+    --kwtsms-na-text: #9e9e9e;
+    --kwtsms-na-border: #e0e0e0;
+    --kwtsms-off: #ccc;
+    --kwtsms-orange: #FFA200;
+    --kwtsms-orange-soft: #FFF5E0;
+    --kwtsms-orange-soft2: #FFF8EC;
+    --kwtsms-orange-border: #FFE0A0;
+    --kwtsms-sky: #79CCF2;
+    --kwtsms-blue: #4AAFE0;
+    --kwtsms-red: #ef5350;
+    --kwtsms-ok: #2e7d32;
+    --kwtsms-ok-soft: rgba(46, 125, 50, 0.1);
+    --kwtsms-error-text: #c62828;
+    --kwtsms-error-bg: linear-gradient(135deg, #fce4ec, #ffcdd2);
+    --kwtsms-ok-bg: #d4edda;
+    --kwtsms-ok-bg-text: #155724;
+    --kwtsms-bad-bg: #f8d7da;
+    --kwtsms-bad-bg-text: #721c24;
+    --kwtsms-idle-bg: #e2e3e5;
+    --kwtsms-idle-bg-text: #383d41;
+}
+
 
 /* ═══════════════════════════════════════
    DASHBOARD
@@ -75,23 +115,23 @@
 
 /* Gateway Enabled: light green transparent bg, green text (consistent with Connected) */
 .kwtsms_pill_enabled {
-    background: rgba(46, 125, 50, 0.1);
-    color: #2e7d32;
-    border: 1px solid #2e7d32;
+    background: var(--kwtsms-ok-soft);
+    color: var(--kwtsms-ok);
+    border: 1px solid var(--kwtsms-ok);
 }
 
 /* Gateway Disabled: light gray bg, gray border, gray text */
 .kwtsms_pill_disabled {
-    background: #f5f5f5;
-    color: #888;
-    border: 1px solid #ccc;
+    background: var(--kwtsms-surface-hover);
+    color: var(--kwtsms-muted);
+    border: 1px solid var(--kwtsms-off);
 }
 
 /* Connected: light green transparent bg, green text */
 .kwtsms_pill_connected {
-    background: rgba(46, 125, 50, 0.1);
-    color: #2e7d32;
-    border: 1px solid #2e7d32;
+    background: var(--kwtsms-ok-soft);
+    color: var(--kwtsms-ok);
+    border: 1px solid var(--kwtsms-ok);
 }
 
 /* Error: dark red bg, white text */
@@ -129,7 +169,7 @@
 /* Last updated */
 .kwtsms_dash_updated {
     font-size: 0.82em;
-    color: #888;
+    color: var(--kwtsms-muted);
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -160,12 +200,12 @@
 
 /* Error banner */
 .kwtsms_dash_error {
-    background: linear-gradient(135deg, #fce4ec, #ffcdd2);
-    border-left: 4px solid #ef5350;
+    background: var(--kwtsms-error-bg);
+    border-left: 4px solid var(--kwtsms-red);
     border-radius: 8px;
     padding: 14px 20px;
     margin-bottom: 20px;
-    color: #c62828;
+    color: var(--kwtsms-error-text);
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -252,18 +292,18 @@
 
 /* Sender card: white with border */
 .kwtsms_dash_card_sender {
-    background: #fff;
-    border: 2px solid #FFA200;
+    background: var(--kwtsms-surface);
+    border: 2px solid var(--kwtsms-orange);
     box-shadow: 0 2px 12px rgba(255, 162, 0, 0.1);
 }
 
 .kwtsms_dash_card_sender .kwtsms_dash_card_icon {
-    background: #FFF5E0;
-    color: #FFA200;
+    background: var(--kwtsms-orange-soft);
+    color: var(--kwtsms-orange);
 }
 
 .kwtsms_dash_card_sender .kwtsms_dash_card_value {
-    color: #434345;
+    color: var(--kwtsms-text);
 }
 
 /* Card icon */
@@ -305,7 +345,7 @@
     font-weight: 500;
     margin-top: 3px;
     letter-spacing: 0.01em;
-    color: #888;
+    color: var(--kwtsms-muted);
 }
 
 /* ─── Stats Row ─── */
@@ -317,8 +357,8 @@
 }
 
 .kwtsms_dash_stat {
-    background: #fff;
-    border: 1px solid #eee;
+    background: var(--kwtsms-surface);
+    border: 1px solid var(--kwtsms-border);
     border-radius: 12px;
     padding: 20px 16px;
     text-align: center;
@@ -328,7 +368,7 @@
 }
 
 .kwtsms_dash_stat:hover {
-    border-color: #FFA200;
+    border-color: var(--kwtsms-orange);
     box-shadow: 0 4px 16px rgba(255, 162, 0, 0.1);
 }
 
@@ -345,7 +385,7 @@
 
 .kwtsms_dash_stat_label {
     font-size: 0.82em;
-    color: #888;
+    color: var(--kwtsms-muted);
     font-weight: 500;
     margin-top: 6px;
     text-transform: uppercase;
@@ -366,14 +406,14 @@
 .kwtsms_bar_red { background: linear-gradient(90deg, #ef5350, #e57373); }
 
 /* Brand colors */
-.kwtsms_color_orange { color: #FFA200; }
-.kwtsms_color_blue { color: #4AAFE0; }
-.kwtsms_color_red { color: #ef5350; }
+.kwtsms_color_orange { color: var(--kwtsms-orange); }
+.kwtsms_color_blue { color: var(--kwtsms-blue); }
+.kwtsms_color_red { color: var(--kwtsms-red); }
 
 /* ─── Quick Actions ─── */
 .kwtsms_dash_actions {
-    background: #FAFAFA;
-    border: 1px solid #eee;
+    background: var(--kwtsms-surface-alt);
+    border: 1px solid var(--kwtsms-border);
     border-radius: 14px;
     padding: 20px 24px;
 }
@@ -383,7 +423,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #aaa;
+    color: var(--kwtsms-faint);
     margin-bottom: 14px;
 }
 
@@ -418,23 +458,23 @@
 }
 
 .kwtsms_action_secondary {
-    background: #fff !important;
-    color: #434345 !important;
-    border: 1px solid #ddd !important;
+    background: var(--kwtsms-surface) !important;
+    color: var(--kwtsms-text) !important;
+    border: 1px solid var(--kwtsms-border-strong) !important;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
 }
 
 .kwtsms_action_secondary:hover {
-    border-color: #79CCF2 !important;
-    color: #4AAFE0 !important;
+    border-color: var(--kwtsms-sky) !important;
+    color: var(--kwtsms-blue) !important;
     box-shadow: 0 2px 10px rgba(121, 204, 242, 0.2) !important;
 }
 
 /* SMS Notifications card */
 .kwtsms_dash_notif_card {
     margin-top: 16px;
-    background: #fff;
-    border: 1px solid #eee;
+    background: var(--kwtsms-surface);
+    border: 1px solid var(--kwtsms-border);
     border-radius: 14px;
     padding: 20px 24px;
 }
@@ -451,17 +491,17 @@
     align-items: center;
     gap: 8px;
     font-size: 0.9em;
-    color: #434345;
+    color: var(--kwtsms-text);
     padding: 6px 0;
 }
 
 .kwtsms_notif_on {
-    color: #2e7d32;
+    color: var(--kwtsms-ok);
     font-size: 1.1em;
 }
 
 .kwtsms_notif_off {
-    color: #ccc;
+    color: var(--kwtsms-off);
     font-size: 1.1em;
 }
 
@@ -486,7 +526,7 @@
 .o_form_view:has(.kwtsms_dashboard) .o_form_button_cancel {
     font-size: 14px;
     padding: 6px 16px !important;
-    border: 1px solid #dee2e6 !important;
+    border: 1px solid var(--kwtsms-border-form) !important;
     border-radius: 4px;
     gap: 6px;
     display: inline-flex;
@@ -513,12 +553,12 @@
 }
 .o_form_view:has(.kwtsms_gateway_page) .o_form_button_cancel,
 .o_form_view:has(.kwtsms_dashboard) .o_form_button_cancel {
-    background-color: #fff !important;
-    color: #434345 !important;
+    background-color: var(--kwtsms-surface) !important;
+    color: var(--kwtsms-text) !important;
 }
 .o_form_view:has(.kwtsms_gateway_page) .o_form_button_cancel:hover,
 .o_form_view:has(.kwtsms_dashboard) .o_form_button_cancel:hover {
-    background-color: #f5f5f5 !important;
+    background-color: var(--kwtsms-surface-hover) !important;
 }
 
 /* Gateway status bar */
@@ -545,27 +585,27 @@
 
 /* Gateway sections */
 .kwtsms_gw_section {
-    background: #fff;
-    border: 1px solid #eee;
+    background: var(--kwtsms-surface);
+    border: 1px solid var(--kwtsms-border);
     border-radius: 14px;
     margin-bottom: 20px;
     overflow: hidden;
 }
 
 .kwtsms_gw_section_title {
-    background: #FAFAFA;
+    background: var(--kwtsms-surface-alt);
     padding: 14px 24px;
     font-weight: 700;
     font-size: 0.92em;
-    color: #434345;
-    border-bottom: 1px solid #eee;
+    color: var(--kwtsms-text);
+    border-bottom: 1px solid var(--kwtsms-border);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .kwtsms_gw_section_title i {
-    color: #FFA200;
+    color: var(--kwtsms-orange);
     width: 18px;
     text-align: center;
 }
@@ -589,7 +629,7 @@
     gap: 10px;
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--kwtsms-border-soft);
 }
 
 /* ═══════════════════════════════════════
@@ -603,27 +643,27 @@
 }
 
 .kwtsms_help_section {
-    background: #fff;
-    border: 1px solid #eee;
+    background: var(--kwtsms-surface);
+    border: 1px solid var(--kwtsms-border);
     border-radius: 14px;
     margin-bottom: 20px;
     overflow: hidden;
 }
 
 .kwtsms_help_section_title {
-    background: #FAFAFA;
+    background: var(--kwtsms-surface-alt);
     padding: 14px 24px;
     font-weight: 700;
     font-size: 0.92em;
-    color: #434345;
-    border-bottom: 1px solid #eee;
+    color: var(--kwtsms-text);
+    border-bottom: 1px solid var(--kwtsms-border);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .kwtsms_help_section_title i {
-    color: #FFA200;
+    color: var(--kwtsms-orange);
     width: 18px;
     text-align: center;
 }
@@ -651,25 +691,25 @@
 }
 
 .kwtsms_help_table th {
-    background: #FAFAFA;
+    background: var(--kwtsms-surface-alt);
     padding: 10px 14px;
     text-align: left;
     font-weight: 600;
     font-size: 0.88em;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #666;
-    border-bottom: 2px solid #eee;
+    color: var(--kwtsms-soft);
+    border-bottom: 2px solid var(--kwtsms-border);
 }
 
 .kwtsms_help_table td {
     padding: 10px 14px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--kwtsms-border-soft);
 }
 
 .kwtsms_help_table code {
-    background: #FFF5E0;
-    color: #FFA200;
+    background: var(--kwtsms-orange-soft);
+    color: var(--kwtsms-orange);
     padding: 2px 8px;
     border-radius: 4px;
     font-size: 0.92em;
@@ -688,21 +728,21 @@
     align-items: center;
     gap: 14px;
     padding: 14px 18px;
-    border: 1px solid #eee;
+    border: 1px solid var(--kwtsms-border);
     border-radius: 10px;
     text-decoration: none !important;
-    color: #434345 !important;
+    color: var(--kwtsms-text) !important;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .kwtsms_help_link:hover {
-    border-color: #FFA200;
+    border-color: var(--kwtsms-orange);
     box-shadow: 0 2px 10px rgba(255, 162, 0, 0.12);
 }
 
 .kwtsms_help_link i {
     font-size: 1.4em;
-    color: #FFA200;
+    color: var(--kwtsms-orange);
     width: 28px;
     text-align: center;
     flex-shrink: 0;
@@ -716,7 +756,7 @@
 .kwtsms_help_link span {
     display: block;
     font-size: 0.82em;
-    color: #888;
+    color: var(--kwtsms-muted);
     margin-top: 2px;
 }
 
@@ -736,18 +776,18 @@
 }
 
 .kwtsms_status_badge.kwtsms_connected {
-    background: #d4edda;
-    color: #155724;
+    background: var(--kwtsms-ok-bg);
+    color: var(--kwtsms-ok-bg-text);
 }
 
 .kwtsms_status_badge.kwtsms_disconnected {
-    background: #f8d7da;
-    color: #721c24;
+    background: var(--kwtsms-bad-bg);
+    color: var(--kwtsms-bad-bg-text);
 }
 
 .kwtsms_status_badge.kwtsms_not_configured {
-    background: #e2e3e5;
-    color: #383d41;
+    background: var(--kwtsms-idle-bg);
+    color: var(--kwtsms-idle-bg-text);
 }
 
 .kwtsms_status_dot {
@@ -762,15 +802,15 @@
 .kwtsms_not_configured .kwtsms_status_dot { background: #6c757d; }
 
 .kwtsms_status_badge.kwtsms_enabled {
-    background: #d4edda;
-    color: #155724;
+    background: var(--kwtsms-ok-bg);
+    color: var(--kwtsms-ok-bg-text);
 }
 
 .kwtsms_enabled .kwtsms_status_dot { background: #28a745; }
 
 .kwtsms_status_badge.kwtsms_disabled {
-    background: #f8d7da;
-    color: #721c24;
+    background: var(--kwtsms-bad-bg);
+    color: var(--kwtsms-bad-bg-text);
 }
 
 .kwtsms_disabled .kwtsms_status_dot { background: #dc3545; }
@@ -793,8 +833,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: #FFF8EC;
-    border: 2px solid #FFA200;
+    background: var(--kwtsms-orange-soft2);
+    border: 2px solid var(--kwtsms-orange);
     border-radius: 10px;
     padding: 12px 28px;
     text-align: center;
@@ -802,7 +842,7 @@
 
 .kwtsms_sender_card .kwtsms_sender_card_label {
     font-size: 0.75em;
-    color: #6c757d;
+    color: var(--kwtsms-gray);
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 2px;
@@ -811,7 +851,7 @@
 .kwtsms_sender_card .kwtsms_sender_card_value {
     font-size: 1.4em;
     font-weight: 700;
-    color: #FFA200;
+    color: var(--kwtsms-orange);
     white-space: nowrap;
 }
 
@@ -832,7 +872,7 @@
 
 .kwtsms_gateway_info_item .kwtsms_info_label {
     font-size: 0.8em;
-    color: #6c757d;
+    color: var(--kwtsms-gray);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -850,18 +890,18 @@
     gap: 6px;
     padding: 5px 14px;
     border-radius: 6px;
-    background: #FFF8EC;
-    color: #FFA200;
+    background: var(--kwtsms-orange-soft2);
+    color: var(--kwtsms-orange);
     font-size: 0.85em;
     font-weight: 500;
-    border: 1px solid #FFE0A0;
+    border: 1px solid var(--kwtsms-orange-border);
     white-space: nowrap;
 }
 
 .kwtsms_last_updated_pill.kwtsms_last_updated_na {
-    background: #f5f5f5;
-    color: #9e9e9e;
-    border-color: #e0e0e0;
+    background: var(--kwtsms-surface-hover);
+    color: var(--kwtsms-na-text);
+    border-color: var(--kwtsms-na-border);
 }
 
 .kwtsms_last_updated_pill .o_field_widget {
@@ -879,3 +919,4 @@
     width: 100% !important;
     min-height: 120px;
 }
+/* 2026-12-06 08:03 +03: tokens only; solid fills stay literal (same in both modes), shadows stay literal. #2225 */

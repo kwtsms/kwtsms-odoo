@@ -1,6 +1,6 @@
 {
     'name': 'kwtSMS Gateway',
-    'version': '17.0.4.0.0',
+    'version': '17.0.4.0.3',  # 2026-12-08 15:08 +03: matches 19.0.4.0.3 (Arabic, decimal credits, light/dark), #2258
     'summary': 'Send SMS via kwtSMS gateway with business event notifications',
     'description': """
 kwtSMS Gateway for Odoo
@@ -53,6 +53,10 @@ Send SMS via Kuwait's leading SMS gateway directly from Odoo. Features:
             'kwtsms_sms/static/src/css/kwtsms_styles.css',
             'kwtsms_sms/static/src/js/test_sms_widget.js',
             'kwtsms_sms/static/src/xml/test_sms_widget.xml',
+        ],
+        # 2026-12-06 08:03 +03: dark token values, loaded only in dark mode (web.assets_web_dark), #2225
+        'web.assets_web_dark': [
+            'kwtsms_sms/static/src/css/kwtsms_dark.dark.scss',
         ],
     },
     'external_dependencies': {},
