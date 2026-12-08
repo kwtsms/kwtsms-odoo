@@ -9,8 +9,12 @@ from odoo import SUPERUSER_ID, api
 
 
 def migrate(cr, version):
+    # 2026-12-08 15:39 +03: Onyx #2280 item 1: mask verification codes already stored in old OTP log rows
+    # (4+ digit runs, as the new _log_send does). #2258
+    cr.execute(r"""UPDATE kwtsms_sms_log SET message_body = regexp_replace(message_body, '\d{4,}', '******', 'g')
+                   WHERE recipient_type = 'otp' AND message_body ~ '\d{4,}'""")
     env = api.Environment(cr, SUPERUSER_ID, {})
-    langs = env['res.lang'].search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+    langs =env['res.lang'].search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
     if not langs:
         return
     cr.execute("SELECT id, name, body FROM kwtsms_sms_template")
