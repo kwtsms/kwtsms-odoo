@@ -743,12 +743,12 @@ class TestOtpResetAndSignupHardening(TransactionCase):
         cls.internal = cls.env['res.users'].create({
             'name': 'Reset Internal',
             'login': 'reset_internal@example.com',
-            'group_ids': [(6, 0, [cls.env.ref('base.group_user').id])],
+            'groups_id': [(6, 0, [cls.env.ref('base.group_user').id])],
         })
         cls.portal = cls.env['res.users'].create({
             'name': 'Reset Portal',
             'login': 'reset_portal@example.com',
-            'group_ids': [(6, 0, [cls.env.ref('base.group_portal').id])],
+            'groups_id': [(6, 0, [cls.env.ref('base.group_portal').id])],
         })
 
     def _reset(self, user):
