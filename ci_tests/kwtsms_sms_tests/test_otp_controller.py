@@ -661,6 +661,18 @@ def _fake_request(env, session=None):
     return req
 
 
+def _no_translate(src, *args, **kwargs):
+    """Stand-in for _(): the real one reads the live http request."""
+    return src % args if args else src
+
+
+def _call_route(controller_cls, name, **kwargs):
+    """Call a route method without the http.route wrapper (it checks the return type)."""
+    method = getattr(controller_cls, name)
+    method = getattr(method, 'original_endpoint', method)
+    return method(controller_cls(), **kwargs)
+
+
 @tagged('post_install', '-at_install')
 class TestOtpRateLimitHardening(TransactionCase):
     """Cooldown counts every token state; per-phone daily cap."""
@@ -690,7 +702,8 @@ class TestOtpRateLimitHardening(TransactionCase):
             'phone_daily_cap': 10,
         }
         config.update(overrides)
-        with patch.object(otp_mod, 'request', _fake_request(self.env)):
+        with patch.object(otp_mod, 'request', _fake_request(self.env)), \
+                patch.object(otp_mod, '_', _no_translate):
             return otp_mod.KwtSmsOtpController()._check_rate_limits(
                 self.PHONE, config,
             )
@@ -746,10 +759,13 @@ class TestOtpResetAndSignupHardening(TransactionCase):
         user.partner_id.write({'phone': self.PHONE})
         req = _fake_request(self.env)
         with patch.object(otp_mod, 'request', req), patch.object(
+            otp_mod, '_', _no_translate,
+        ), patch.object(
             otp_mod.KwtSmsOtpController, '_create_and_send_otp',
             return_value=None,
         ) as send:
-            res = otp_mod.KwtSmsResetController().otp_reset_password(
+            res = _call_route(
+                otp_mod.KwtSmsResetController, 'otp_reset_password',
                 phone=self.PHONE, country_code='965',
             )
         return res, send
@@ -787,10 +803,13 @@ class TestOtpResetAndSignupHardening(TransactionCase):
         weak = 'weakpass1'
         Users = type(self.env['res.users'])
         with patch.object(otp_mod, 'request', req), patch.object(
+            otp_mod, '_', _no_translate,
+        ), patch.object(
             Users, '_check_password_policy', create=True,
             side_effect=UserError('policy says no'),
         ) as policy:
-            res = otp_mod.KwtSmsResetController().otp_new_password(
+            res = _call_route(
+                otp_mod.KwtSmsResetController, 'otp_new_password',
                 password=weak, confirm_password=weak,
             )
         policy.assert_called_once()
@@ -818,13 +837,16 @@ class TestOtpSignupHardening(TransactionCase):
         req = _fake_request(self.env, session)
         fake_pw = 'Signup' + 'Pass-123'  # built at run time: a fake value, not a secret
         with patch.object(otp_mod, 'request', req), patch.object(
+            otp_mod, '_', _no_translate,
+        ), patch.object(
             otp_mod.KwtSmsOtpController, '_create_and_send_otp',
             return_value=None,
         ), patch.object(
             otp_mod.KwtSmsOtpController, '_check_rate_limits',
             return_value=None,
         ):
-            otp_mod.KwtSmsSignupController().web_auth_signup(
+            _call_route(
+                otp_mod.KwtSmsSignupController, 'web_auth_signup',
                 phone=self.PHONE, login='new_signup@example.com',
                 name='New Signup', password=fake_pw,
                 confirm_password=fake_pw,
