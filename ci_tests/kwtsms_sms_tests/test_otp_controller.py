@@ -711,3 +711,39 @@ class TestOtpRateLimitHardening(TransactionCase):
         self._token('expired')
         self.assertTrue(self._check(cooldown_seconds=0))
 
+
+@tagged('post_install', '-at_install')
+class TestOtpSignupHardening(TransactionCase):
+    """Signup step must not park the password in the session."""
+
+    PHONE = '99912345678'
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        ICP = cls.env['ir.config_parameter'].sudo()
+        ICP.set_param('kwtsms.enabled', 'True')
+        ICP.set_param('kwtsms.otp_signup', 'True')
+
+    def test_signup_session_holds_no_password(self):
+        """The signup step keeps the form data but never the password."""
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        session = {}
+        req = _fake_request(self.env, session)
+        with patch.object(otp_mod, 'request', req), patch.object(
+            otp_mod.KwtSmsOtpController, '_create_and_send_otp',
+            return_value=None,
+        ), patch.object(
+            otp_mod.KwtSmsOtpController, '_check_rate_limits',
+            return_value=None,
+        ):
+            otp_mod.KwtSmsSignupController().web_auth_signup(
+                phone=self.PHONE, login='new_signup@example.com',
+                name='New Signup', password='SignupPass-123',
+                confirm_password='SignupPass-123',
+            )
+        data = session.get('kwtsms_otp_signup_data')
+        self.assertTrue(data)
+        self.assertEqual(data.get('login'), 'new_signup@example.com')
+        self.assertNotIn('SignupPass-123', repr(session))
+        self.assertFalse([k for k in data if 'password' in k])
