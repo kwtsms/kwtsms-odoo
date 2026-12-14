@@ -33,6 +33,7 @@ class KwtSmsOtpController(http.Controller):
             'lockout_minutes': int(ICP.get_param('kwtsms.otp_lockout_minutes', '15')),
             'cooldown_seconds': int(ICP.get_param('kwtsms.otp_cooldown_seconds', '60')),
             'ip_daily_limit': int(ICP.get_param('kwtsms.otp_ip_daily_limit', '10')),
+            'phone_daily_cap': int(ICP.get_param('kwtsms.otp_daily_phone_cap', '10')),
             'remember_days': int(ICP.get_param('kwtsms.otp_remember_days', '30')),
         }
 
@@ -96,13 +97,21 @@ class KwtSmsOtpController(http.Controller):
         cooldown_cutoff = fields.Datetime.now() - timedelta(
             seconds=config['cooldown_seconds'],
         )
+        # Any state counts, so a locked or expired token cannot be used to skip the wait
         recent = Token.search([
             ('phone', '=', phone),
-            ('state', '=', 'pending'),
             ('create_date', '>', cooldown_cutoff),
         ], limit=1)
         if recent:
             return _('Please wait before requesting another code.')
+
+        # Per-phone daily cap (rolling 24 hours)
+        phone_count = Token.search_count([
+            ('phone', '=', phone),
+            ('create_date', '>', fields.Datetime.now() - timedelta(hours=24)),
+        ])
+        if phone_count >= config['phone_daily_cap']:
+            return _('Too many requests. Try again tomorrow.')
 
         # Per-IP daily limit
         today_start = fields.Datetime.now().replace(
