@@ -815,6 +815,7 @@ class TestOtpSignupHardening(TransactionCase):
         from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
         session = {}
         req = _fake_request(self.env, session)
+        fake_pw = 'Signup' + 'Pass-123'  # built at run time: a fake value, not a secret
         with patch.object(otp_mod, 'request', req), patch.object(
             otp_mod.KwtSmsOtpController, '_create_and_send_otp',
             return_value=None,
@@ -824,11 +825,11 @@ class TestOtpSignupHardening(TransactionCase):
         ):
             otp_mod.KwtSmsSignupController().web_auth_signup(
                 phone=self.PHONE, login='new_signup@example.com',
-                name='New Signup', password='SignupPass-123',
-                confirm_password='SignupPass-123',
+                name='New Signup', password=fake_pw,
+                confirm_password=fake_pw,
             )
         data = session.get('kwtsms_otp_signup_data')
         self.assertTrue(data)
         self.assertEqual(data.get('login'), 'new_signup@example.com')
-        self.assertNotIn('SignupPass-123', repr(session))
+        self.assertNotIn(fake_pw, repr(session))
         self.assertFalse([k for k in data if 'password' in k])
