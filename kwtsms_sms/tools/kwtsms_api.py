@@ -3,6 +3,7 @@
 import ast  # 2026-11-05 14:50 +03: read the manifest version for the User-Agent, #939
 import json
 import logging
+import math
 import os  # 2026-11-05 14:50 +03: locate __manifest__.py for the User-Agent, #939
 import re  # 2026-12-08 15:39 +03: mask OTP codes in the SMS log, #2258
 import time
@@ -699,9 +700,13 @@ class KwtSmsApi(SmsApiBase):
         balance_after = response.get('balance-after')
         if balance_after is not None:
             try:
+                value = float(balance_after)
+                # nan, inf and 1e309 parse as floats: never store them
+                if not math.isfinite(value):
+                    return
                 config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
                 # 2026-12-03 21:59 +03: float, decimal credits (#2172)
-                config.write({'balance_available': float(balance_after)})
+                config.write({'balance_available': value})
             except Exception as e:
                 _logger.warning('kwtSMS: Could not update balance: %s', e)
 
