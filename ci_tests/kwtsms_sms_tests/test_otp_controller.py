@@ -665,9 +665,9 @@ def _no_translate(src, *args, **kwargs):
     return src % args if args else src
 
 
-def _call_route(controller_cls, name, **kwargs):
+def _call_route(controller_cls, route_method, /, **kwargs):
     """Call a route method without the http.route wrapper (it checks the return type)."""
-    method = getattr(controller_cls, name)
+    method = getattr(controller_cls, route_method)
     method = getattr(method, 'original_endpoint', method)
     return method(controller_cls(), **kwargs)
 
