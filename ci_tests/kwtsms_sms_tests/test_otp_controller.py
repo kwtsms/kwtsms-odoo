@@ -715,14 +715,29 @@ class TestOtpRateLimitHardening(TransactionCase):
                 self._token(state)
                 self.assertTrue(self._check())
 
+    def _backdate_tokens(self, seconds=120):
+        """Move this phone's codes into the past, so the cooldown cannot hit them."""
+        # create_date is set by the ORM; a same-second create_date can still match the cooldown
+        self.env.cr.execute(
+            "UPDATE kwtsms_otp_token SET create_date = create_date - %s * interval '1 second'"
+            " WHERE phone = %s",
+            (seconds, self.PHONE),
+        )
+        self.Token.invalidate_model(['create_date'])
+
     def test_daily_phone_cap_refuses_eleventh_code(self):
         """Ten codes in 24 hours are allowed, the next one is refused."""
         for _i in range(9):
             self._token('expired')
+        self._backdate_tokens()
         # 9 codes so far, cooldown off: still allowed
         self.assertFalse(self._check(cooldown_seconds=0))
         self._token('expired')
-        self.assertTrue(self._check(cooldown_seconds=0))
+        self._backdate_tokens()
+        self.assertEqual(
+            self._check(cooldown_seconds=0),
+            'Too many requests. Try again tomorrow.',
+        )
 
 
 @tagged('post_install', '-at_install')
