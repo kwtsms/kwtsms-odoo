@@ -645,3 +645,69 @@ class TestOtpAuditLogging(TransactionCase):
         ])
         self.assertEqual(len(requests), 1)
         self.assertEqual(requests[0].id, log1.id)
+
+
+def _fake_request(env, session=None):
+    """Build a stand-in for odoo.http.request used by the controllers."""
+    req = MagicMock()
+    req.env = env
+    req.session = session if session is not None else {}
+    req.httprequest.remote_addr = '127.0.0.1'
+    req.httprequest.method = 'POST'
+    req.httprequest.headers = {}
+    req.redirect.side_effect = lambda url, *a, **k: ('redirect', url)
+    req.render.side_effect = lambda tpl, vals=None, *a, **k: ('render', tpl, vals)
+    return req
+
+
+@tagged('post_install', '-at_install')
+class TestOtpRateLimitHardening(TransactionCase):
+    """Cooldown counts every token state; per-phone daily cap."""
+
+    PHONE = '99912345678'
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Token = cls.env['kwtsms.otp.token'].sudo()
+
+    def _token(self, state):
+        _, hashed = generate_otp()
+        return self.Token.create({
+            'phone': self.PHONE,
+            'otp_hash': hashed,
+            'otp_type': 'portal_login',
+            'ip_address': '127.0.0.1',
+            'state': state,
+            'expires_at': fields.Datetime.now() + timedelta(minutes=5),
+        })
+
+    def _check(self, **overrides):
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        config = {
+            'cooldown_seconds': 60, 'ip_daily_limit': 1000,
+            'phone_daily_cap': 10,
+        }
+        config.update(overrides)
+        with patch.object(otp_mod, 'request', _fake_request(self.env)):
+            return otp_mod.KwtSmsOtpController()._check_rate_limits(
+                self.PHONE, config,
+            )
+
+    def test_locked_or_expired_token_still_blocks_resend(self):
+        """A non-pending token inside the cooldown window blocks a new code."""
+        for state in ('locked', 'expired'):
+            with self.subTest(state=state):
+                self.Token.search([('phone', '=', self.PHONE)]).unlink()
+                self._token(state)
+                self.assertTrue(self._check())
+
+    def test_daily_phone_cap_refuses_eleventh_code(self):
+        """Ten codes in 24 hours are allowed, the next one is refused."""
+        for _i in range(9):
+            self._token('expired')
+        # 9 codes so far, cooldown off: still allowed
+        self.assertFalse(self._check(cooldown_seconds=0))
+        self._token('expired')
+        self.assertTrue(self._check(cooldown_seconds=0))
+
