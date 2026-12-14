@@ -117,7 +117,12 @@ class KwtSmsApi(SmsApiBase):
                 not config.last_verified
                 or config.last_verified < fields.Datetime.now() - timedelta(hours=24)
             )
-            if stale:
+            # After a refresh try, the next one waits 15 minutes, so a failing refresh
+            # does not call the balance API on every send.
+            now_ts = int(time.time())
+            last_try = ICP.get_str('kwtsms.balance_sync_tried', '') or ''
+            if stale and (not last_try.isdigit() or now_ts - int(last_try) >= 900):
+                ICP.set_str('kwtsms.balance_sync_tried', str(now_ts))
                 resp = self.check_balance()
                 if resp.get('result') == 'OK':
                     balance = resp.get('available', 0)
