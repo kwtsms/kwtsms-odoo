@@ -736,10 +736,10 @@ class TestOtpResetAndSignupHardening(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         ICP = cls.env['ir.config_parameter'].sudo()
-        ICP.set_param('kwtsms.enabled', 'True')
-        ICP.set_param('kwtsms.otp_password_reset', 'True')
-        ICP.set_param('kwtsms.otp_signup', 'True')
-        ICP.set_param('kwtsms.otp_reset_internal', 'False')
+        ICP.set_str('kwtsms.enabled', 'True')
+        ICP.set_str('kwtsms.otp_password_reset', 'True')
+        ICP.set_str('kwtsms.otp_signup', 'True')
+        ICP.set_str('kwtsms.otp_reset_internal', 'False')
         cls.internal = cls.env['res.users'].create({
             'name': 'Reset Internal',
             'login': 'reset_internal@example.com',
@@ -778,7 +778,7 @@ class TestOtpResetAndSignupHardening(TransactionCase):
 
     def test_internal_user_sms_reset_allowed_by_setting(self):
         """The setting re-enables SMS reset for internal users."""
-        self.env['ir.config_parameter'].sudo().set_param(
+        self.env['ir.config_parameter'].sudo().set_str(
             'kwtsms.otp_reset_internal', 'True',
         )
         res, send = self._reset(self.internal)
@@ -827,8 +827,8 @@ class TestOtpSignupHardening(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         ICP = cls.env['ir.config_parameter'].sudo()
-        ICP.set_param('kwtsms.enabled', 'True')
-        ICP.set_param('kwtsms.otp_signup', 'True')
+        ICP.set_str('kwtsms.enabled', 'True')
+        ICP.set_str('kwtsms.otp_signup', 'True')
 
     def test_signup_session_holds_no_password(self):
         """The signup step keeps the form data but never the password."""

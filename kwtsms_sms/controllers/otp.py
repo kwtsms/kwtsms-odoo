@@ -876,7 +876,7 @@ class KwtSmsResetController(http.Controller):
         user = users[0]
 
         # Internal users keep their own login and 2FA: no SMS reset unless allowed
-        if not user.share and ICP.get_param(
+        if not user.share and ICP.get_str(
             'kwtsms.otp_reset_internal', 'False',
         ) != 'True':
             otp_ctrl._log_otp(
