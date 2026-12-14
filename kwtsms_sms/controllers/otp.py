@@ -851,6 +851,12 @@ class KwtSmsResetController(http.Controller):
         otp_ctrl = KwtSmsOtpController()
         config = otp_ctrl._get_otp_config()
 
+        # Rate limits first, so every phone (unknown, staff or customer) takes the same path
+        rate_error = otp_ctrl._check_rate_limits(normalized, config)
+        if rate_error:
+            # Show generic message (anti-enumeration)
+            return request.redirect('/web/login?kwtsms_reset_sent=1')
+
         # Look up user by phone (anti-enumeration: generic message regardless)
         Partner = request.env['res.partner'].sudo()
         partners = Partner.search([
@@ -879,12 +885,6 @@ class KwtSmsResetController(http.Controller):
                 'user_not_found', phone=normalized, user_id=user.id,
                 otp_type='password_reset', error_reason='internal_user',
             )
-            return request.redirect('/web/login?kwtsms_reset_sent=1')
-
-        # Rate limits
-        rate_error = otp_ctrl._check_rate_limits(normalized, config)
-        if rate_error:
-            # Show generic message (anti-enumeration)
             return request.redirect('/web/login?kwtsms_reset_sent=1')
 
         # Generate and send OTP

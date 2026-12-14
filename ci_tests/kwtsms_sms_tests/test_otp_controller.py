@@ -806,6 +806,18 @@ class TestOtpResetAndSignupHardening(TransactionCase):
         send.assert_called_once()
         self.assertEqual(res, ('redirect', '/kwtsms/otp/verify'))
 
+    def test_rate_limit_runs_before_user_lookup(self):
+        """A rate-limited phone gets the generic answer before any user check."""
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        Ctrl = otp_mod.KwtSmsOtpController
+        with patch.object(Ctrl, '_check_rate_limits', return_value='limited') as rate, \
+                patch.object(Ctrl, '_log_otp') as log:
+            res, send = self._reset(self.internal)
+        rate.assert_called_once()
+        log.assert_not_called()
+        send.assert_not_called()
+        self.assertEqual(res, ('redirect', '/web/login?kwtsms_reset_sent=1'))
+
     def test_new_password_runs_policy_check(self):
         """The password policy hook is called and its error is shown."""
         from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
