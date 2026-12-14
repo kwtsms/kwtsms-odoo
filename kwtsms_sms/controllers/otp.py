@@ -1046,7 +1046,10 @@ class KwtSmsSignupController(http.Controller):
             return request.redirect('/web/signup?kwtsms_error=rate_limit')
 
         # Store signup form data in session for after OTP verify
-        request.session['kwtsms_otp_signup_data'] = kwargs
+        # (never the password: the session is not a place for it)
+        request.session['kwtsms_otp_signup_data'] = {
+            k: v for k, v in kwargs.items() if 'password' not in k.lower()
+        }
         request.session['kwtsms_otp_signup_phone'] = normalized
 
         # Generate and send OTP
