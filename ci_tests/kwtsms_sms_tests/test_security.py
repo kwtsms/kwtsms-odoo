@@ -474,7 +474,7 @@ class TestGatewayLoginAndPhoneFields(TransactionCase):
         cls.manager = cls.env['res.users'].create({
             'name': 'Gateway Manager',
             'login': 'gw_manager@example.com',
-            'group_ids': [(6, 0, [
+            'groups_id': [(6, 0, [
                 cls.env.ref('kwtsms_sms.group_kwtsms_manager').id,
             ])],
         })
@@ -508,7 +508,7 @@ class TestGatewayLoginAndPhoneFields(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'Plain Internal',
             'login': 'plain_internal@example.com',
-            'group_ids': [(6, 0, [self.env.ref('base.group_user').id])],
+            'groups_id': [(6, 0, [self.env.ref('base.group_user').id])],
         })
         with self.assertRaises(AccessError):
             self.config.with_user(user).read(['cfg_admin_phone'])
