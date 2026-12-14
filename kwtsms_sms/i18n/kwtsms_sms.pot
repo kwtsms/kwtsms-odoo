@@ -1341,6 +1341,12 @@ msgid "Only administrators can send test SMS."
 msgstr ""
 
 #. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
+msgid "Only administrators can manage the gateway login."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_form
 msgid "Open Related Record"
 msgstr ""
