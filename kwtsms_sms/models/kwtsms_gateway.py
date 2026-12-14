@@ -140,31 +140,36 @@ class KwtSmsGatewayConfig(models.Model):
         inverse='_inverse_cfg_auto_payment_received',
     )
 
-    # Admin notification phone fields
+    # Admin notification phone fields (restricted: not readable by every internal user)
     cfg_admin_phone = fields.Char(
         string='Admin Phone (General)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_sales = fields.Char(
         string='Admin Phone (Sales)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_sales',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_inventory = fields.Char(
         string='Admin Phone (Inventory)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_inventory',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_accounting = fields.Char(
         string='Admin Phone (Accounting)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_accounting',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_crm = fields.Char(
         string='Admin Phone (CRM)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_crm',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
 
     # Admin notification toggles
