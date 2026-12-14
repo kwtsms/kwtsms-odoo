@@ -8,6 +8,7 @@ from datetime import timedelta
 import pytz
 
 from odoo import models, fields, api, _
+from odoo.exceptions import AccessError
 
 _logger = logging.getLogger(__name__)
 
@@ -764,8 +765,14 @@ class KwtSmsGatewayConfig(models.Model):
     # Actions: Login, Logout, Refresh, Test SMS
     # ═══════════════════════════════════════
 
+    def _check_gateway_admin(self):
+        """Only Settings administrators may change or use the stored API login."""
+        if not self.env.user.has_group('base.group_system'):
+            raise AccessError(_('Only administrators can manage the gateway login.'))
+
     def action_login(self):
         """Save credentials, verify connection, auto-select first sender ID."""
+        self._check_gateway_admin()
         self.ensure_one()
         self.action_login_verify()
 
@@ -788,6 +795,7 @@ class KwtSmsGatewayConfig(models.Model):
         Returns:
             dict: Notification action with success or error message.
         """
+        self._check_gateway_admin()
         self.ensure_one()
         ICP = self.env['ir.config_parameter'].sudo()
         username = ICP.get_str('kwtsms.api_username', '')
@@ -849,6 +857,7 @@ class KwtSmsGatewayConfig(models.Model):
 
     def action_logout(self):
         """Log out: clear credentials and reset gateway state."""
+        self._check_gateway_admin()
         ICP = self.env['ir.config_parameter'].sudo()
         ICP.set_str('kwtsms.api_username', '')
         ICP.set_str('kwtsms.api_password', '')
@@ -871,6 +880,7 @@ class KwtSmsGatewayConfig(models.Model):
 
     def action_refresh_dashboard(self):
         """Refresh dashboard data by re-verifying credentials and fetching latest data."""
+        self._check_gateway_admin()
         self.ensure_one()
         ICP = self.env['ir.config_parameter'].sudo()
         username = ICP.get_str('kwtsms.api_username', '')
