@@ -713,6 +713,91 @@ class TestOtpRateLimitHardening(TransactionCase):
 
 
 @tagged('post_install', '-at_install')
+class TestOtpResetAndSignupHardening(TransactionCase):
+    """SMS reset for internal users, password policy, signup session."""
+
+    PHONE = '99912345678'
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        ICP = cls.env['ir.config_parameter'].sudo()
+        ICP.set_param('kwtsms.enabled', 'True')
+        ICP.set_param('kwtsms.otp_password_reset', 'True')
+        ICP.set_param('kwtsms.otp_signup', 'True')
+        ICP.set_param('kwtsms.otp_reset_internal', 'False')
+        cls.internal = cls.env['res.users'].create({
+            'name': 'Reset Internal',
+            'login': 'reset_internal@example.com',
+            'group_ids': [(6, 0, [cls.env.ref('base.group_user').id])],
+        })
+        cls.portal = cls.env['res.users'].create({
+            'name': 'Reset Portal',
+            'login': 'reset_portal@example.com',
+            'group_ids': [(6, 0, [cls.env.ref('base.group_portal').id])],
+        })
+
+    def _reset(self, user):
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        self.env['res.partner'].search([
+            ('kwtsms_phone_normalized', '=', self.PHONE),
+        ]).write({'phone': False})
+        user.partner_id.write({'phone': self.PHONE})
+        req = _fake_request(self.env)
+        with patch.object(otp_mod, 'request', req), patch.object(
+            otp_mod.KwtSmsOtpController, '_create_and_send_otp',
+            return_value=None,
+        ) as send:
+            res = otp_mod.KwtSmsResetController().otp_reset_password(
+                phone=self.PHONE, country_code='965',
+            )
+        return res, send
+
+    def test_internal_user_sms_reset_refused_generic_answer(self):
+        """Internal user: no SMS, same generic redirect as an unknown phone."""
+        res, send = self._reset(self.internal)
+        send.assert_not_called()
+        self.assertEqual(res, ('redirect', '/web/login?kwtsms_reset_sent=1'))
+
+    def test_internal_user_sms_reset_allowed_by_setting(self):
+        """The setting re-enables SMS reset for internal users."""
+        self.env['ir.config_parameter'].sudo().set_param(
+            'kwtsms.otp_reset_internal', 'True',
+        )
+        res, send = self._reset(self.internal)
+        send.assert_called_once()
+        self.assertEqual(res, ('redirect', '/kwtsms/otp/verify'))
+
+    def test_portal_user_sms_reset_still_works(self):
+        """Portal user still gets a code and goes to the verify page."""
+        res, send = self._reset(self.portal)
+        send.assert_called_once()
+        self.assertEqual(res, ('redirect', '/kwtsms/otp/verify'))
+
+    def test_new_password_runs_policy_check(self):
+        """The password policy hook is called and its error is shown."""
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        from odoo.exceptions import UserError
+        session = {'kwtsms_otp_reset_verified': {
+            'verified_at': fields.Datetime.now().isoformat(),
+            'user_id': self.portal.id,
+        }}
+        req = _fake_request(self.env, session)
+        weak = 'weakpass1'
+        Users = type(self.env['res.users'])
+        with patch.object(otp_mod, 'request', req), patch.object(
+            Users, '_check_password_policy', create=True,
+            side_effect=UserError('policy says no'),
+        ) as policy:
+            res = otp_mod.KwtSmsResetController().otp_new_password(
+                password=weak, confirm_password=weak,
+            )
+        policy.assert_called_once()
+        self.assertEqual(res[0], 'render')
+        self.assertIn('policy says no', res[2]['error'])
+
+
+@tagged('post_install', '-at_install')
 class TestOtpSignupHardening(TransactionCase):
     """Signup step must not park the password in the session."""
 

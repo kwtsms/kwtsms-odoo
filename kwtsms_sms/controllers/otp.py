@@ -6,6 +6,7 @@ import secrets
 from datetime import datetime, timedelta
 
 from odoo import http, fields, _
+from odoo.exceptions import UserError
 from odoo.http import request
 
 from odoo.addons.kwtsms_sms.tools.otp_service import (
@@ -871,6 +872,16 @@ class KwtSmsResetController(http.Controller):
 
         user = users[0]
 
+        # Internal users keep their own login and 2FA: no SMS reset unless allowed
+        if not user.share and ICP.get_param(
+            'kwtsms.otp_reset_internal', 'False',
+        ) != 'True':
+            otp_ctrl._log_otp(
+                'user_not_found', phone=normalized, user_id=user.id,
+                otp_type='password_reset', error_reason='internal_user',
+            )
+            return request.redirect('/web/login?kwtsms_reset_sent=1')
+
         # Rate limits
         rate_error = otp_ctrl._check_rate_limits(normalized, config)
         if rate_error:
@@ -950,6 +961,17 @@ class KwtSmsResetController(http.Controller):
                     'error': _('Passwords do not match.'),
                 },
             )
+
+        # Apply the Odoo password policy when auth_password_policy is installed
+        if hasattr(user, '_check_password_policy'):
+            try:
+                user._check_password_policy([password])
+            except UserError as e:
+                return request.render(
+                    'kwtsms_sms.kwtsms_otp_new_password_template', {
+                        'error': str(e),
+                    },
+                )
 
         # Set the new password
         try:
