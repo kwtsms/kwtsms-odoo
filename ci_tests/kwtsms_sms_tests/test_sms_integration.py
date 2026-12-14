@@ -399,6 +399,25 @@ class TestKwtSmsApi(TransactionCase):
         })
 
     @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.KwtSmsApi._api_call')
+    def test_failed_balance_refresh_waits_15_minutes(self, mock_api_call):
+        """A failed stale-balance refresh is not tried again for 15 minutes."""
+        import time as time_mod
+        mock_api_call.return_value = {'result': 'ERROR', 'code': 'ERR003', 'description': 'auth'}
+        config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
+        config.write({'balance_available': 5, 'last_verified': False})
+        ICP = self.env['ir.config_parameter'].sudo()
+        ICP.set_param('kwtsms.balance_sync_tried', False)
+
+        api = self._get_api()
+        self.assertIsNone(api._preflight_checks())
+        self.assertIsNone(api._preflight_checks())
+        self.assertEqual(mock_api_call.call_count, 1)
+
+        ICP.set_param('kwtsms.balance_sync_tried', str(int(time_mod.time()) - 900))
+        self.assertIsNone(api._preflight_checks())
+        self.assertEqual(mock_api_call.call_count, 2)
+
+    @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.KwtSmsApi._api_call')
     def test_fetch_sender_ids(self, mock_api_call):
         """Test fetch_sender_ids sends correct payload."""
         mock_api_call.return_value = {
