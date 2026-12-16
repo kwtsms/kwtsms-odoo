@@ -670,6 +670,7 @@ msgstr "جهة الاتصال"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Could not send code. Please try again."
 msgstr "تعذر إرسال الرمز. يرجى المحاولة مرة أخرى."
 
@@ -1495,6 +1496,7 @@ msgstr "يرجى إدخال اسم المستخدم وكلمة المرور أو
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
 #, python-format
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Please wait before requesting another code."
 msgstr "يرجى الانتظار قبل طلب رمز آخر."
 
@@ -2328,3 +2330,43 @@ msgstr ""
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_invoice_posted_ar
 msgid "فاتورة\nعزيزي {customer_name}, تم اصدار الفاتورة {invoice_name} بمبلغ {amount} من {company_name}. يرجى ترتيب الدفع في اقرب وقت."
 msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number"
+msgstr "رقم الجوال"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number verified. Enter your password to finish signing up."
+msgstr "تم التحقق من رقم الجوال. أدخل كلمة المرور لإكمال التسجيل."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter a valid mobile number."
+msgstr "يرجى إدخال رقم جوال صحيح."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter your mobile number."
+msgstr "يرجى إدخال رقم الجوال."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please try again."
+msgstr "يرجى المحاولة مرة أخرى."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The mobile number does not match the verified number. Please verify it again."
+msgstr "رقم الجوال لا يطابق الرقم الذي تم التحقق منه. يرجى التحقق منه مرة أخرى."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The verification has expired. Please sign up again."
+msgstr "انتهت صلاحية التحقق. يرجى التسجيل مرة أخرى."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "We send a verification code to this number by SMS."
+msgstr "سنرسل رمز التحقق إلى هذا الرقم برسالة SMS."
