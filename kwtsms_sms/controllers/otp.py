@@ -219,7 +219,15 @@ class KwtSmsOtpController(http.Controller):
         """Finalize session after successful OTP and set device cookie."""
         # Finalize session (Odoo native MFA completion)
         # finalize() pops pre_uid/pre_login and sets uid on session
-        request.session.finalize(request.env)
+        session = request.session
+        session.pop('kwtsms_otp_passwordless_uid', None)
+        if not session.get('pre_uid'):
+            # Phone login has no password step, so Odoo never set pre_uid/pre_login: set them
+            # for the verified user, else finalize() fails with KeyError
+            user = request.env['res.users'].sudo().browse(uid)
+            session['pre_login'] = user.login
+            session['pre_uid'] = user.id
+        session.finalize(request.env)
 
         # Build redirect response
         response = request.redirect('/web')
@@ -525,8 +533,9 @@ class KwtSmsOtpController(http.Controller):
 
     def _handle_get(self, uid, user, phone, otp_type, config):
         """Handle GET request: check trust, send OTP, show form."""
-        # Check device trust first
-        if self._check_device_trust(uid, config):
+        # Check device trust first. Never for phone login: there the code is the only
+        # factor, so a remembered browser would log in with just a phone number.
+        if otp_type != 'passwordless' and self._check_device_trust(uid, config):
             return self._finalize_login(uid, config)
 
         if not phone:
@@ -705,6 +714,17 @@ class KwtSmsOtpController(http.Controller):
             return request.redirect('/web/login?kwtsms_phone_sent=1')
 
         user = users[0]
+
+        # A user with another two-step method (for example an authenticator app) must not
+        # be able to skip it with an SMS code alone
+        mfa = user._mfa_type()
+        if mfa and mfa != 'sms_otp':
+            self._log_otp(
+                'request', phone=normalized, user_id=user.id,
+                otp_type='passwordless', error_reason='other two-step method active',
+            )
+            # Generic message (anti-enumeration)
+            return request.redirect('/web/login?kwtsms_phone_sent=1')
 
         # Check rate limits
         rate_error = self._check_rate_limits(normalized, config)
