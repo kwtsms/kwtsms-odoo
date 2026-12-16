@@ -1007,3 +1007,121 @@ class TestOtpPhoneLoginFinalize(TransactionCase):
         self.assertEqual(res, ('redirect', '/kwtsms/otp/verify'))
         self.assertEqual(session.get('kwtsms_otp_passwordless_uid'), self.user.id)
 
+
+@tagged('post_install', '-at_install')
+class TestOtpSignupProofBinding(TransactionCase):
+    """The signup proof is bound to the verified phone and used once."""
+
+    PHONE = '99912345678'
+    OTHER = '99912345679'
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        ICP = cls.env['ir.config_parameter'].sudo()
+        ICP.set_param('kwtsms.enabled', 'True')
+        ICP.set_param('kwtsms.otp_signup', 'True')
+        ICP.set_param('kwtsms.default_country_code', '965')
+
+    def _proof(self, phone=None, age_seconds=0):
+        import json
+        from datetime import datetime
+        return json.dumps({
+            'phone': phone or self.PHONE,
+            'verified_at': (
+                datetime.utcnow() - timedelta(seconds=age_seconds)
+            ).isoformat(),
+            'nonce': 'n',
+        })
+
+    def _signup(self, session, create_login=None, **form):
+        """POST /web/signup; the stock signup is a stub that may create the user."""
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        from odoo.addons.auth_signup.controllers.main import AuthSignupHome
+        env = self.env
+
+        def fake_signup(self_ctrl, *a, **kw):
+            if create_login:
+                env['res.users'].sudo().create({
+                    'name': 'Signed Up', 'login': create_login,
+                    'group_ids': [(6, 0, [env.ref('base.group_portal').id])],
+                })
+            return ('signup', kw.get('login'))
+
+        req = _fake_request(self.env, session)
+        with patch.object(otp_mod, 'request', req), patch.object(
+            otp_mod, '_', _no_translate,
+        ), patch.object(AuthSignupHome, 'web_auth_signup', fake_signup), patch.object(
+            otp_mod.KwtSmsOtpController, '_create_and_send_otp', return_value=None,
+        ) as send, patch.object(
+            otp_mod.KwtSmsOtpController, '_check_rate_limits', return_value=None,
+        ):
+            res = _call_route(otp_mod.KwtSmsSignupController, 'web_auth_signup', **form)
+        return res, send
+
+    def test_other_phone_than_verified_is_refused(self):
+        """Verified phone A, form phone B: no account, proof gone, no new SMS."""
+        session = {'kwtsms_otp_verified_phone': self._proof(),
+                   'kwtsms_otp_signup_data': {'login': 'x@example.com'}}
+        res, send = self._signup(
+            session, create_login='mismatch@example.com',
+            phone=self.OTHER, login='mismatch@example.com', name='M',
+        )
+        self.assertEqual(res, ('redirect', '/web/signup?kwtsms_error=phone_mismatch'))
+        self.assertNotIn('kwtsms_otp_verified_phone', session)
+        self.assertNotIn('kwtsms_otp_signup_data', session)
+        send.assert_not_called()
+        self.assertFalse(
+            self.env['res.users'].search([('login', '=', 'mismatch@example.com')]),
+        )
+
+    def test_empty_phone_with_proof_is_refused(self):
+        """A proof with no phone in the form does not create an account."""
+        session = {'kwtsms_otp_verified_phone': self._proof()}
+        res, _send = self._signup(session, login='nophone@example.com', name='N')
+        self.assertEqual(res, ('redirect', '/web/signup?kwtsms_error=phone_mismatch'))
+        self.assertNotIn('kwtsms_otp_verified_phone', session)
+
+    def test_same_phone_other_format_creates_account_with_phone(self):
+        """Same number in another format passes; the new account keeps the verified phone."""
+        session = {'kwtsms_otp_verified_phone': self._proof()}
+        res, _send = self._signup(
+            session, create_login='match@example.com',
+            phone='+999 1234 5678', login='match@example.com', name='OK',
+        )
+        self.assertEqual(res, ('signup', 'match@example.com'))
+        self.assertNotIn('kwtsms_otp_verified_phone', session)
+        user = self.env['res.users'].search([('login', '=', 'match@example.com')])
+        self.assertEqual(user.partner_id.kwtsms_phone_normalized, self.PHONE)
+
+    def test_proof_is_single_use(self):
+        """After one signup the proof is gone: the next POST starts a new verification."""
+        session = {'kwtsms_otp_verified_phone': self._proof()}
+        self._signup(session, create_login='once@example.com',
+                     phone=self.PHONE, login='once@example.com', name='O')
+        res, send = self._signup(session, create_login='twice@example.com',
+                                 phone=self.PHONE, login='twice@example.com', name='T')
+        self.assertEqual(res, ('redirect', '/kwtsms/otp/verify'))
+        send.assert_called_once()
+        self.assertFalse(
+            self.env['res.users'].search([('login', '=', 'twice@example.com')]),
+        )
+
+    def test_expired_proof_is_removed(self):
+        """A proof older than 10 minutes is refused and removed."""
+        session = {'kwtsms_otp_verified_phone': self._proof(age_seconds=601)}
+        res, _send = self._signup(
+            session, phone=self.PHONE, login='late@example.com', name='L',
+        )
+        self.assertEqual(res, ('redirect', '/web/signup?kwtsms_error=expired'))
+        self.assertNotIn('kwtsms_otp_verified_phone', session)
+
+    def test_existing_account_phone_not_overwritten(self):
+        """Signup with a login that already exists never writes the phone onto that account."""
+        existing = self.env['res.users'].create({
+            'name': 'Existing', 'login': 'existing@example.com',
+            'group_ids': [(6, 0, [self.env.ref('base.group_portal').id])],
+        })
+        session = {'kwtsms_otp_verified_phone': self._proof()}
+        self._signup(session, phone=self.PHONE, login='existing@example.com', name='E')
+        self.assertFalse(existing.partner_id.phone)
