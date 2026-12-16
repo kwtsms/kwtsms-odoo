@@ -910,13 +910,13 @@ class TestOtpPhoneLoginFinalize(TransactionCase):
         cls.user = cls.env['res.users'].create({
             'name': 'Phone Login User',
             'login': 'phone_login@example.com',
-            'group_ids': [(6, 0, [cls.env.ref('base.group_portal').id])],
+            'groups_id': [(6, 0, [cls.env.ref('base.group_portal').id])],
         })
         cls.user.partner_id.write({'phone': cls.PHONE})
         cls.other = cls.env['res.users'].create({
             'name': 'Password Stage User',
             'login': 'password_stage@example.com',
-            'group_ids': [(6, 0, [cls.env.ref('base.group_portal').id])],
+            'groups_id': [(6, 0, [cls.env.ref('base.group_portal').id])],
         })
 
     def _finalize(self, session):
@@ -1044,7 +1044,7 @@ class TestOtpSignupProofBinding(TransactionCase):
             if create_login:
                 env['res.users'].sudo().create({
                     'name': 'Signed Up', 'login': create_login,
-                    'group_ids': [(6, 0, [env.ref('base.group_portal').id])],
+                    'groups_id': [(6, 0, [env.ref('base.group_portal').id])],
                 })
             return ('signup', kw.get('login'))
 
@@ -1120,7 +1120,7 @@ class TestOtpSignupProofBinding(TransactionCase):
         """Signup with a login that already exists never writes the phone onto that account."""
         existing = self.env['res.users'].create({
             'name': 'Existing', 'login': 'existing@example.com',
-            'group_ids': [(6, 0, [self.env.ref('base.group_portal').id])],
+            'groups_id': [(6, 0, [self.env.ref('base.group_portal').id])],
         })
         session = {'kwtsms_otp_verified_phone': self._proof()}
         self._signup(session, phone=self.PHONE, login='existing@example.com', name='E')
