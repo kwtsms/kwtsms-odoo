@@ -6,6 +6,7 @@ import secrets
 from datetime import datetime, timedelta
 
 from odoo import http, fields, _
+from odoo.exceptions import UserError
 from odoo.http import request
 
 from odoo.addons.kwtsms_sms.tools.otp_service import (
@@ -33,6 +34,7 @@ class KwtSmsOtpController(http.Controller):
             'lockout_minutes': int(ICP.get_param('kwtsms.otp_lockout_minutes', '15')),
             'cooldown_seconds': int(ICP.get_param('kwtsms.otp_cooldown_seconds', '60')),
             'ip_daily_limit': int(ICP.get_param('kwtsms.otp_ip_daily_limit', '10')),
+            'phone_daily_cap': int(ICP.get_param('kwtsms.otp_daily_phone_cap', '10')),
             'remember_days': int(ICP.get_param('kwtsms.otp_remember_days', '30')),
         }
 
@@ -97,13 +99,21 @@ class KwtSmsOtpController(http.Controller):
         cooldown_cutoff = fields.Datetime.now() - timedelta(
             seconds=config['cooldown_seconds'],
         )
+        # Any state counts, so a locked or expired token cannot be used to skip the wait
         recent = Token.search([
             ('phone', '=', phone),
-            ('state', '=', 'pending'),
             ('create_date', '>', cooldown_cutoff),
         ], limit=1)
         if recent:
             return _('Please wait before requesting another code.')
+
+        # Per-phone daily cap (rolling 24 hours)
+        phone_count = Token.search_count([
+            ('phone', '=', phone),
+            ('create_date', '>', fields.Datetime.now() - timedelta(hours=24)),
+        ])
+        if phone_count >= config['phone_daily_cap']:
+            return _('Too many requests. Try again tomorrow.')
 
         # Per-IP daily limit
         today_start = fields.Datetime.now().replace(
@@ -209,7 +219,15 @@ class KwtSmsOtpController(http.Controller):
         """Finalize session after successful OTP and set device cookie."""
         # Finalize session (Odoo native MFA completion)
         # finalize() pops pre_uid/pre_login and sets uid on session
-        request.session.finalize(request.env)
+        session = request.session
+        session.pop('kwtsms_otp_passwordless_uid', None)
+        if not session.get('pre_uid'):
+            # Phone login has no password step, so Odoo never set pre_uid/pre_login: set them
+            # for the verified user, else finalize() fails with KeyError
+            user = request.env['res.users'].sudo().browse(uid)
+            session['pre_login'] = user.login
+            session['pre_uid'] = user.id
+        session.finalize(request.env)
 
         # Build redirect response
         response = request.redirect('/web')
@@ -515,8 +533,9 @@ class KwtSmsOtpController(http.Controller):
 
     def _handle_get(self, uid, user, phone, otp_type, config):
         """Handle GET request: check trust, send OTP, show form."""
-        # Check device trust first
-        if self._check_device_trust(uid, config):
+        # Check device trust first. Never for phone login: there the code is the only
+        # factor, so a remembered browser would log in with just a phone number.
+        if otp_type != 'passwordless' and self._check_device_trust(uid, config):
             return self._finalize_login(uid, config)
 
         if not phone:
@@ -696,6 +715,17 @@ class KwtSmsOtpController(http.Controller):
 
         user = users[0]
 
+        # A user with another two-step method (for example an authenticator app) must not
+        # be able to skip it with an SMS code alone
+        mfa = user._mfa_type()
+        if mfa and mfa != 'sms_otp':
+            self._log_otp(
+                'request', phone=normalized, user_id=user.id,
+                otp_type='passwordless', error_reason='other two-step method active',
+            )
+            # Generic message (anti-enumeration)
+            return request.redirect('/web/login?kwtsms_phone_sent=1')
+
         # Check rate limits
         rate_error = self._check_rate_limits(normalized, config)
         if rate_error:
@@ -842,6 +872,12 @@ class KwtSmsResetController(http.Controller):
         otp_ctrl = KwtSmsOtpController()
         config = otp_ctrl._get_otp_config()
 
+        # Rate limits first, so every phone (unknown, staff or customer) takes the same path
+        rate_error = otp_ctrl._check_rate_limits(normalized, config)
+        if rate_error:
+            # Show generic message (anti-enumeration)
+            return request.redirect('/web/login?kwtsms_reset_sent=1')
+
         # Look up user by phone (anti-enumeration: generic message regardless)
         Partner = request.env['res.partner'].sudo()
         partners = Partner.search([
@@ -862,10 +898,14 @@ class KwtSmsResetController(http.Controller):
 
         user = users[0]
 
-        # Rate limits
-        rate_error = otp_ctrl._check_rate_limits(normalized, config)
-        if rate_error:
-            # Show generic message (anti-enumeration)
+        # Internal users keep their own login and 2FA: no SMS reset unless allowed
+        if not user.share and ICP.get_param(
+            'kwtsms.otp_reset_internal', 'False',
+        ) != 'True':
+            otp_ctrl._log_otp(
+                'user_not_found', phone=normalized, user_id=user.id,
+                otp_type='password_reset', error_reason='internal_user',
+            )
             return request.redirect('/web/login?kwtsms_reset_sent=1')
 
         # Generate and send OTP
@@ -942,6 +982,17 @@ class KwtSmsResetController(http.Controller):
                 },
             )
 
+        # Apply the Odoo password policy when auth_password_policy is installed
+        if hasattr(user, '_check_password_policy'):
+            try:
+                user._check_password_policy([password])
+            except UserError as e:
+                return request.render(
+                    'kwtsms_sms.kwtsms_otp_new_password_template', {
+                        'error': str(e),
+                    },
+                )
+
         # Set the new password
         try:
             user.write({'password': password})
@@ -989,11 +1040,23 @@ class KwtSmsSignupController(http.Controller):
         )
 
         if not otp_enabled or request.httprequest.method == 'GET':
+            # Back from a verified code: fill name and email again from what the visitor
+            # typed (never the password), so only the password is left to enter
+            if otp_enabled and request.session.get('kwtsms_otp_verified_phone'):
+                data = request.session.get('kwtsms_otp_signup_data') or {}
+                for key in ('login', 'name'):
+                    if data.get(key) and not request.params.get(key):
+                        request.params[key] = data[key]
             # OTP disabled or GET request: use standard signup
             return _signup_home.web_auth_signup(*args, **kwargs)
 
-        # POST: check if phone is already verified via OTP proof
-        verified = request.session.get('kwtsms_otp_verified_phone')
+        from odoo.addons.kwtsms_sms.tools.phone_utils import prepare_phone
+        default_cc = ICP.get_param('kwtsms.default_country_code', '965')
+        phone = kwargs.get('phone', '').strip()
+
+        # POST: check if phone is already verified via OTP proof. The proof lives only in
+        # this server-side session and is single use: removed now, on success or failure.
+        verified = request.session.pop('kwtsms_otp_verified_phone', None)
         if verified:
             # Validate proof freshness (10 minute window)
             try:
@@ -1001,26 +1064,37 @@ class KwtSmsSignupController(http.Controller):
                 verified_at = datetime.fromisoformat(proof.get('verified_at', ''))
                 if (datetime.utcnow() - verified_at).total_seconds() > 600:
                     # Proof expired
-                    request.session.pop('kwtsms_otp_verified_phone', None)
                     return request.redirect('/web/signup?kwtsms_error=expired')
-            except (json.JSONDecodeError, ValueError, TypeError):
-                request.session.pop('kwtsms_otp_verified_phone', None)
+            except (json.JSONDecodeError, ValueError, TypeError, AttributeError):
                 return request.redirect('/web/signup?kwtsms_error=invalid')
 
+            # The account must use the phone that was verified (same normalizer as the send)
+            normalized, error = prepare_phone(phone, default_cc)
+            if error or not normalized or normalized != proof.get('phone'):
+                request.session.pop('kwtsms_otp_signup_data', None)
+                KwtSmsOtpController()._log_otp(
+                    'verify_failed', phone=normalized or '', otp_type='signup',
+                    error_reason='signup phone differs from the verified phone',
+                )
+                return request.redirect('/web/signup?kwtsms_error=phone_mismatch')
+
             # Proof valid: proceed with standard signup
+            login = kwargs.get('login') or ''
+            Users = request.env['res.users'].sudo().with_context(active_test=False)
+            login_taken = not login or bool(Users.search_count([('login', '=', login)]))
             result = _signup_home.web_auth_signup(*args, **kwargs)
-            # Clear proof after use
-            request.session.pop('kwtsms_otp_verified_phone', None)
             request.session.pop('kwtsms_otp_signup_data', None)
+            # Keep the verified phone on the new account (never on an account that existed)
+            if not login_taken:
+                user = Users.search([('login', '=', login)], limit=1)
+                if user and not user.partner_id.phone:
+                    user.partner_id.write({'phone': '+' + normalized})
             return result
 
         # No proof yet: extract phone from form, send OTP
-        phone = kwargs.get('phone', '').strip()
         if not phone:
             return request.redirect('/web/signup?kwtsms_error=no_phone')
 
-        from odoo.addons.kwtsms_sms.tools.phone_utils import prepare_phone
-        default_cc = ICP.get_param('kwtsms.default_country_code', '965')
         normalized, error = prepare_phone(phone, default_cc)
         if error:
             return request.redirect('/web/signup?kwtsms_error=invalid_phone')
@@ -1034,7 +1108,10 @@ class KwtSmsSignupController(http.Controller):
             return request.redirect('/web/signup?kwtsms_error=rate_limit')
 
         # Store signup form data in session for after OTP verify
-        request.session['kwtsms_otp_signup_data'] = kwargs
+        # (never the password: the session is not a place for it)
+        request.session['kwtsms_otp_signup_data'] = {
+            k: v for k, v in kwargs.items() if 'password' not in k.lower()
+        }
         request.session['kwtsms_otp_signup_phone'] = normalized
 
         # Generate and send OTP

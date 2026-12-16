@@ -714,6 +714,7 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Could not send code. Please try again."
 msgstr ""
 
@@ -1305,6 +1306,12 @@ msgid "Only administrators can send test SMS."
 msgstr ""
 
 #. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
+msgid "Only administrators can manage the gateway login."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_form
 msgid "Open Related Record"
 msgstr ""
@@ -1520,6 +1527,7 @@ msgstr ""
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Please wait before requesting another code."
 msgstr ""
 
@@ -2380,4 +2388,44 @@ msgstr ""
 msgid ""
 "فاتورة\n"
 "عزيزي {customer_name}, تم اصدار الفاتورة {invoice_name} بمبلغ {amount} من {company_name}. يرجى ترتيب الدفع في اقرب وقت."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number verified. Enter your password to finish signing up."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter a valid mobile number."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter your mobile number."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please try again."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The mobile number does not match the verified number. Please verify it again."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The verification has expired. Please sign up again."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "We send a verification code to this number by SMS."
 msgstr ""
