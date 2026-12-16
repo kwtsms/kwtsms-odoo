@@ -1124,3 +1124,34 @@ class TestOtpSignupProofBinding(TransactionCase):
         session = {'kwtsms_otp_verified_phone': self._proof()}
         self._signup(session, phone=self.PHONE, login='existing@example.com', name='E')
         self.assertFalse(existing.partner_id.phone)
+
+    def _signup_get(self, session):
+        """GET /web/signup; returns the params the stock signup form would read."""
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        from odoo.addons.auth_signup.controllers.main import AuthSignupHome
+        req = _fake_request(self.env, session)
+        req.httprequest.method = 'GET'
+        req.params = {}
+        with patch.object(otp_mod, 'request', req), patch.object(
+            AuthSignupHome, 'web_auth_signup', lambda self_ctrl, *a, **kw: dict(req.params),
+        ):
+            return _call_route(otp_mod.KwtSmsSignupController, 'web_auth_signup')
+
+    def test_form_filled_again_after_verified_code(self):
+        """Back from a verified code: name and email come back, the password never does."""
+        session = {
+            'kwtsms_otp_verified_phone': self._proof(),
+            'kwtsms_otp_signup_data': {
+                'login': 'back@example.com', 'name': 'Back', 'phone': self.PHONE,
+            },
+        }
+        params = self._signup_get(session)
+        self.assertEqual(params.get('login'), 'back@example.com')
+        self.assertEqual(params.get('name'), 'Back')
+        self.assertFalse([k for k in params if 'password' in k])
+        self.assertIn('kwtsms_otp_verified_phone', session)
+
+    def test_form_not_filled_without_verified_code(self):
+        """No verified code: the stock form gets nothing extra."""
+        session = {'kwtsms_otp_signup_data': {'login': 'x@example.com', 'name': 'X'}}
+        self.assertEqual(self._signup_get(session), {})

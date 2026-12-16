@@ -1040,6 +1040,13 @@ class KwtSmsSignupController(http.Controller):
         )
 
         if not otp_enabled or request.httprequest.method == 'GET':
+            # Back from a verified code: fill name and email again from what the visitor
+            # typed (never the password), so only the password is left to enter
+            if otp_enabled and request.session.get('kwtsms_otp_verified_phone'):
+                data = request.session.get('kwtsms_otp_signup_data') or {}
+                for key in ('login', 'name'):
+                    if data.get(key) and not request.params.get(key):
+                        request.params[key] = data[key]
             # OTP disabled or GET request: use standard signup
             return _signup_home.web_auth_signup(*args, **kwargs)
 
