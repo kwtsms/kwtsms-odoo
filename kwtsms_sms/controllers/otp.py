@@ -1042,8 +1042,13 @@ class KwtSmsSignupController(http.Controller):
             # OTP disabled or GET request: use standard signup
             return _signup_home.web_auth_signup(*args, **kwargs)
 
-        # POST: check if phone is already verified via OTP proof
-        verified = request.session.get('kwtsms_otp_verified_phone')
+        from odoo.addons.kwtsms_sms.tools.phone_utils import prepare_phone
+        default_cc = ICP.get_param('kwtsms.default_country_code', '965')
+        phone = kwargs.get('phone', '').strip()
+
+        # POST: check if phone is already verified via OTP proof. The proof lives only in
+        # this server-side session and is single use: removed now, on success or failure.
+        verified = request.session.pop('kwtsms_otp_verified_phone', None)
         if verified:
             # Validate proof freshness (10 minute window)
             try:
@@ -1051,26 +1056,37 @@ class KwtSmsSignupController(http.Controller):
                 verified_at = datetime.fromisoformat(proof.get('verified_at', ''))
                 if (datetime.utcnow() - verified_at).total_seconds() > 600:
                     # Proof expired
-                    request.session.pop('kwtsms_otp_verified_phone', None)
                     return request.redirect('/web/signup?kwtsms_error=expired')
-            except (json.JSONDecodeError, ValueError, TypeError):
-                request.session.pop('kwtsms_otp_verified_phone', None)
+            except (json.JSONDecodeError, ValueError, TypeError, AttributeError):
                 return request.redirect('/web/signup?kwtsms_error=invalid')
 
+            # The account must use the phone that was verified (same normalizer as the send)
+            normalized, error = prepare_phone(phone, default_cc)
+            if error or not normalized or normalized != proof.get('phone'):
+                request.session.pop('kwtsms_otp_signup_data', None)
+                KwtSmsOtpController()._log_otp(
+                    'verify_failed', phone=normalized or '', otp_type='signup',
+                    error_reason='signup phone differs from the verified phone',
+                )
+                return request.redirect('/web/signup?kwtsms_error=phone_mismatch')
+
             # Proof valid: proceed with standard signup
+            login = kwargs.get('login') or ''
+            Users = request.env['res.users'].sudo().with_context(active_test=False)
+            login_taken = not login or bool(Users.search_count([('login', '=', login)]))
             result = _signup_home.web_auth_signup(*args, **kwargs)
-            # Clear proof after use
-            request.session.pop('kwtsms_otp_verified_phone', None)
             request.session.pop('kwtsms_otp_signup_data', None)
+            # Keep the verified phone on the new account (never on an account that existed)
+            if not login_taken:
+                user = Users.search([('login', '=', login)], limit=1)
+                if user and not user.partner_id.phone:
+                    user.partner_id.write({'phone': '+' + normalized})
             return result
 
         # No proof yet: extract phone from form, send OTP
-        phone = kwargs.get('phone', '').strip()
         if not phone:
             return request.redirect('/web/signup?kwtsms_error=no_phone')
 
-        from odoo.addons.kwtsms_sms.tools.phone_utils import prepare_phone
-        default_cc = ICP.get_param('kwtsms.default_country_code', '965')
         normalized, error = prepare_phone(phone, default_cc)
         if error:
             return request.redirect('/web/signup?kwtsms_error=invalid_phone')
