@@ -11,9 +11,9 @@ import logging
 
 from odoo.tests import TransactionCase, tagged
 
-# 2026-11-05 11:32 +03: live test=1 sends go only to KWTSMS_TEST_NUMBER (format variants built at
+# live test=1 sends go only to KWTSMS_TEST_NUMBER (format variants built at
 # runtime, value never logged) instead of hard-coded sample Kuwait mobiles, which belong
-# to real people; tests skip when it is unset, int-testnumber.
+# to real people; tests skip when it is unset.
 from .kwtsms_test_number import get_test_number
 
 _logger = logging.getLogger(__name__)
@@ -126,7 +126,7 @@ class TestRealApiDirect(TransactionCase):
             resp['msg-id'], resp.get('numbers'),
         )
 
-    # test_06_bulk_send_250_numbers removed 2026-11-05 11:32 +03: it sent live to a generated range of
+    # test_06_bulk_send_250_numbers removed: it sent live to a generated range of
     # 250 Kuwait mobile numbers (real people). Batching over 200 now has no test: add a mocked one.
 
     def test_07_validate_numbers(self):

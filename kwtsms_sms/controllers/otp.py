@@ -38,7 +38,7 @@ class KwtSmsOtpController(http.Controller):
 
     def _get_ip(self):
         """Get client IP address (Odoo proxy_mode sets remote_addr from the trusted proxy)."""
-        # 2026-12-08 15:39 +03: client IP from remote_addr (Odoo proxy_mode handles proxies), #2258 (wording 2026-12-08 21:21 +03)
+        # client IP from remote_addr (Odoo proxy_mode handles proxies)
         return request.httprequest.remote_addr or ''
 
     def _get_user_agent(self):
@@ -83,7 +83,7 @@ class KwtSmsOtpController(http.Controller):
         """Determine OTP type based on user and flow."""
         if passwordless:
             return 'passwordless'
-        # 2026-11-18 02:03 +03: has_group() refuses other users in current Odoo 19; share = not internal, int-backport
+        # has_group() refuses other users in current Odoo 19; share = not internal
         if not user.share:
             return 'backend_login'
         return 'portal_login'

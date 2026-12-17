@@ -1,4 +1,3 @@
-# 2026-12-08 12:21 +03: regenerated from this Odoo version; the old template had stale references, so Odoo dropped the new Arabic strings and the whole Settings page translation; #2258
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* kwtsms_sms
