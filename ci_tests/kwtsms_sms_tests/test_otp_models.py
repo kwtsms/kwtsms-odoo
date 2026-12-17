@@ -1,5 +1,5 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
-# 2026-11-16 01:28 +03: res.users field is groups_id before Odoo 19 (group_ids). Task int-backport
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
+# res.users field is groups_id before Odoo 19 (group_ids)
 """Tests for Phase 4 OTP models, services, and MFA hooks."""
 
 from datetime import timedelta

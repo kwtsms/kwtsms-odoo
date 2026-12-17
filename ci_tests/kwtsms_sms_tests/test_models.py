@@ -1,4 +1,4 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
 """Tests for kwtSMS models: gateway config, SMS log, SMS template, settings."""
 
 import json
@@ -628,7 +628,7 @@ class TestGatewayConfigSettings(TransactionCase):
     def test_cfg_sender_id_write(self):
         """Test writing cfg_sender_id saves to system parameters."""
         config = self._get_config()
-        # 2026-11-16 01:28 +03: Odoo 17/18 validate a Selection against its list; offer MYSENDER like the live sender list does. Task int-backport
+        # Odoo 17/18 validate a Selection against its list; offer MYSENDER like the live sender list does
         with patch.object(type(config), '_get_sender_id_selection', new=lambda self: [('KWT-SMS', 'KWT-SMS'), ('MYSENDER', 'MYSENDER')]):
             config.cfg_sender_id = 'MYSENDER'
         ICP = self.env['ir.config_parameter'].sudo()
