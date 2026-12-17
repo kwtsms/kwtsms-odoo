@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
+    <!-- Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome -->
     <!-- Help Page Form View -->
     <record id="view_kwtsms_help_form" model="ir.ui.view">
         <field name="name">kwtsms.gateway.config.help</field>
@@ -21,7 +21,7 @@
                                     <li>Go to <strong>Gateway</strong> and enter your kwtSMS API Username and Password</li>
                                     <li>Click <strong>Login</strong> to verify credentials and fetch your account data</li>
                                     <li>Select your <strong>Sender ID</strong> from the dropdown (auto-populated after login)</li>
-                                    <!-- 2026-10-22 15:37 +03: corrected, test messages hold credits until deleted from the Sending Queue (was "no credits used"). -->
+                                    <!-- corrected, test messages hold credits until deleted from the Sending Queue (was "no credits used"). -->
                                     <li>Keep <strong>Test Mode ON</strong> during development (SMS queued but not delivered; credits held until you delete them from the Sending Queue)</li>
                                     <li>Configure <strong>SMS Notifications</strong> and <strong>OTP</strong> settings in the <strong>Settings</strong> page</li>
                                     <li>Use <strong>Send Test SMS</strong> to verify end-to-end</li>
@@ -94,7 +94,7 @@
         <field name="model_id" ref="model_kwtsms_gateway_config"/>
         <field name="state">code</field>
         <field name="code">action = model._action_open_help()</field>
-        <!-- 2026-11-18 01:46 +03: URL path of the action; Login/Logout reload /odoo/kwtsms-help and Odoo answered "Missing Action", int-backport -->
+        <!-- URL path of the action; Login/Logout reload /odoo/kwtsms-help and Odoo answered "Missing Action" -->
         <field name="path">kwtsms-help</field>
     </record>
 </odoo>

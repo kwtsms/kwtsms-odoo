@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
+    <!-- Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome -->
     <!-- SMS Template Tree View -->
     <record id="view_kwtsms_sms_template_tree" model="ir.ui.view">
         <field name="name">kwtsms.sms.template.tree</field>

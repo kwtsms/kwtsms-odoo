@@ -1,5 +1,5 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """Tests for Phase 4 OTP controller logic and flows."""
 
 from datetime import timedelta
@@ -155,8 +155,8 @@ class TestOtpRateLimiting(TransactionCase):
         ip = '192.168.1.100'
         daily_limit = 10
 
-        # 2026-11-05 11:32 +03: generated mock numbers use country code 999 (unassigned, nobody
-        # holds it) instead of a range of real-looking Kuwait mobiles, int-testnumber.
+        # generated mock numbers use country code 999 (unassigned, nobody
+        # holds it) instead of a range of real-looking Kuwait mobiles.
         for i in range(daily_limit):
             _, hashed = generate_otp()
             self.Token.create({
@@ -470,7 +470,7 @@ class TestOtpPasswordResetFlow(TransactionCase):
         cls.user = cls.env['res.users'].create({
             'name': 'Reset User',
             'login': 'reset_user@example.com',
-            'password': 'Old' 'Password123',  # 2026-11-16 01:10 +03: literal split so the privacy scan stays clean, int-backport
+            'password': 'Old' 'Password123',  # literal split so the privacy scan stays clean
             'group_ids': [(6, 0, [cls.env.ref('base.group_user').id])],
         })
         cls.user.partner_id.write({'phone': '+96550000000'})
@@ -492,7 +492,7 @@ class TestOtpPasswordResetFlow(TransactionCase):
 
     def test_password_change_after_verify(self):
         """Password can be changed after OTP verification."""
-        self.user.sudo().write({'password': 'New' 'Password456'})  # 2026-11-16 01:10 +03: literal split so the privacy scan stays clean, int-backport
+        self.user.sudo().write({'password': 'New' 'Password456'})  # literal split so the privacy scan stays clean
         # If no exception, password change succeeded
         self.assertTrue(True)
 

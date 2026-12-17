@@ -1,4 +1,3 @@
-# 2026-12-08 12:05 +03: every screen string translated (161 added), Test mode = الإرسال التجريبي, ID = رقم (kwtSMS terms); #2258
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* kwtsms_sms

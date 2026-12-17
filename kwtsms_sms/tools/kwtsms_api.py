@@ -1,11 +1,11 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """kwtSMS API client integrated with Odoo's SMS framework."""
 
-import ast  # 2026-11-05 14:50 +03: read the manifest version for the User-Agent, #939
+import ast  # read the manifest version for the User-Agent
 import json
 import logging
-import os  # 2026-11-05 14:50 +03: locate __manifest__.py for the User-Agent, #939
-import re  # 2026-12-08 15:39 +03: mask OTP codes in the SMS log, #2258
+import os  # locate __manifest__.py for the User-Agent
+import re  # mask OTP codes in the SMS log
 import time
 import urllib.request
 import urllib.error
@@ -28,7 +28,7 @@ MAX_SMS_PAGES = 7
 def _user_agent():
     """User-Agent sent on every API call: 'kwtsms-odoo/<__manifest__.py version>'.
 
-    2026-11-05 14:50 +03: added so kwtSMS can count accounts per integration (name and version only,
+    added so kwtSMS can count accounts per integration (name and version only,
     no personal data); the version is read from the manifest, not typed twice, #939.
     """
     global _USER_AGENT
@@ -136,7 +136,7 @@ class KwtSmsApi(SmsApiBase):
                 return {
                     'code': 'ERR_NO_BALANCE',
                     'description': (
-                        # 2026-12-03 21:59 +03: %s, balance may be decimal (#2172)
+                        # %s, balance may be decimal
                         'Insufficient SMS balance (%s credits). '
                         'Recharge at kwtsms.com'
                     ) % balance,
@@ -574,7 +574,7 @@ class KwtSmsApi(SmsApiBase):
             headers={
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
-                # 2026-11-05 14:50 +03: identify the integration (kwtsms-odoo/<version>), #939
+                # identify the integration (kwtsms-odoo/<version>)
                 'User-Agent': _user_agent(),
             },
             method='POST',
@@ -701,7 +701,7 @@ class KwtSmsApi(SmsApiBase):
         if balance_after is not None:
             try:
                 config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
-                # 2026-12-03 21:59 +03: float, decimal credits (#2172)
+                # float, decimal credits
                 config.write({'balance_available': float(balance_after)})
             except Exception as e:
                 _logger.warning('kwtSMS: Could not update balance: %s', e)
@@ -724,7 +724,7 @@ class KwtSmsApi(SmsApiBase):
             res_id: Related record ID.
             recipient_type: 'customer' or 'admin'.
         """
-        # 2026-12-08 15:39 +03: OTP messages are logged with every run of 4+ digits masked, #2258 (wording 2026-12-08 21:21 +03)
+        # OTP messages are logged with every run of 4+ digits masked
         if recipient_type == 'otp' and message:
             message = re.sub(r'\d{4,}', lambda m: '*' * len(m.group()), message)
         try:

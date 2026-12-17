@@ -1,4 +1,4 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """kwtSMS Gateway Configuration model."""
 
 import json
@@ -44,7 +44,7 @@ class KwtSmsGatewayConfig(models.Model):
         string='Coverage Data (JSON)',
         default='[]',
     )
-    # 2026-12-03 21:59 +03: Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending (#2172)
+    # Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending
     balance_available = fields.Float(
         string='Available Balance',
         digits=(12, 2),
