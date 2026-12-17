@@ -1,4 +1,4 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
 """Tests for SMS sending integration: API, batch sending, business event hooks."""
 
 import json
@@ -276,7 +276,7 @@ class TestKwtSmsApi(TransactionCase):
                 'Error code %s should map to state %s' % (error_code, expected_state),
             )
 
-    # 2026-11-05 14:50 +03: every API call carries User-Agent kwtsms-odoo/<manifest version>, #939
+    # every API call carries User-Agent kwtsms-odoo/<manifest version>
     @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.urllib.request.urlopen')
     def test_api_call_sends_user_agent(self, mock_urlopen):
         """_api_call sets the User-Agent to kwtsms-odoo/<manifest version>."""
@@ -323,7 +323,7 @@ class TestKwtSmsApi(TransactionCase):
             message='Test',
             response={
                 'result': 'OK',
-                'password': 'sec' 'ret123',  # 2026-11-16 01:10 +03: literal split so the privacy scan stays clean, int-backport
+                'password': 'sec' 'ret123',  # literal split so the privacy scan stays clean
                 'msg-id': 'MSG-PW',
             },
             status='success',
@@ -395,7 +395,7 @@ class TestKwtSmsApi(TransactionCase):
         self.assertEqual(result['result'], 'OK')
         mock_api_call.assert_called_once_with('balance', {
             'username': 'testuser',
-            'password': 'test' 'pass',  # 2026-11-16 01:10 +03: literal split so the privacy scan stays clean, int-backport
+            'password': 'test' 'pass',  # literal split so the privacy scan stays clean
         })
 
     @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.KwtSmsApi._api_call')
@@ -412,7 +412,7 @@ class TestKwtSmsApi(TransactionCase):
         self.assertEqual(result['result'], 'OK')
         mock_api_call.assert_called_once_with('senderid', {
             'username': 'testuser',
-            'password': 'test' 'pass',  # 2026-11-16 01:10 +03: literal split so the privacy scan stays clean, int-backport
+            'password': 'test' 'pass',  # literal split so the privacy scan stays clean
         })
 
     @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.KwtSmsApi._api_call')
@@ -429,7 +429,7 @@ class TestKwtSmsApi(TransactionCase):
         self.assertEqual(result['result'], 'OK')
         mock_api_call.assert_called_once_with('coverage', {
             'username': 'testuser',
-            'password': 'test' 'pass',  # 2026-11-16 01:10 +03: literal split so the privacy scan stays clean, int-backport
+            'password': 'test' 'pass',  # literal split so the privacy scan stays clean
         })
 
     # ---------------------------------------------------------------
@@ -897,7 +897,7 @@ class TestSaleOrderSmsIntegration(TransactionCase):
             'body': '\u062a\u0645 \u062a\u0623\u0643\u064a\u062f \u0637\u0644\u0628\u0643 {order_name}',
         })
 
-        # 2026-11-16 01:28 +03: res.partner.lang only accepts installed languages in Odoo 17/18; activate ar_001 first. Task int-backport
+        # res.partner.lang only accepts installed languages in Odoo 17/18; activate ar_001 first
         self.env['res.lang']._activate_lang('ar_001')
         ar_partner = self.env['res.partner'].create({
             'name': 'Hessa Al-Fahad',
@@ -989,7 +989,7 @@ class TestStockPickingSmsIntegration(TransactionCase):
             'location_id': location_src.id,
             'location_dest_id': location_dest.id,
             'move_ids': [(0, 0, {
-                'name': 'Test move',  # 2026-11-16 01:28 +03: stock.move.name is required before Odoo 19. Task int-backport
+                'name': 'Test move',  # stock.move.name is required before Odoo 19
                 'product_id': self.product.id,
                 'product_uom_qty': 1.0,
                 'product_uom': self.product.uom_id.id,
@@ -1071,7 +1071,7 @@ class TestStockPickingSmsIntegration(TransactionCase):
             'location_id': location_src.id,
             'location_dest_id': location_dest.id,
             'move_ids': [(0, 0, {
-                'name': 'Test move',  # 2026-11-16 01:28 +03: stock.move.name is required before Odoo 19. Task int-backport
+                'name': 'Test move',  # stock.move.name is required before Odoo 19
                 'product_id': self.product.id,
                 'product_uom_qty': 1.0,
                 'product_uom': self.product.uom_id.id,

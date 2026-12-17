@@ -43,7 +43,7 @@ class KwtSmsGatewayConfig(models.Model):
         string='Coverage Data (JSON)',
         default='[]',
     )
-    # 2026-12-03 21:59 +03: Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending (#2172)
+    # Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending
     balance_available = fields.Float(
         string='Available Balance',
         digits=(12, 2),
