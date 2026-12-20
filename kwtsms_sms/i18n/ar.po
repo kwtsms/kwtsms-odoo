@@ -1,8 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* kwtsms_sms
-#
-# 2026-10-18 01:00 +03: Last-Translator contact switched to the published support address (task 344).
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
