@@ -1,6 +1,6 @@
 {
     'name': 'kwtSMS Gateway',
-    'version': '17.0.4.0.3',  # matches 19.0.4.0.3 (Arabic, decimal credits, light/dark)
+    'version': '17.0.4.0.4',  # Arabic wording, bug fixes
     'summary': 'Send SMS via kwtSMS gateway with business event notifications',
     'description': """
 kwtSMS Gateway for Odoo

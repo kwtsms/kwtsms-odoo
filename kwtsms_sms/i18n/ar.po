@@ -1006,7 +1006,7 @@ msgstr "قيد يومية"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_help_form
 msgid "Keep <strong>Test Mode ON</strong> during development (SMS queued but not delivered; credits held until you delete them from the Sending Queue)"
-msgstr "أبقِ <strong>الإرسال التجريبي مفعلاً</strong> أثناء التطوير (توضع الرسائل في قائمة الانتظار ولا تُسلَّم، ويبقى رصيدها محجوزاً حتى تحذفها من قائمة انتظار الإرسال)"
+msgstr "أبقِ <strong>الإرسال التجريبي مفعلاً</strong> أثناء التطوير (توضع الرسائل في طابور الإرسال ولا تُسلَّم، ويبقى رصيدها محجوزاً حتى تحذفها من طابور الإرسال)"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
@@ -2076,7 +2076,7 @@ msgstr "تحقق من هويتك"
 #. module: kwtsms_sms
 #: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_gateway_config__cfg_test_mode
 msgid "When enabled, SMS messages are queued but not delivered."
-msgstr "عند التفعيل، يتم وضع الرسائل في قائمة الانتظار ولا يتم تسليمها."
+msgstr "عند التفعيل، يتم وضع الرسائل في طابور الإرسال ولا يتم تسليمها."
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_new_password_template
