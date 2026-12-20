@@ -8,6 +8,14 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-20
+
+### Changed
+- Arabic wording matches the kwtSMS portal.
+
+### Fixed
+- Bug fixes.
+
 ## [0.4.3] - 2026-12-08
 
 ### Changed
