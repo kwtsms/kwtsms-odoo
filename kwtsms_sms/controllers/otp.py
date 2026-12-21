@@ -785,7 +785,6 @@ class KwtSmsOtpController(http.Controller):
         self._log_otp('resend', phone=phone, otp_type='signup')
         return request.redirect('/kwtsms/otp/verify')
 
-
     def _otp_resend_reset(self):
         """Resend OTP for password reset flow."""
         phone = request.session.get('kwtsms_otp_reset_phone', '')
