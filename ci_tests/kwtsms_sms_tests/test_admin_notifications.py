@@ -1,4 +1,4 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
 """Tests for admin notification events: mixin, hooks, cron jobs, templates."""
 
 import json
@@ -454,7 +454,7 @@ class TestInventoryAdminHook(TransactionCase):
             'location_id': location_src.id,
             'location_dest_id': location_dest.id,
             'move_ids': [(0, 0, {
-                'name': 'Test move',  # 2026-11-16 01:28 +03: stock.move.name is required before Odoo 19. Task int-backport
+                'name': 'Test move',  # stock.move.name is required before Odoo 19
                 'product_id': self.product.id,
                 'product_uom_qty': 5.0,
                 'product_uom': self.product.uom_id.id,
@@ -477,7 +477,7 @@ class TestInventoryAdminHook(TransactionCase):
             'location_id': location_src.id,
             'location_dest_id': location_dest.id,
             'move_ids': [(0, 0, {
-                'name': 'Test move',  # 2026-11-16 01:28 +03: stock.move.name is required before Odoo 19. Task int-backport
+                'name': 'Test move',  # stock.move.name is required before Odoo 19
                 'product_id': self.product.id,
                 'product_uom_qty': 1.0,
                 'product_uom': self.product.uom_id.id,
