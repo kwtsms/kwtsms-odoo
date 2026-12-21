@@ -43,7 +43,7 @@ class KwtSmsGatewayConfig(models.Model):
         string='Coverage Data (JSON)',
         default='[]',
     )
-    # 2026-12-03 21:59 +03: Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending (#2172)
+    # Float, the API may return decimal credits; Integer cut 0.5 to 0 and blocked sending
     balance_available = fields.Float(
         string='Available Balance',
         digits=(12, 2),
@@ -339,14 +339,24 @@ class KwtSmsGatewayConfig(models.Model):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
             record.cfg_auto_admin_new_quotation = ICP.get_param('kwtsms.auto_admin_new_quotation', 'False') == 'True'
-            record.cfg_auto_admin_order_cancelled = ICP.get_param('kwtsms.auto_admin_order_cancelled', 'False') == 'True'
+            record.cfg_auto_admin_order_cancelled = (
+                ICP.get_param('kwtsms.auto_admin_order_cancelled', 'False') == 'True'
+            )
             record.cfg_auto_admin_large_order = ICP.get_param('kwtsms.auto_admin_large_order', 'False') == 'True'
             record.cfg_auto_admin_low_stock = ICP.get_param('kwtsms.auto_admin_low_stock', 'False') == 'True'
-            record.cfg_auto_admin_incoming_shipment = ICP.get_param('kwtsms.auto_admin_incoming_shipment', 'False') == 'True'
-            record.cfg_auto_admin_payment_received = ICP.get_param('kwtsms.auto_admin_payment_received', 'False') == 'True'
-            record.cfg_auto_admin_invoice_overdue = ICP.get_param('kwtsms.auto_admin_invoice_overdue', 'False') == 'True'
+            record.cfg_auto_admin_incoming_shipment = (
+                ICP.get_param('kwtsms.auto_admin_incoming_shipment', 'False') == 'True'
+            )
+            record.cfg_auto_admin_payment_received = (
+                ICP.get_param('kwtsms.auto_admin_payment_received', 'False') == 'True'
+            )
+            record.cfg_auto_admin_invoice_overdue = (
+                ICP.get_param('kwtsms.auto_admin_invoice_overdue', 'False') == 'True'
+            )
             record.cfg_auto_admin_new_lead = ICP.get_param('kwtsms.auto_admin_new_lead', 'False') == 'True'
-            record.cfg_auto_admin_lead_stage_changed = ICP.get_param('kwtsms.auto_admin_lead_stage_changed', 'False') == 'True'
+            record.cfg_auto_admin_lead_stage_changed = (
+                ICP.get_param('kwtsms.auto_admin_lead_stage_changed', 'False') == 'True'
+            )
 
     def _compute_cfg_admin_thresholds(self):
         ICP = self.env['ir.config_parameter'].sudo()
@@ -483,7 +493,10 @@ class KwtSmsGatewayConfig(models.Model):
     def _inverse_cfg_auto_admin_order_cancelled(self):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
-            ICP.set_param('kwtsms.auto_admin_order_cancelled', 'True' if record.cfg_auto_admin_order_cancelled else 'False')
+            ICP.set_param(
+                'kwtsms.auto_admin_order_cancelled',
+                'True' if record.cfg_auto_admin_order_cancelled else 'False',
+            )
 
     def _inverse_cfg_auto_admin_large_order(self):
         ICP = self.env['ir.config_parameter'].sudo()
@@ -498,17 +511,26 @@ class KwtSmsGatewayConfig(models.Model):
     def _inverse_cfg_auto_admin_incoming_shipment(self):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
-            ICP.set_param('kwtsms.auto_admin_incoming_shipment', 'True' if record.cfg_auto_admin_incoming_shipment else 'False')
+            ICP.set_param(
+                'kwtsms.auto_admin_incoming_shipment',
+                'True' if record.cfg_auto_admin_incoming_shipment else 'False',
+            )
 
     def _inverse_cfg_auto_admin_payment_received(self):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
-            ICP.set_param('kwtsms.auto_admin_payment_received', 'True' if record.cfg_auto_admin_payment_received else 'False')
+            ICP.set_param(
+                'kwtsms.auto_admin_payment_received',
+                'True' if record.cfg_auto_admin_payment_received else 'False',
+            )
 
     def _inverse_cfg_auto_admin_invoice_overdue(self):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
-            ICP.set_param('kwtsms.auto_admin_invoice_overdue', 'True' if record.cfg_auto_admin_invoice_overdue else 'False')
+            ICP.set_param(
+                'kwtsms.auto_admin_invoice_overdue',
+                'True' if record.cfg_auto_admin_invoice_overdue else 'False',
+            )
 
     def _inverse_cfg_auto_admin_new_lead(self):
         ICP = self.env['ir.config_parameter'].sudo()
@@ -518,7 +540,10 @@ class KwtSmsGatewayConfig(models.Model):
     def _inverse_cfg_auto_admin_lead_stage_changed(self):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
-            ICP.set_param('kwtsms.auto_admin_lead_stage_changed', 'True' if record.cfg_auto_admin_lead_stage_changed else 'False')
+            ICP.set_param(
+                'kwtsms.auto_admin_lead_stage_changed',
+                'True' if record.cfg_auto_admin_lead_stage_changed else 'False',
+            )
 
     def _inverse_cfg_large_order_threshold(self):
         ICP = self.env['ir.config_parameter'].sudo()

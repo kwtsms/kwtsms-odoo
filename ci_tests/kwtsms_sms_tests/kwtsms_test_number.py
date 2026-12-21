@@ -1,8 +1,6 @@
 """Test number helper for the live test=1 tests.
 
 FILE:      kwtsms_sms/tests/kwtsms_test_number.py
-CREATED:   2026-11-05 11:31 +03
-TASK:      int-testnumber
 AUTHOR:    M Alhassoun
 WHAT:      Reads the test number from the KWTSMS_TEST_NUMBER environment variable and
            builds its Arabic-Indic and Persian digit variants at runtime.

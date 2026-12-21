@@ -44,7 +44,7 @@ Setup guide and use cases: [kwtsms.com/integrations/odoo.html](https://www.kwtsm
 
 - Odoo 18.0 (Community or Enterprise); other versions: see the 17.0, 18.0, 19.0 and 20.0 branches
 - Python 3.10+
-- A kwtSMS account with API access ([kwtsms.com](https://www.kwtsms.com))
+- A kwtSMS account with API access (free test account, no papers): https://www.kwtsms.com/cportal/signup/?utm_source=odoo&utm_medium=readme&utm_campaign=integrations
 - An approved Sender ID (for production use)
 - Behind a reverse proxy (nginx, Apache, a load balancer): start Odoo with `proxy_mode = True`, otherwise every visitor shares the proxy's IP address and the per-IP limits on sign-up and login codes can block everyone
 
@@ -92,6 +92,10 @@ Built in full compliance with:
 - [kwtSMS API Documentation v4.1](https://www.kwtsms.com/doc/KwtSMS.com_API_Documentation_v41.pdf)
 - [kwtSMS API Implementation Best Practices](https://www.kwtsms.com/articles/sms-api-implementation-best-practices.html)
 - [kwtSMS API Integration Test Checklist](https://www.kwtsms.com/articles/sms-api-integration-test-checklist.html)
+
+## FAQ
+
+**Can I send SMS to numbers outside Kuwait?** Yes, to about 200 countries. On new kwtSMS accounts international sending is off: ask kwtSMS support to open the countries you need. International sending has a daily limit; over it, the API returns ERR035. The countries and prices are on https://www.kwtsms.com/coverage/. Enable rate limits before turning on international coverage to prevent balance drain from automated abuse.
 
 ## Support
 
