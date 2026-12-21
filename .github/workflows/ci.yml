@@ -1,13 +1,13 @@
 name: CI
 
-# 2026-11-16 01:09 +03: CI runs on every Odoo version branch, not only main (shipped tests were never run), task int-backport
+# CI runs on every Odoo version branch, not only main (shipped tests were never run)
 on:
   push:
     branches: ['17.0', '18.0', '19.0', '20.0']
   pull_request:
     branches: ['17.0', '18.0', '19.0', '20.0']
 
-# 2026-11-18 10:56 +03: least-privilege token (code-scanning alerts 8, 9: missing-workflow-permissions), repo sweep
+# least-privilege token (code-scanning alerts 8, 9: missing-workflow-permissions), repo sweep
 permissions:
   contents: read
 
@@ -15,7 +15,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
-    # 2026-11-16 01:14 +03: advisory only; shipped module has 10 E501/E127 style hits and 19.0 module code is frozen. int-backport
+    # advisory only; shipped module has 10 E501/E127 style hits and 19.0 module code is frozen
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -45,14 +45,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 2026-11-16 01:09 +03: tests/ is gitignored in the shipped module; the suite lives in ci_tests/ and is
-      # copied in only for the CI run, so the module zip is unchanged. Task int-backport.
+      # tests/ is gitignored in the shipped module; the suite lives in ci_tests/ and is
+      # copied in only for the CI run, so the module zip is unchanged.
       - name: Copy test suite into the module
         run: cp -r ci_tests/kwtsms_sms_tests kwtsms_sms/tests
 
-      # 2026-11-16 01:22 +03: install first, seed, then test. The suite was written against a dev database whose
+      # install first, seed, then test. The suite was written against a dev database whose
       # kwtsms.gateway.config row already had a balance and a recent last_verified; on a fresh database every
-      # send path stops at the balance pre-flight. Seeding reproduces that state without touching module code. int-backport
+      # send path stops at the balance pre-flight. Seeding reproduces that state without touching module code
       - name: Install module
         run: |
           odoo -d test_db \

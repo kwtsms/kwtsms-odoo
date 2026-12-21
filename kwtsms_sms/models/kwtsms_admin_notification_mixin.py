@@ -1,4 +1,4 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """Shared SMS notification logic for admin event hooks."""
 
 import logging
@@ -22,8 +22,8 @@ class KwtSmsAdminNotificationMixin(models.AbstractModel):
     _description = 'kwtSMS Admin Notification Mixin'
 
     def _kwtsms_send_admin_notification(self, event_type, config_key,
-                                         app_override_key, context_data,
-                                         res_model=None, res_id=None):
+                                        app_override_key, context_data,
+                                        res_model=None, res_id=None):
         """Send SMS to admin for a business event.
 
         Args:

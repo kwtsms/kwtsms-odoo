@@ -1,4 +1,4 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """OTP verification controller for SMS-based 2FA and signup."""
 
 import json
@@ -39,7 +39,7 @@ class KwtSmsOtpController(http.Controller):
 
     def _get_ip(self):
         """Get client IP address (Odoo proxy_mode sets remote_addr from the trusted proxy)."""
-        # 2026-12-08 15:39 +03: client IP from remote_addr (Odoo proxy_mode handles proxies), #2258 (wording 2026-12-08 21:21 +03)
+        # client IP from remote_addr (Odoo proxy_mode handles proxies)
         return request.httprequest.remote_addr or ''
 
     def _get_user_agent(self):
@@ -84,7 +84,7 @@ class KwtSmsOtpController(http.Controller):
         """Determine OTP type based on user and flow."""
         if passwordless:
             return 'passwordless'
-        # 2026-11-18 01:52 +03: Odoo 20 has_group() refuses other users; share = not internal, int-backport
+        # Odoo 20 has_group() refuses other users; share = not internal
         if not user.share:
             return 'backend_login'
         return 'portal_login'
@@ -210,7 +210,7 @@ class KwtSmsOtpController(http.Controller):
         """Finalize session after successful OTP and set device cookie."""
         # Finalize session (Odoo native MFA completion)
         # finalize() pops pre_uid/pre_login and sets uid on session
-        # 2026-11-16 01:18 +03: Odoo 20 moved finalize() from the Session method to odoo.http.session.finalize(session, env). Task int-backport
+        # Odoo 20 moved finalize() from the Session method to odoo.http.session.finalize(session, env)
         from odoo.http.session import finalize
         finalize(request.session, request.env)
 
@@ -787,7 +787,6 @@ class KwtSmsOtpController(http.Controller):
         self._create_and_send_otp(phone, 'signup', None, config)
         self._log_otp('resend', phone=phone, otp_type='signup')
         return request.redirect('/kwtsms/otp/verify')
-
 
     def _otp_resend_reset(self):
         """Resend OTP for password reset flow."""

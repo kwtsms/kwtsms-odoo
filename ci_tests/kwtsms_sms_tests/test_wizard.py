@@ -1,5 +1,5 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """Tests for the SMS Compose Wizard."""
 
 from unittest.mock import patch

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 2026-11-18 02:00 +03: Owl 3 (Odoo 20) templates read component members through "this.", int-backport -->
+<!-- Owl 3 (Odoo 20) templates read component members through "this." -->
 <templates xml:space="preserve">
-    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
+    <!-- Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome -->
     <t t-name="kwtsms_sms.TestSmsWidget">
         <div>
             <div>
-                <!-- 2026-11-05 11:30 +03: placeholder 965XXXXXXXX instead of a sample mobile number (sample numbers belong to real people), int-testnumber -->
+                <!-- placeholder 965XXXXXXXX instead of a sample mobile number (sample numbers belong to real people) -->
                 <input type="text" class="o_input"
                        t-att-value="this.state.phone"
                        t-on-input="this.onPhoneInput"

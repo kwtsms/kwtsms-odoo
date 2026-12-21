@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- 2026-12-08 12:01 +03: Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome, #2258 -->
+    <!-- Font Awesome icons replaced by oi/Material Symbols names, Odoo 20 dropped Font Awesome -->
     <!-- Gateway Configuration Form View -->
     <record id="view_kwtsms_gateway_form" model="ir.ui.view">
         <field name="name">kwtsms.gateway.config.gateway</field>
@@ -115,7 +115,7 @@
         <field name="model_id" ref="model_kwtsms_gateway_config"/>
         <field name="state">code</field>
         <field name="code">action = model._action_open_gateway()</field>
-        <!-- 2026-11-18 01:46 +03: URL path of the action; Login/Logout reload /odoo/kwtsms-gateway and Odoo answered "Missing Action", int-backport -->
+        <!-- URL path of the action; Login/Logout reload /odoo/kwtsms-gateway and Odoo answered "Missing Action" -->
         <field name="path">kwtsms-gateway</field>
     </record>
 </odoo>

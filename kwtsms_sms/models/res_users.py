@@ -1,4 +1,4 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """MFA hooks for SMS OTP authentication."""
 
 from odoo import models
@@ -19,7 +19,8 @@ class ResUsers(models.Model):
         if ICP.get_str('kwtsms.enabled', 'False') != 'True':
             return r
 
-        # 2026-11-18 01:52 +03: Odoo 20 has_group() refuses any user but the current one, and login runs as another user (403 on every login); share = not internal, int-backport
+        # Odoo 20 has_group() refuses any user but the current one,
+        # and login runs as another user (403 on every login); share = not internal
         if not self.share:
             # Internal/backend user
             if ICP.get_str('kwtsms.otp_backend_login', 'False') == 'True':

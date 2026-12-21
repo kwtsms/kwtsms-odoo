@@ -1,5 +1,5 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """Tests for admin notification events: mixin, hooks, cron jobs, templates."""
 
 import json
@@ -457,7 +457,7 @@ class TestInventoryAdminHook(TransactionCase):
             'move_ids': [(0, 0, {
                 'product_id': self.product.id,
                 'product_uom_qty': 5.0,
-                'uom_id': self.product.uom_id.id,  # 2026-11-16 01:31 +03: stock.move.product_uom is uom_id in Odoo 20. Task int-backport
+                'uom_id': self.product.uom_id.id,  # stock.move.product_uom is uom_id in Odoo 20
                 'location_id': location_src.id,
                 'location_dest_id': location_dest.id,
             })],
@@ -479,7 +479,7 @@ class TestInventoryAdminHook(TransactionCase):
             'move_ids': [(0, 0, {
                 'product_id': self.product.id,
                 'product_uom_qty': 1.0,
-                'uom_id': self.product.uom_id.id,  # 2026-11-16 01:31 +03: stock.move.product_uom is uom_id in Odoo 20. Task int-backport
+                'uom_id': self.product.uom_id.id,  # stock.move.product_uom is uom_id in Odoo 20
                 'location_id': location_src.id,
                 'location_dest_id': location_dest.id,
             })],
