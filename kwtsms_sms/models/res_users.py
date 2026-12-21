@@ -19,7 +19,8 @@ class ResUsers(models.Model):
         if ICP.get_str('kwtsms.enabled', 'False') != 'True':
             return r
 
-        # Odoo 20 has_group() refuses any user but the current one, and login runs as another user (403 on every login); share = not internal
+        # Odoo 20 has_group() refuses any user but the current one,
+        # and login runs as another user (403 on every login); share = not internal
         if not self.share:
             # Internal/backend user
             if ICP.get_str('kwtsms.otp_backend_login', 'False') == 'True':

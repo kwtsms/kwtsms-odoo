@@ -22,8 +22,8 @@ class KwtSmsAdminNotificationMixin(models.AbstractModel):
     _description = 'kwtSMS Admin Notification Mixin'
 
     def _kwtsms_send_admin_notification(self, event_type, config_key,
-                                         app_override_key, context_data,
-                                         res_model=None, res_id=None):
+                                        app_override_key, context_data,
+                                        res_model=None, res_id=None):
         """Send SMS to admin for a business event.
 
         Args:
