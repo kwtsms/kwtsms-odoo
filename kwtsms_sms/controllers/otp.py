@@ -40,7 +40,7 @@ class KwtSmsOtpController(http.Controller):
 
     def _get_ip(self):
         """Get client IP address (Odoo proxy_mode sets remote_addr from the trusted proxy)."""
-        # 2026-12-08 15:39 +03: client IP from remote_addr (Odoo proxy_mode handles proxies), #2258 (wording 2026-12-08 21:21 +03)
+        # client IP from remote_addr (Odoo proxy_mode handles proxies)
         return request.httprequest.remote_addr or ''
 
     def _get_user_agent(self):
@@ -813,7 +813,6 @@ class KwtSmsOtpController(http.Controller):
         self._create_and_send_otp(phone, 'signup', None, config)
         self._log_otp('resend', phone=phone, otp_type='signup')
         return request.redirect('/kwtsms/otp/verify')
-
 
     def _otp_resend_reset(self):
         """Resend OTP for password reset flow."""

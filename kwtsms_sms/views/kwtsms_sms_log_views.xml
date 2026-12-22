@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- 2026-11-16 01:17 +03: Odoo 17 uses <tree> and view_mode tree, not <list> (that is 18+); task int-backport -->
+    <!-- Odoo 17 uses <tree> and view_mode tree, not <list> (that is 18+) -->
     <!-- SMS Log Tree View -->
     <record id="view_kwtsms_sms_log_tree" model="ir.ui.view">
         <field name="name">kwtsms.sms.log.tree</field>
@@ -150,7 +150,7 @@
     <record id="action_kwtsms_sms_log" model="ir.actions.act_window">
         <field name="name">Logs</field>
         <field name="res_model">kwtsms.sms.log</field>
-        <!-- 2026-11-16 01:22 +03: ir.actions.act_window.path field removed, it exists only from Odoo 18. Task int-backport -->
+        <!-- ir.actions.act_window.path field removed, it exists only from Odoo 18 -->
         <field name="view_mode">tree,form,graph,pivot</field>
         <field name="context">{'search_default_filter_today': 1}</field>
     </record>
