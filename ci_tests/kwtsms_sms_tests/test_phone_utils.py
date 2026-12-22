@@ -1,4 +1,4 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
 """Tests for phone_utils module.
 
 Covers normalization, validation, message cleaning, and SMS part counting.

@@ -1,15 +1,15 @@
-# 2026-12-08 14:52 +03: reload this module's Arabic texts with overwrite on upgrade to 19.0.4.0.3.
+# reload this module's Arabic texts with overwrite on upgrade to 19.0.4.0.3.
 # Why: a plain module upgrade only adds missing translations, so screens translated by 19.0.4.0.2 kept the
-# old wording (upgrade test: "وضع الاختبار" stayed instead of "الإرسال التجريبي"). Only kwtsms_sms terms change. #2258
-# 2026-12-08 14:55 +03: SMS template name and body are put back exactly as they were after the reload, so texts a
-# customer edited (in any language) are never replaced by the shipped ones. #2258
+# old wording (upgrade test: "وضع الاختبار" stayed instead of "الإرسال التجريبي"). Only kwtsms_sms terms change
+# SMS template name and body are put back exactly as they were after the reload, so texts a
+# customer edited (in any language) are never replaced by the shipped ones
 from psycopg2.extras import Json
 
 from odoo import SUPERUSER_ID, api
 
 
 def migrate(cr, version):
-    # 2026-12-08 15:39 +03: mask codes in older OTP log rows (4+ digit runs, as _log_send does), #2258 (wording 2026-12-08 21:21 +03)
+    # mask codes in older OTP log rows (4+ digit runs, as _log_send does)
     cr.execute(r"""UPDATE kwtsms_sms_log SET message_body = regexp_replace(message_body, '\d{4,}', '******', 'g')
                    WHERE recipient_type = 'otp' AND message_body ~ '\d{4,}'""")
     env = api.Environment(cr, SUPERUSER_ID, {})

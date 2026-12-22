@@ -4,9 +4,9 @@
  * Text: #434345
  * Background: #FFFFFF
  */
-/* 2026-12-06 08:03 +03: theme tokens, light values = the colours used before this change (light look unchanged).
+/* theme tokens, light values = the colours used before this change (light look unchanged).
  * Why: every screen follows Odoo light/dark mode. Dark values live in kwtsms_dark.dark.scss,
- * loaded only by web.assets_web_dark. Task #2225.
+ * loaded only by web.assets_web_dark.
  * Solid brand fills (orange/blue cards, solid status pills, dots) and white text on them stay
  * literal below: same in both modes. */
 :root {
@@ -919,4 +919,4 @@
     width: 100% !important;
     min-height: 120px;
 }
-/* 2026-12-06 08:03 +03: tokens only; solid fills stay literal (same in both modes), shadows stay literal. #2225 */
+/* tokens only; solid fills stay literal (same in both modes), shadows stay literal */
