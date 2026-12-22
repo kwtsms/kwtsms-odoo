@@ -14,6 +14,9 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 ### Changed
 - Phone login without a password now works for portal users only by default: internal users sign in with their password unless you turn that setting on.
 
+### Fixed
+- Bug fixes.
+
 ## [0.4.4] - 2026-12-20
 
 ### Changed
