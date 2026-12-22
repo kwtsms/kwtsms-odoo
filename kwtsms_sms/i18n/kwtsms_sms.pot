@@ -1449,6 +1449,16 @@ msgid "Passwordless Phone Login"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless_internal
+msgid "Passwordless Phone Login for Internal Users"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless_internal
+msgid "Lets internal users and administrators sign in with their phone number and an SMS code, without a password. Off by default: phone login is for portal users only."
+msgstr ""
+
+#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
 msgid "Passwords do not match."
