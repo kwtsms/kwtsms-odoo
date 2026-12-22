@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with Odoo version prefix (e.g., 19.0.1.0.0).
 
+## [Unreleased]
+
+### Added
+- Setting "Passwordless Phone Login for Internal Users", off by default.
+
+### Changed
+- Phone login without a password now works for portal users only by default: internal users sign in with their password unless you turn that setting on.
+
 ## [0.4.4] - 2026-12-20
 
 ### Changed

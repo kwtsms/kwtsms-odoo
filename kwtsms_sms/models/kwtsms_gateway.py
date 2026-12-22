@@ -269,6 +269,13 @@ class KwtSmsGatewayConfig(models.Model):
         compute='_compute_cfg_otp_toggles',
         inverse='_inverse_cfg_otp_passwordless',
     )
+    cfg_otp_passwordless_internal = fields.Boolean(
+        string='Passwordless Phone Login for Internal Users',
+        help='Lets internal users and administrators sign in with their phone number and an SMS code, '
+             'without a password. Off by default: phone login is for portal users only.',
+        compute='_compute_cfg_otp_toggles',
+        inverse='_inverse_cfg_otp_passwordless_internal',
+    )
     cfg_otp_signup = fields.Boolean(
         string='OTP for Signup',
         compute='_compute_cfg_otp_toggles',
@@ -387,6 +394,8 @@ class KwtSmsGatewayConfig(models.Model):
             record.cfg_otp_portal_login = ICP.get_str('kwtsms.otp_portal_login', 'False') == 'True'
             record.cfg_otp_backend_login = ICP.get_str('kwtsms.otp_backend_login', 'False') == 'True'
             record.cfg_otp_passwordless = ICP.get_str('kwtsms.otp_passwordless', 'False') == 'True'
+            record.cfg_otp_passwordless_internal = ICP.get_str(
+                'kwtsms.otp_passwordless_internal', 'False') == 'True'
             record.cfg_otp_signup = ICP.get_str('kwtsms.otp_signup', 'False') == 'True'
             record.cfg_otp_password_reset = ICP.get_str('kwtsms.otp_password_reset', 'False') == 'True'
 
@@ -587,6 +596,12 @@ class KwtSmsGatewayConfig(models.Model):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
             ICP.set_str('kwtsms.otp_passwordless', 'True' if record.cfg_otp_passwordless else 'False')
+
+    def _inverse_cfg_otp_passwordless_internal(self):
+        ICP = self.env['ir.config_parameter'].sudo()
+        for record in self:
+            value = 'True' if record.cfg_otp_passwordless_internal else 'False'
+            ICP.set_str('kwtsms.otp_passwordless_internal', value)
 
     def _inverse_cfg_otp_signup(self):
         ICP = self.env['ir.config_parameter'].sudo()
