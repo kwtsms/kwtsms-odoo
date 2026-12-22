@@ -1,4 +1,4 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """Normalized phone fields for OTP phone lookups."""
 
 from odoo import models, fields, api

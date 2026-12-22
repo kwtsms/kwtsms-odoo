@@ -1,4 +1,4 @@
-# 2026-11-19 03:48 +03: old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms, #1519
+# old sample Kuwait number (a real person's) -> 96550000000 / 50000000 in all forms
 """Tests for kwtSMS security: access rights, record rules, groups."""
 
 from odoo.exceptions import AccessError
@@ -88,7 +88,7 @@ class TestKwtSmsAccessRights(TransactionCase):
     # kwtsms.sms.log access rights
     # ---------------------------------------------------------------
 
-    # 2026-12-08 17:38 +03: SMS log read is kwtSMS Manager + system only, #2258
+    # SMS log read is kwtSMS Manager + system only
     def test_log_basic_user_cannot_read(self):
         """Test basic users cannot read SMS logs; kwtSMS Managers can."""
         log = self.env['kwtsms.sms.log'].sudo().create({
@@ -300,7 +300,7 @@ class TestKwtSmsRecordRules(TransactionCase):
             'email': 'nasser@alsalam-electronics.kw',
             'company_id': cls.company_a.id,
             'company_ids': [(6, 0, [cls.company_a.id])],
-            # 2026-12-08 17:38 +03: manager group, SMS log read needs it, #2258
+            # manager group, SMS log read needs it
             'group_ids': [(6, 0, [cls.env.ref('kwtsms_sms.group_kwtsms_manager').id])],
         })
         cls.user_b = cls.env['res.users'].create({
@@ -309,7 +309,7 @@ class TestKwtSmsRecordRules(TransactionCase):
             'email': 'amina@gulfstar-trading.kw',
             'company_id': cls.company_b.id,
             'company_ids': [(6, 0, [cls.company_b.id])],
-            # 2026-12-08 17:38 +03: manager group, SMS log read needs it, #2258
+            # manager group, SMS log read needs it
             'group_ids': [(6, 0, [cls.env.ref('kwtsms_sms.group_kwtsms_manager').id])],
         })
 

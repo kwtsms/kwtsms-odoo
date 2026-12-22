@@ -1,4 +1,4 @@
-# 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str. Task int-backport
+# Odoo 20 removed ir.config_parameter get_param/set_param; calls renamed to get_str/set_str
 """Comprehensive E2E edge-case tests against the real kwtSMS API.
 
 Covers phone normalization, validation, message cleaning, template rendering,
@@ -12,9 +12,9 @@ import logging
 
 from odoo.tests import TransactionCase, tagged
 
-# 2026-11-05 11:32 +03: live test=1 sends go only to KWTSMS_TEST_NUMBER (format variants built at
+# live test=1 sends go only to KWTSMS_TEST_NUMBER (format variants built at
 # runtime, value never logged) instead of hard-coded sample Kuwait mobiles, which belong
-# to real people; tests skip when it is unset, int-testnumber.
+# to real people; tests skip when it is unset.
 from .kwtsms_test_number import get_test_number, to_arabic_indic, to_persian
 
 _logger = logging.getLogger(__name__)

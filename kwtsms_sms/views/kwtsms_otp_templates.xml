@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- 2026-11-16 01:23 +03: Odoo 20 removed ir.config_parameter get_param; renamed to get_str. Task int-backport -->
+    <!-- Odoo 20 removed ir.config_parameter get_param; renamed to get_str -->
     <template id="kwtsms_otp_verify_template" name="kwtSMS OTP Verify">
         <t t-call="web.login_layout">
             <form method="POST" action="/kwtsms/otp/verify" class="oe_login_form">
