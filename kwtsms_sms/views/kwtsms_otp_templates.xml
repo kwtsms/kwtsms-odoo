@@ -115,7 +115,7 @@
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                     <div class="mb-3">
                         <label for="phone" class="form-label">Login with Phone</label>
-                        <div class="input-group">
+                        <div class="input-group" dir="ltr">
                             <span class="input-group-text">+</span>
                             <input type="text" name="country_code"
                                    class="form-control" style="max-width: 80px;"
@@ -162,7 +162,7 @@
                 <form id="kwtsms_reset_form" method="POST" action="/kwtsms/otp/reset-password"
                       class="mt-2 d-none">
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                    <div class="input-group mb-2">
+                    <div class="input-group mb-2" dir="ltr">
                         <span class="input-group-text">+</span>
                         <input type="text" name="country_code" class="form-control"
                                style="max-width: 80px;"
