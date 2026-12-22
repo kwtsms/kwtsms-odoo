@@ -1156,3 +1156,123 @@ class TestOtpSignupProofBinding(TransactionCase):
         """No verified code: the stock form gets nothing extra."""
         session = {'kwtsms_otp_signup_data': {'login': 'x@example.com', 'name': 'X'}}
         self.assertEqual(self._signup_get(session), {})
+
+
+@tagged('post_install', '-at_install')
+class TestOtpPhoneLoginUserType(TransactionCase):
+    """Phone login without a password is for portal users unless an admin allows internal users."""
+
+    PHONES = {'portal': '99912340001', 'internal': '99912340002', 'admin': '99912340003'}
+    CONFIG = {'remember_days': 0, 'cooldown_seconds': 60}
+    GENERIC = ('redirect', '/web/login?kwtsms_phone_sent=1')
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.ICP = cls.env['ir.config_parameter'].sudo()
+        cls.ICP.set_param('kwtsms.enabled', 'True')
+        cls.ICP.set_param('kwtsms.otp_passwordless', 'True')
+        cls.env['res.partner'].search([
+            ('kwtsms_phone_normalized', 'in', list(cls.PHONES.values())),
+        ]).write({'phone': False})
+        groups = {'portal': 'base.group_portal', 'internal': 'base.group_user', 'admin': 'base.group_system'}
+        cls.users = {}
+        for kind, group in groups.items():
+            user = cls.env['res.users'].create({
+                'name': 'Phone Login %s' % kind,
+                'login': 'phone_type_%s@example.com' % kind,
+                'groups_id': [(6, 0, [cls.env.ref(group).id])],
+            })
+            user.partner_id.write({'phone': cls.PHONES[kind]})
+            cls.users[kind] = user
+
+    def _route(self, route, session, **kwargs):
+        """Run a route with the SMS call mocked; return (response, mock of the send)."""
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        req = _fake_request(self.env, session)
+        with patch.object(otp_mod, 'request', req), patch.object(otp_mod, '_', _no_translate), patch.object(
+            otp_mod.KwtSmsOtpController, '_create_and_send_otp', return_value=None,
+        ) as send:
+            res = _call_route(otp_mod.KwtSmsOtpController, route, **kwargs)
+        return res, send
+
+    def _login(self, phone):
+        session = {}
+        res, send = self._route('otp_phone_login', session, phone=phone, country_code='965')
+        return res, send, session
+
+    def _assert_refused(self, kind):
+        unknown, unknown_send, unknown_session = self._login('99912340099')
+        res, send, session = self._login(self.PHONES[kind])
+        self.assertEqual(res, self.GENERIC)
+        self.assertEqual(res, unknown)
+        self.assertEqual(session, unknown_session)
+        send.assert_not_called()
+        unknown_send.assert_not_called()
+
+    def _assert_allowed(self, kind):
+        res, send, session = self._login(self.PHONES[kind])
+        self.assertEqual(res, ('redirect', '/kwtsms/otp/verify'))
+        send.assert_called_once()
+        self.assertEqual(session.get('kwtsms_otp_passwordless_uid'), self.users[kind].id)
+
+    def test_portal_user_allowed(self):
+        self._assert_allowed('portal')
+
+    def test_internal_user_refused_by_default(self):
+        self._assert_refused('internal')
+
+    def test_admin_refused_by_default(self):
+        self._assert_refused('admin')
+
+    def test_refusal_does_not_reach_rate_limits_or_sms_api(self):
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
+        req = _fake_request(self.env, {})
+        with patch.object(otp_mod, 'request', req), patch.object(KwtSmsApi, 'send') as api_send, patch.object(
+            otp_mod.KwtSmsOtpController, '_check_rate_limits',
+        ) as limits:
+            _call_route(
+                otp_mod.KwtSmsOtpController, 'otp_phone_login',
+                phone=self.PHONES['admin'], country_code='965',
+            )
+        api_send.assert_not_called()
+        limits.assert_not_called()
+
+    def test_internal_and_admin_allowed_with_setting_on(self):
+        config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
+        config.cfg_otp_passwordless_internal = True
+        self._assert_allowed('internal')
+        self._assert_allowed('admin')
+
+    def test_setting_is_off_by_default(self):
+        config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
+        self.assertFalse(config.cfg_otp_passwordless_internal)
+
+    def _assert_promotion_refused(self, route):
+        res, send, session = self._login(self.PHONES['portal'])
+        self.assertEqual(session.get('kwtsms_otp_passwordless_uid'), self.users['portal'].id)
+        self.users['portal'].write({'groups_id': [(6, 0, [self.env.ref('base.group_user').id])]})
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        with patch.object(otp_mod, 'verify_otp', return_value=True), patch.object(
+            otp_mod.KwtSmsOtpController, '_finalize_login',
+        ) as finalize:
+            res, send = self._route(route, session, otp_code='123456')
+        self.assertEqual(res, self.GENERIC)
+        finalize.assert_not_called()
+        send.assert_not_called()
+        self.assertNotIn('kwtsms_otp_passwordless_uid', session)
+
+    def test_promoted_between_request_and_verify_is_refused(self):
+        self._assert_promotion_refused('otp_verify')
+
+    def test_promoted_between_request_and_resend_is_refused(self):
+        self._assert_promotion_refused('otp_resend')
+
+    def test_password_then_code_is_unchanged_for_internal_users(self):
+        session = {'pre_uid': self.users['admin'].id, 'kwtsms_otp_passwordless_uid': self.users['admin'].id}
+        from odoo.addons.kwtsms_sms.controllers import otp as otp_mod
+        with patch.object(otp_mod.KwtSmsOtpController, '_handle_post', return_value='handled') as handle:
+            res, _send = self._route('otp_verify', session, otp_code='123456')
+        self.assertEqual(res, 'handled')
+        handle.assert_called_once()

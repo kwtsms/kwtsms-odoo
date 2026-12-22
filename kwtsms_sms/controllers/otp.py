@@ -90,6 +90,26 @@ class KwtSmsOtpController(http.Controller):
             return 'backend_login'
         return 'portal_login'
 
+    def _phone_login_allowed(self, user):
+        """Phone login without a password: portal users; internal users only when an admin allows it."""
+        if user.share:
+            return True
+        ICP = request.env['ir.config_parameter'].sudo()
+        return ICP.get_param('kwtsms.otp_passwordless_internal', 'False') == 'True'
+
+    def _drop_refused_phone_login(self):
+        """End a phone login whose user may no longer use it (checked again after the code was requested)."""
+        session = request.session
+        uid = session.get('kwtsms_otp_passwordless_uid')
+        # pre_uid means the password step was done: that flow is not a phone login
+        if not uid or session.get('pre_uid'):
+            return False
+        user = request.env['res.users'].sudo().browse(uid)
+        if user.exists() and self._phone_login_allowed(user):
+            return False
+        session.pop('kwtsms_otp_passwordless_uid', None)
+        return True
+
     def _check_rate_limits(self, phone, config):
         """Check rate limits. Returns error string or None if OK."""
         Token = request.env['kwtsms.otp.token'].sudo()
@@ -275,6 +295,9 @@ class KwtSmsOtpController(http.Controller):
         reset_pending = request.session.get('kwtsms_otp_reset_pending')
         if reset_pending:
             return self._otp_verify_reset(kwargs)
+
+        if self._drop_refused_phone_login():
+            return request.redirect('/web/login?kwtsms_phone_sent=1')
 
         # Get pre_uid from session (set by Odoo MFA framework)
         pre_uid = request.session.get('pre_uid')
@@ -706,9 +729,11 @@ class KwtSmsOtpController(http.Controller):
             # Generic message (anti-enumeration)
             return request.redirect('/web/login?kwtsms_phone_sent=1')
 
-        if not users:
+        # An internal user who may not use phone login is answered exactly like an unknown number
+        if not users or not self._phone_login_allowed(users):
             self._log_otp(
-                'user_not_found', phone=normalized, otp_type='passwordless',
+                'user_not_found', phone=normalized, user_id=users.id, otp_type='passwordless',
+                error_reason='internal_user' if users else None,
             )
             # Generic message (anti-enumeration)
             return request.redirect('/web/login?kwtsms_phone_sent=1')
@@ -759,6 +784,9 @@ class KwtSmsOtpController(http.Controller):
         reset_pending = request.session.get('kwtsms_otp_reset_pending')
         if reset_pending:
             return self._otp_resend_reset()
+
+        if self._drop_refused_phone_login():
+            return request.redirect('/web/login?kwtsms_phone_sent=1')
 
         pre_uid = request.session.get('pre_uid')
         passwordless_uid = request.session.get('kwtsms_otp_passwordless_uid')
