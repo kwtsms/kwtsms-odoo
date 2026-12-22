@@ -511,6 +511,7 @@ class KwtSmsOtpController(http.Controller):
         Token = request.env['kwtsms.otp.token'].sudo()
         token = Token.search([
             ('phone', '=', phone),
+            ('user_id', '=', uid),
             ('otp_type', '=', 'password_reset'),
             ('state', '=', 'pending'),
         ], order='create_date desc', limit=1)
@@ -658,6 +659,7 @@ class KwtSmsOtpController(http.Controller):
         Token = request.env['kwtsms.otp.token'].sudo()
         token = Token.search([
             ('phone', '=', phone),
+            ('user_id', '=', uid),
             ('otp_type', '=', otp_type),
             ('state', '=', 'pending'),
         ], order='create_date desc', limit=1)
