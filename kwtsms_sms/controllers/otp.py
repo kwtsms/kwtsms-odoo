@@ -17,6 +17,19 @@ from odoo.addons.kwtsms_sms.tools.otp_service import (
 
 _logger = logging.getLogger(__name__)
 
+# Session keys of the flows this module starts
+_FLOW_KEYS = (
+    'kwtsms_otp_passwordless_uid', 'kwtsms_otp_passwordless_from',
+    'kwtsms_otp_reset_pending', 'kwtsms_otp_reset_phone', 'kwtsms_otp_reset_uid',
+    'kwtsms_otp_signup_pending', 'kwtsms_otp_signup_phone', 'kwtsms_otp_signup_data',
+)
+
+
+def _start_new_flow():
+    """A new phone login, reset or signup drops whatever an earlier attempt left in the session."""
+    for key in ('pre_uid', 'pre_login') + _FLOW_KEYS:
+        request.session.pop(key, None)
+
 
 class KwtSmsOtpController(http.Controller):
     """Handles OTP verification for SMS-based MFA."""
@@ -236,6 +249,29 @@ class KwtSmsOtpController(http.Controller):
         defaults.update(values)
         return request.render('kwtsms_sms.kwtsms_otp_verify_template', defaults)
 
+    def _drop_stale_flows(self):
+        """Keep only the latest attempt held by the session."""
+        session = request.session
+        if session.get('pre_uid'):
+            # Every flow of this module clears pre_uid when it starts, so a password step is newer
+            for key in _FLOW_KEYS:
+                session.pop(key, None)
+        elif (session.get('kwtsms_otp_passwordless_uid')
+                and session.get('kwtsms_otp_passwordless_from') != session.get('uid')):
+            # Someone signed in with a password after this phone login was started
+            session.pop('kwtsms_otp_passwordless_uid', None)
+
+    def _refuse_other_second_step(self, uid, password_stage):
+        """Return a redirect when this page is not the user's own second step, else None."""
+        user = request.env['res.users'].sudo().browse(uid)
+        mfa = user._mfa_type()
+        if mfa == 'sms_otp' or (not mfa and not password_stage):
+            return None
+        if password_stage:
+            return request.redirect(user._mfa_url() or '/web/login')
+        request.session.pop('kwtsms_otp_passwordless_uid', None)
+        return request.redirect('/web/login')
+
     def _finalize_login(self, uid, config, phone=None, otp_type=None):
         """Finalize session after successful OTP and set device cookie."""
         # Finalize session (Odoo native MFA completion)
@@ -243,8 +279,15 @@ class KwtSmsOtpController(http.Controller):
         # Odoo 20 moved finalize() from the Session method to odoo.http.session.finalize(session, env)
         from odoo.http.session import finalize
         session = request.session
+        pre_uid = session.get('pre_uid')
+        uid = pre_uid or uid
+        # The second step can change while the code page is open
+        refused = self._refuse_other_second_step(uid, bool(pre_uid))
+        if refused:
+            return refused
         session.pop('kwtsms_otp_passwordless_uid', None)
-        if not session.get('pre_uid'):
+        session.pop('kwtsms_otp_passwordless_from', None)
+        if not pre_uid:
             # Phone login has no password step, so Odoo never set pre_uid/pre_login: set them
             # for the verified user, else finalize() fails with KeyError
             user = request.env['res.users'].sudo().browse(uid)
@@ -289,6 +332,8 @@ class KwtSmsOtpController(http.Controller):
                 methods=['GET', 'POST'], sitemap=False, csrf=True)
     def otp_verify(self, **kwargs):
         """Handle OTP verification page (GET: show form, POST: verify)."""
+        self._drop_stale_flows()
+
         # Check for signup flow (no user_id yet)
         signup_pending = request.session.get('kwtsms_otp_signup_pending')
         if signup_pending:
@@ -315,7 +360,10 @@ class KwtSmsOtpController(http.Controller):
         if not user.exists():
             return request.redirect('/web/login')
 
-        is_passwordless = bool(passwordless_uid)
+        refused = self._refuse_other_second_step(uid, bool(pre_uid))
+        if refused:
+            return refused
+        is_passwordless = not pre_uid
         otp_type = self._determine_otp_type(user, passwordless=is_passwordless)
         phone = self._resolve_phone(user)
 
@@ -700,6 +748,8 @@ class KwtSmsOtpController(http.Controller):
         if ICP.get_str('kwtsms.enabled', 'False') != 'True':
             return request.redirect('/web/login')
 
+        _start_new_flow()
+
         phone_input = kwargs.get('phone', '').strip()
         country_code = kwargs.get('country_code', '').strip()
         if not country_code:
@@ -772,12 +822,15 @@ class KwtSmsOtpController(http.Controller):
 
         # Store user ID in session for verify flow
         request.session['kwtsms_otp_passwordless_uid'] = user.id
+        request.session['kwtsms_otp_passwordless_from'] = request.session.get('uid')
         return request.redirect('/kwtsms/otp/verify')
 
     @http.route('/kwtsms/otp/resend', type='http', auth='public',
                 methods=['POST'], sitemap=False, csrf=True)
     def otp_resend(self, **kwargs):
         """Resend OTP code (invalidates previous, respects cooldown)."""
+        self._drop_stale_flows()
+
         # Handle signup flow resend (no user exists yet)
         signup_pending = request.session.get('kwtsms_otp_signup_pending')
         if signup_pending:
@@ -803,7 +856,10 @@ class KwtSmsOtpController(http.Controller):
         if not user.exists():
             return request.redirect('/web/login')
 
-        is_passwordless = bool(passwordless_uid)
+        refused = self._refuse_other_second_step(uid, bool(pre_uid))
+        if refused:
+            return refused
+        is_passwordless = not pre_uid
         otp_type = self._determine_otp_type(user, passwordless=is_passwordless)
         phone = self._resolve_phone(user)
 
@@ -885,6 +941,8 @@ class KwtSmsResetController(http.Controller):
             return request.redirect('/web/login')
         if ICP.get_str('kwtsms.enabled', 'False') != 'True':
             return request.redirect('/web/login')
+
+        _start_new_flow()
 
         phone_input = kwargs.get('phone', '').strip()
         country_code = kwargs.get('country_code', '').strip()
@@ -1136,6 +1194,8 @@ class KwtSmsSignupController(http.Controller):
         rate_error = otp_ctrl._check_rate_limits(normalized, config)
         if rate_error:
             return request.redirect('/web/signup?kwtsms_error=rate_limit')
+
+        _start_new_flow()
 
         # Store signup form data in session for after OTP verify
         # (never the password: the session is not a place for it)
