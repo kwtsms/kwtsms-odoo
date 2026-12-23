@@ -153,6 +153,7 @@
                                     </group>
                                     <group>
                                         <field name="cfg_otp_passwordless"/>
+                                        <field name="cfg_otp_passwordless_internal"/>
                                     </group>
                                 </group>
 
