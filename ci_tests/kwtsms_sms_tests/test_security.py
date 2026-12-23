@@ -81,7 +81,8 @@ class TestKwtSmsAccessRights(TransactionCase):
         with self.assertRaises(AccessError):
             managed.write({'cfg_otp_passwordless_internal': True})
         config.with_user(self.system_user).write({'cfg_otp_passwordless_internal': True})
-        self.assertEqual(self.env['ir.config_parameter'].sudo().get_param('kwtsms.otp_passwordless_internal'), 'True')
+        config.invalidate_recordset()
+        self.assertTrue(config.cfg_otp_passwordless_internal)
 
     def test_gateway_config_system_full_access(self):
         """Test system users have full CRUD on gateway config."""
