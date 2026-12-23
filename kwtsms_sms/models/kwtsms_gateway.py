@@ -276,6 +276,7 @@ class KwtSmsGatewayConfig(models.Model):
              'without a password. Off by default: phone login is for portal users only.',
         compute='_compute_cfg_otp_toggles',
         inverse='_inverse_cfg_otp_passwordless_internal',
+        groups='base.group_system',
     )
     cfg_otp_signup = fields.Boolean(
         string='OTP for Signup',
