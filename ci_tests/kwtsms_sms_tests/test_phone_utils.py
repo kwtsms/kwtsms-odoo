@@ -695,6 +695,10 @@ class TestPreparePhone(TransactionCase):
         self.assertPrepared('+965 50000000', '96550000000')
         self.assertPrepared('0096550000000', '96550000000')
 
+    def test_plus_or_00_is_never_local(self):
+        for phone in ('+29800000', '0029800000', ' (+298) 00000', '\u0660\u0660\u0662\u0669\u0668\u0660\u0660\u0660\u0660\u0660'):
+            self.assertNotEqual(prepare_phone(phone, '965')[0], '96529800000', phone)
+
     def test_arabic_digits(self):
         self.assertPrepared('\u0669\u0668\u0660\u0660\u0660\u0660\u0660\u0660', '96598000000')
 
