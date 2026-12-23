@@ -338,16 +338,14 @@ def prepare_phone(phone, default_country_code=None):
         tuple: (prepared_number, None) on success,
                (None, error_reason) on failure.
     """
-    normalized, error = validate_phone(phone)
-    if error:
-        return (None, error)
+    if default_country_code and isinstance(phone, str) and '@' not in phone:
+        # Before the country check: a local number can start with the digits of a country code (96512345).
+        digits = normalize_phone(phone)
+        if 7 <= len(digits) <= 9 and not (
+                digits.startswith(default_country_code) and validate_phone_format(digits)[0]):
+            phone = default_country_code + digits
 
-    if (default_country_code
-            and not normalized.startswith(default_country_code)
-            and len(normalized) <= 9):
-        normalized = default_country_code + normalized
-
-    return (normalized, None)
+    return validate_phone(phone)
 
 
 def validate_phone_list(phones):
