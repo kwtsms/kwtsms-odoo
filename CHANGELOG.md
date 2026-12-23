@@ -8,7 +8,7 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
-## [0.4.5] - 2026-12-23
+## [0.4.5] - 2026-12-24
 
 ### Added
 - Setting "Passwordless Phone Login for Internal Users", off by default.
