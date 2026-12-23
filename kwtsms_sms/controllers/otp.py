@@ -19,9 +19,21 @@ _logger = logging.getLogger(__name__)
 # Session keys of the flows this module starts
 _FLOW_KEYS = (
     'kwtsms_otp_passwordless_uid', 'kwtsms_otp_passwordless_from',
+    'kwtsms_otp_passwordless_phone', 'kwtsms_otp_hold',
     'kwtsms_otp_reset_pending', 'kwtsms_otp_reset_phone', 'kwtsms_otp_reset_uid',
     'kwtsms_otp_signup_pending', 'kwtsms_otp_signup_phone', 'kwtsms_otp_signup_data',
 )
+
+# Codes asked for after the password step, and codes anyone can ask for with just a number,
+# have their own cooldown and daily cap per phone
+_SECOND_STEP_TYPES = ('portal_login', 'backend_login')
+_ANONYMOUS_TYPES = ('passwordless', 'password_reset', 'signup')
+
+# Phone flows that must answer the same whether or not the number has an account
+_PHONE_FLOW_PREFIX = {
+    'passwordless': 'kwtsms_otp_passwordless_',
+    'password_reset': 'kwtsms_otp_reset_',
+}
 
 
 def _start_new_flow():
@@ -120,9 +132,10 @@ class KwtSmsOtpController(http.Controller):
         if user.exists() and self._phone_login_allowed(user):
             return False
         session.pop('kwtsms_otp_passwordless_uid', None)
+        session.pop('kwtsms_otp_passwordless_phone', None)
         return True
 
-    def _check_rate_limits(self, phone, config):
+    def _check_rate_limits(self, phone, otp_type, config):
         """Check rate limits. Returns error string or None if OK."""
         Token = request.env['kwtsms.otp.token'].sudo()
         ip = self._get_ip()
@@ -132,8 +145,10 @@ class KwtSmsOtpController(http.Controller):
             seconds=config['cooldown_seconds'],
         )
         # Any state counts, so a locked or expired token cannot be used to skip the wait
+        bucket = _SECOND_STEP_TYPES if otp_type in _SECOND_STEP_TYPES else _ANONYMOUS_TYPES
         recent = Token.search([
             ('phone', '=', phone),
+            ('otp_type', 'in', bucket),
             ('create_date', '>', cooldown_cutoff),
         ], limit=1)
         if recent:
@@ -142,6 +157,7 @@ class KwtSmsOtpController(http.Controller):
         # Per-phone daily cap (rolling 24 hours)
         phone_count = Token.search_count([
             ('phone', '=', phone),
+            ('otp_type', 'in', bucket),
             ('create_date', '>', fields.Datetime.now() - timedelta(hours=24)),
         ])
         if phone_count >= config['phone_daily_cap']:
@@ -160,8 +176,8 @@ class KwtSmsOtpController(http.Controller):
 
         return None
 
-    def _create_and_send_otp(self, phone, otp_type, user_id, config):
-        """Generate OTP, store token, send SMS. Returns error or None."""
+    def _store_token(self, phone, otp_type, user_id, otp_hash, config, ip_address):
+        """Replace the pending code of this phone and type with a new one."""
         Token = request.env['kwtsms.otp.token'].sudo()
 
         # Invalidate any existing pending tokens for this phone + type
@@ -173,20 +189,22 @@ class KwtSmsOtpController(http.Controller):
         if existing:
             existing.write({'state': 'expired'})
 
-        # Generate OTP
-        plain_code, hashed_code = generate_otp(config['length'])
-
-        # Create token
         Token.create({
             'phone': phone,
-            'otp_hash': hashed_code,
+            'otp_hash': otp_hash,
             'otp_type': otp_type,
             'user_id': user_id,
-            'ip_address': self._get_ip(),
+            'ip_address': ip_address,
             'expires_at': fields.Datetime.now() + timedelta(
                 minutes=config['expiry_minutes'],
             ),
         })
+
+    def _create_and_send_otp(self, phone, otp_type, user_id, config):
+        """Generate OTP, store token, send SMS. Returns error or None."""
+        # Generate OTP
+        plain_code, hashed_code = generate_otp(config['length'])
+        self._store_token(phone, otp_type, user_id, hashed_code, config, self._get_ip())
 
         # Send SMS
         from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
@@ -206,6 +224,109 @@ class KwtSmsOtpController(http.Controller):
 
         self._log_otp('request', phone=phone, user_id=user_id, otp_type=otp_type)
         return None
+
+    def _phone_flow_user(self, otp_type, phone):
+        """The one user who may get a code for this number, or None (the reason is logged)."""
+        ICP = request.env['ir.config_parameter'].sudo()
+        partners = request.env['res.partner'].sudo().search([
+            ('kwtsms_phone_normalized', '=', phone),
+        ])
+        users = request.env['res.users'].sudo().search([
+            ('partner_id', 'in', partners.ids),
+            ('active', '=', True),
+        ])
+        if len(users) != 1:
+            action = 'ambiguous_phone' if users else 'user_not_found'
+            self._log_otp(action, phone=phone, otp_type=otp_type)
+            return None
+
+        if otp_type == 'passwordless':
+            allowed = self._phone_login_allowed(users)
+        else:
+            # Internal users keep their own login and 2FA: no SMS reset unless allowed
+            allowed = users.share or ICP.get_param(
+                'kwtsms.otp_reset_internal', 'False',
+            ) == 'True'
+        if not allowed:
+            self._log_otp(
+                'user_not_found', phone=phone, user_id=users.id,
+                otp_type=otp_type, error_reason='internal_user',
+            )
+            return None
+
+        # A user with another two-step method (for example an authenticator app) must not
+        # be able to skip it with an SMS code alone
+        if otp_type == 'passwordless':
+            mfa = users._mfa_type()
+            if mfa and mfa != 'sms_otp':
+                self._log_otp(
+                    'request', phone=phone, user_id=users.id,
+                    otp_type=otp_type, error_reason='other two-step method active',
+                )
+                return None
+        return users
+
+    def _request_phone_code(self, otp_type, phone, config, current=(None, None, None)):
+        """Phone login and phone reset. Every outcome ends on the same code page.
+
+        A refused request holds a code without a user, which nothing can match.
+        ``current`` is (phone, uid, hold) of the flow the session already had.
+        """
+        uid = hold = None
+        if self._check_rate_limits(phone, otp_type, config):
+            self._log_otp(
+                'request', phone=phone, otp_type=otp_type, error_reason='rate limited',
+            )
+            if current[0] == phone:
+                # Asked twice: the code page stays on the code already requested
+                uid, hold = current[1], current[2]
+            else:
+                # Kept apart from the number, so it neither counts for the limits
+                # nor touches a code somebody else is waiting for
+                hold = 'hold:' + secrets.token_hex(16)
+                self._store_token(
+                    hold, otp_type, None, generate_otp(config['length'])[1], config, False,
+                )
+        else:
+            user = self._phone_flow_user(otp_type, phone)
+            if not user:
+                self._store_token(
+                    phone, otp_type, None, generate_otp(config['length'])[1], config,
+                    self._get_ip(),
+                )
+            elif self._create_and_send_otp(phone, otp_type, user.id, config):
+                # Not delivered: the stored code becomes one that nothing can match
+                request.env['kwtsms.otp.token'].sudo().search([
+                    ('phone', '=', phone),
+                    ('user_id', '=', user.id),
+                    ('otp_type', '=', otp_type),
+                    ('state', '=', 'pending'),
+                ]).write({'user_id': False})
+            else:
+                uid = user.id
+
+        session = request.session
+        prefix = _PHONE_FLOW_PREFIX[otp_type]
+        session[prefix + 'phone'] = phone
+        for key, value in ((prefix + 'uid', uid), ('kwtsms_otp_hold', hold)):
+            if value:
+                session[key] = value
+            else:
+                session.pop(key, None)
+        if otp_type == 'passwordless':
+            session['kwtsms_otp_passwordless_from'] = session.get('uid')
+        else:
+            session['kwtsms_otp_reset_pending'] = True
+        return request.redirect('/kwtsms/otp/verify')
+
+    def _current_phone_flow(self, otp_type):
+        """(phone, uid, hold) of the phone flow the session holds."""
+        session = request.session
+        prefix = _PHONE_FLOW_PREFIX[otp_type]
+        return (
+            session.get(prefix + 'phone'), session.get(prefix + 'uid'),
+            session.get('kwtsms_otp_hold'),
+        )
 
     def _check_device_trust(self, user_id, config):
         """Check if this device is trusted (remember-me cookie).
@@ -247,6 +368,13 @@ class KwtSmsOtpController(http.Controller):
         defaults.update(values)
         return request.render('kwtsms_sms.kwtsms_otp_verify_template', defaults)
 
+    def _code_sent_page(self, phone, config):
+        return self._render_otp_page({
+            'message': _('Verification code sent.'),
+            'phone_masked': self._mask_phone(phone),
+            'cooldown_remaining': config['cooldown_seconds'],
+        })
+
     def _drop_stale_flows(self):
         """Keep only the latest attempt held by the session."""
         session = request.session
@@ -254,10 +382,13 @@ class KwtSmsOtpController(http.Controller):
             # Every flow of this module clears pre_uid when it starts, so a password step is newer
             for key in _FLOW_KEYS:
                 session.pop(key, None)
-        elif (session.get('kwtsms_otp_passwordless_uid')
+        elif ((session.get('kwtsms_otp_passwordless_uid')
+                or session.get('kwtsms_otp_passwordless_phone'))
                 and session.get('kwtsms_otp_passwordless_from') != session.get('uid')):
             # Someone signed in with a password after this phone login was started
-            session.pop('kwtsms_otp_passwordless_uid', None)
+            for key in ('uid', 'phone'):
+                session.pop('kwtsms_otp_passwordless_' + key, None)
+            session.pop('kwtsms_otp_hold', None)
 
     def _refuse_other_second_step(self, uid, password_stage):
         """Return a redirect when this page is not the user's own second step, else None."""
@@ -268,6 +399,7 @@ class KwtSmsOtpController(http.Controller):
         if password_stage:
             return request.redirect(user._mfa_url() or '/web/login')
         request.session.pop('kwtsms_otp_passwordless_uid', None)
+        request.session.pop('kwtsms_otp_passwordless_phone', None)
         return request.redirect('/web/login')
 
     def _finalize_login(self, uid, config, phone=None, otp_type=None):
@@ -283,6 +415,7 @@ class KwtSmsOtpController(http.Controller):
             return refused
         session.pop('kwtsms_otp_passwordless_uid', None)
         session.pop('kwtsms_otp_passwordless_from', None)
+        session.pop('kwtsms_otp_passwordless_phone', None)
         if not pre_uid:
             # Phone login has no password step, so Odoo never set pre_uid/pre_login: set them
             # for the verified user, else finalize() fails with KeyError
@@ -347,23 +480,28 @@ class KwtSmsOtpController(http.Controller):
         pre_uid = request.session.get('pre_uid')
         passwordless_uid = request.session.get('kwtsms_otp_passwordless_uid')
         uid = pre_uid or passwordless_uid
+        login_phone = None if pre_uid else request.session.get('kwtsms_otp_passwordless_phone')
 
-        if not uid:
+        if not uid and not login_phone:
             return request.redirect('/web/login')
 
         config = self._get_otp_config()
-        user = request.env['res.users'].sudo().browse(uid)
-        if not user.exists():
-            return request.redirect('/web/login')
+        user, otp_type, phone = None, 'passwordless', login_phone
+        if uid:
+            user = request.env['res.users'].sudo().browse(uid)
+            if not user.exists():
+                return request.redirect('/web/login')
 
-        refused = self._refuse_other_second_step(uid, bool(pre_uid))
-        if refused:
-            return refused
-        is_passwordless = not pre_uid
-        otp_type = self._determine_otp_type(user, passwordless=is_passwordless)
-        phone = self._resolve_phone(user)
+            refused = self._refuse_other_second_step(uid, bool(pre_uid))
+            if refused:
+                return refused
+            otp_type = self._determine_otp_type(user, passwordless=not pre_uid)
+            phone = login_phone or self._resolve_phone(user)
 
         if request.httprequest.method == 'GET':
+            if otp_type == 'passwordless':
+                # The code was requested by the form before this page: nothing to send
+                return self._code_sent_page(phone, config)
             return self._handle_get(uid, user, phone, otp_type, config)
 
         # POST: verify submitted code
@@ -378,11 +516,7 @@ class KwtSmsOtpController(http.Controller):
         config = self._get_otp_config()
 
         if request.httprequest.method == 'GET':
-            return self._render_otp_page({
-                'message': _('Verification code sent.'),
-                'phone_masked': self._mask_phone(phone),
-                'cooldown_remaining': config['cooldown_seconds'],
-            })
+            return self._code_sent_page(phone, config)
 
         # POST: verify code
         otp_code = kwargs.get('otp_code', '').strip()
@@ -486,17 +620,13 @@ class KwtSmsOtpController(http.Controller):
         """Handle OTP verify for password reset flow."""
         phone = request.session.get('kwtsms_otp_reset_phone', '')
         uid = request.session.get('kwtsms_otp_reset_uid')
-        if not phone or not uid:
+        if not phone:
             return request.redirect('/web/login')
 
         config = self._get_otp_config()
 
         if request.httprequest.method == 'GET':
-            return self._render_otp_page({
-                'message': _('Verification code sent.'),
-                'phone_masked': self._mask_phone(phone),
-                'cooldown_remaining': config['cooldown_seconds'],
-            })
+            return self._code_sent_page(phone, config)
 
         # POST: verify code
         otp_code = kwargs.get('otp_code', '').strip()
@@ -509,8 +639,8 @@ class KwtSmsOtpController(http.Controller):
 
         Token = request.env['kwtsms.otp.token'].sudo()
         token = Token.search([
-            ('phone', '=', phone),
-            ('user_id', '=', uid),
+            ('phone', '=', request.session.get('kwtsms_otp_hold') or phone),
+            ('user_id', '=', uid or False),
             ('otp_type', '=', 'password_reset'),
             ('state', '=', 'pending'),
         ], order='create_date desc', limit=1)
@@ -565,7 +695,7 @@ class KwtSmsOtpController(http.Controller):
                 })
 
         # Verify OTP
-        if verify_otp(otp_code, token.otp_hash):
+        if verify_otp(otp_code, token.otp_hash) and uid:
             token.write({'state': 'verified'})
             self._log_otp(
                 'verify_ok', phone=phone, user_id=uid,
@@ -622,7 +752,7 @@ class KwtSmsOtpController(http.Controller):
             })
 
         # Check rate limits
-        rate_error = self._check_rate_limits(phone, config)
+        rate_error = self._check_rate_limits(phone, otp_type, config)
         if rate_error:
             return self._render_otp_page({
                 'error': rate_error,
@@ -657,8 +787,8 @@ class KwtSmsOtpController(http.Controller):
 
         Token = request.env['kwtsms.otp.token'].sudo()
         token = Token.search([
-            ('phone', '=', phone),
-            ('user_id', '=', uid),
+            ('phone', '=', request.session.get('kwtsms_otp_hold') or phone),
+            ('user_id', '=', uid or False),
             ('otp_type', '=', otp_type),
             ('state', '=', 'pending'),
         ], order='create_date desc', limit=1)
@@ -713,7 +843,7 @@ class KwtSmsOtpController(http.Controller):
                 })
 
         # Verify OTP
-        if verify_otp(otp_code, token.otp_hash):
+        if verify_otp(otp_code, token.otp_hash) and uid:
             token.write({'state': 'verified'})
             self._log_otp(
                 'verify_ok', phone=phone, user_id=uid, otp_type=otp_type,
@@ -746,6 +876,7 @@ class KwtSmsOtpController(http.Controller):
         if ICP.get_param('kwtsms.enabled', 'False') != 'True':
             return request.redirect('/web/login')
 
+        current = self._current_phone_flow('passwordless')
         _start_new_flow()
 
         phone_input = kwargs.get('phone', '').strip()
@@ -762,66 +893,7 @@ class KwtSmsOtpController(http.Controller):
             # Clear format error - not enumeration risk
             return request.redirect('/web/login?kwtsms_phone_error=invalid')
 
-        # Look up user by normalized phone
-        Partner = request.env['res.partner'].sudo()
-        partners = Partner.search([
-            ('kwtsms_phone_normalized', '=', normalized),
-        ])
-        users = request.env['res.users'].sudo().search([
-            ('partner_id', 'in', partners.ids),
-            ('active', '=', True),
-        ])
-
-        if len(users) > 1:
-            self._log_otp(
-                'ambiguous_phone', phone=normalized, otp_type='passwordless',
-                error_reason='multiple users match',
-            )
-            # Generic message (anti-enumeration)
-            return request.redirect('/web/login?kwtsms_phone_sent=1')
-
-        # An internal user who may not use phone login is answered exactly like an unknown number
-        if not users or not self._phone_login_allowed(users):
-            self._log_otp(
-                'user_not_found', phone=normalized, user_id=users.id, otp_type='passwordless',
-                error_reason='internal_user' if users else None,
-            )
-            # Generic message (anti-enumeration)
-            return request.redirect('/web/login?kwtsms_phone_sent=1')
-
-        user = users[0]
-
-        # A user with another two-step method (for example an authenticator app) must not
-        # be able to skip it with an SMS code alone
-        mfa = user._mfa_type()
-        if mfa and mfa != 'sms_otp':
-            self._log_otp(
-                'request', phone=normalized, user_id=user.id,
-                otp_type='passwordless', error_reason='other two-step method active',
-            )
-            # Generic message (anti-enumeration)
-            return request.redirect('/web/login?kwtsms_phone_sent=1')
-
-        # Check rate limits
-        rate_error = self._check_rate_limits(normalized, config)
-        if rate_error:
-            self._log_otp(
-                'request', phone=normalized, user_id=user.id,
-                otp_type='passwordless', error_reason='rate limited',
-            )
-            return request.redirect('/web/login?kwtsms_phone_sent=1')
-
-        # Generate and send OTP
-        send_error = self._create_and_send_otp(
-            normalized, 'passwordless', user.id, config,
-        )
-        if send_error:
-            return request.redirect('/web/login?kwtsms_phone_error=send_failed')
-
-        # Store user ID in session for verify flow
-        request.session['kwtsms_otp_passwordless_uid'] = user.id
-        request.session['kwtsms_otp_passwordless_from'] = request.session.get('uid')
-        return request.redirect('/kwtsms/otp/verify')
+        return self._request_phone_code('passwordless', normalized, config, current)
 
     @http.route('/kwtsms/otp/resend', type='http', auth='public',
                 methods=['POST'], sitemap=False, csrf=True)
@@ -845,27 +917,29 @@ class KwtSmsOtpController(http.Controller):
         pre_uid = request.session.get('pre_uid')
         passwordless_uid = request.session.get('kwtsms_otp_passwordless_uid')
         uid = pre_uid or passwordless_uid
+        login_phone = None if pre_uid else request.session.get('kwtsms_otp_passwordless_phone')
 
-        if not uid:
+        if not uid and not login_phone:
             return request.redirect('/web/login')
 
         config = self._get_otp_config()
-        user = request.env['res.users'].sudo().browse(uid)
-        if not user.exists():
-            return request.redirect('/web/login')
+        otp_type, phone = 'passwordless', login_phone
+        if uid:
+            user = request.env['res.users'].sudo().browse(uid)
+            if not user.exists():
+                return request.redirect('/web/login')
 
-        refused = self._refuse_other_second_step(uid, bool(pre_uid))
-        if refused:
-            return refused
-        is_passwordless = not pre_uid
-        otp_type = self._determine_otp_type(user, passwordless=is_passwordless)
-        phone = self._resolve_phone(user)
+            refused = self._refuse_other_second_step(uid, bool(pre_uid))
+            if refused:
+                return refused
+            otp_type = self._determine_otp_type(user, passwordless=not pre_uid)
+            phone = login_phone or self._resolve_phone(user)
 
         if not phone:
             return request.redirect('/kwtsms/otp/verify')
 
         # Check rate limits
-        rate_error = self._check_rate_limits(phone, config)
+        rate_error = self._check_rate_limits(phone, otp_type, config)
         if rate_error:
             self._log_otp(
                 'resend', phone=phone, user_id=uid, otp_type=otp_type,
@@ -874,7 +948,11 @@ class KwtSmsOtpController(http.Controller):
             return request.redirect('/kwtsms/otp/verify')
 
         # Generate and send new OTP (invalidates previous)
-        self._create_and_send_otp(phone, otp_type, uid, config)
+        if otp_type == 'passwordless':
+            # Same checks as the first request, so a refused number stays indistinguishable
+            self._request_phone_code(otp_type, phone, config)
+        else:
+            self._create_and_send_otp(phone, otp_type, uid, config)
         self._log_otp('resend', phone=phone, user_id=uid, otp_type=otp_type)
         return request.redirect('/kwtsms/otp/verify')
 
@@ -887,7 +965,7 @@ class KwtSmsOtpController(http.Controller):
         config = self._get_otp_config()
 
         # Check rate limits
-        rate_error = self._check_rate_limits(phone, config)
+        rate_error = self._check_rate_limits(phone, 'signup', config)
         if rate_error:
             self._log_otp(
                 'resend', phone=phone, otp_type='signup',
@@ -904,13 +982,13 @@ class KwtSmsOtpController(http.Controller):
         """Resend OTP for password reset flow."""
         phone = request.session.get('kwtsms_otp_reset_phone', '')
         uid = request.session.get('kwtsms_otp_reset_uid')
-        if not phone or not uid:
+        if not phone:
             return request.redirect('/web/login')
 
         config = self._get_otp_config()
 
         # Check rate limits
-        rate_error = self._check_rate_limits(phone, config)
+        rate_error = self._check_rate_limits(phone, 'password_reset', config)
         if rate_error:
             self._log_otp(
                 'resend', phone=phone, user_id=uid,
@@ -919,11 +997,8 @@ class KwtSmsOtpController(http.Controller):
             return request.redirect('/kwtsms/otp/verify')
 
         # Generate and send new OTP (invalidates previous)
-        self._create_and_send_otp(phone, 'password_reset', uid, config)
-        self._log_otp(
-            'resend', phone=phone, user_id=uid,
-            otp_type='password_reset',
-        )
+        self._request_phone_code('password_reset', phone, config)
+        self._log_otp('resend', phone=phone, otp_type='password_reset')
         return request.redirect('/kwtsms/otp/verify')
 
 
@@ -940,6 +1015,8 @@ class KwtSmsResetController(http.Controller):
         if ICP.get_param('kwtsms.enabled', 'False') != 'True':
             return request.redirect('/web/login')
 
+        otp_ctrl = KwtSmsOtpController()
+        current = otp_ctrl._current_phone_flow('password_reset')
         _start_new_flow()
 
         phone_input = kwargs.get('phone', '').strip()
@@ -955,59 +1032,8 @@ class KwtSmsResetController(http.Controller):
                 '/web/login?kwtsms_reset_error=invalid_phone',
             )
 
-        otp_ctrl = KwtSmsOtpController()
         config = otp_ctrl._get_otp_config()
-
-        # Rate limits first, so every phone (unknown, staff or customer) takes the same path
-        rate_error = otp_ctrl._check_rate_limits(normalized, config)
-        if rate_error:
-            # Show generic message (anti-enumeration)
-            return request.redirect('/web/login?kwtsms_reset_sent=1')
-
-        # Look up user by phone (anti-enumeration: generic message regardless)
-        Partner = request.env['res.partner'].sudo()
-        partners = Partner.search([
-            ('kwtsms_phone_normalized', '=', normalized),
-        ])
-        users = request.env['res.users'].sudo().search([
-            ('partner_id', 'in', partners.ids),
-            ('active', '=', True),
-        ])
-
-        if len(users) != 1:
-            # Log but show generic message
-            action = 'ambiguous_phone' if len(users) > 1 else 'user_not_found'
-            otp_ctrl._log_otp(
-                action, phone=normalized, otp_type='password_reset',
-            )
-            return request.redirect('/web/login?kwtsms_reset_sent=1')
-
-        user = users[0]
-
-        # Internal users keep their own login and 2FA: no SMS reset unless allowed
-        if not user.share and ICP.get_param(
-            'kwtsms.otp_reset_internal', 'False',
-        ) != 'True':
-            otp_ctrl._log_otp(
-                'user_not_found', phone=normalized, user_id=user.id,
-                otp_type='password_reset', error_reason='internal_user',
-            )
-            return request.redirect('/web/login?kwtsms_reset_sent=1')
-
-        # Generate and send OTP
-        send_error = otp_ctrl._create_and_send_otp(
-            normalized, 'password_reset', user.id, config,
-        )
-        if send_error:
-            return request.redirect(
-                '/web/login?kwtsms_reset_error=send_failed',
-            )
-
-        # Store in session for verify flow
-        request.session['kwtsms_otp_reset_uid'] = user.id
-        request.session['kwtsms_otp_reset_phone'] = normalized
-        request.session['kwtsms_otp_reset_pending'] = True
-        return request.redirect('/kwtsms/otp/verify')
+        return otp_ctrl._request_phone_code('password_reset', normalized, config, current)
 
     @http.route('/kwtsms/otp/new-password', type='http', auth='public',
                 methods=['GET', 'POST'], sitemap=False, csrf=True)
@@ -1141,8 +1167,9 @@ class KwtSmsSignupController(http.Controller):
         phone = kwargs.get('phone', '').strip()
 
         # POST: check if phone is already verified via OTP proof. The proof lives only in
-        # this server-side session and is single use: removed now, on success or failure.
-        verified = request.session.pop('kwtsms_otp_verified_phone', None)
+        # this server-side session and is single use: removed once the account exists, or
+        # when it is expired, unreadable or used with another phone.
+        verified = request.session.get('kwtsms_otp_verified_phone')
         if verified:
             # Validate proof freshness (10 minute window)
             try:
@@ -1150,13 +1177,16 @@ class KwtSmsSignupController(http.Controller):
                 verified_at = datetime.fromisoformat(proof.get('verified_at', ''))
                 if (datetime.utcnow() - verified_at).total_seconds() > 600:
                     # Proof expired
+                    request.session.pop('kwtsms_otp_verified_phone', None)
                     return request.redirect('/web/signup?kwtsms_error=expired')
             except (json.JSONDecodeError, ValueError, TypeError, AttributeError):
+                request.session.pop('kwtsms_otp_verified_phone', None)
                 return request.redirect('/web/signup?kwtsms_error=invalid')
 
             # The account must use the phone that was verified (same normalizer as the send)
             normalized, error = prepare_phone(phone, default_cc)
             if error or not normalized or normalized != proof.get('phone'):
+                request.session.pop('kwtsms_otp_verified_phone', None)
                 request.session.pop('kwtsms_otp_signup_data', None)
                 KwtSmsOtpController()._log_otp(
                     'verify_failed', phone=normalized or '', otp_type='signup',
@@ -1169,12 +1199,15 @@ class KwtSmsSignupController(http.Controller):
             Users = request.env['res.users'].sudo().with_context(active_test=False)
             login_taken = not login or bool(Users.search_count([('login', '=', login)]))
             result = _signup_home.web_auth_signup(*args, **kwargs)
-            request.session.pop('kwtsms_otp_signup_data', None)
             # Keep the verified phone on the new account (never on an account that existed)
             if not login_taken:
                 user = Users.search([('login', '=', login)], limit=1)
-                if user and not user.partner_id.phone:
-                    user.partner_id.write({'phone': '+' + normalized})
+                if user:
+                    # The account exists: the proof is used up. A failed submit keeps it.
+                    request.session.pop('kwtsms_otp_verified_phone', None)
+                    request.session.pop('kwtsms_otp_signup_data', None)
+                    if not user.partner_id.phone:
+                        user.partner_id.write({'phone': '+' + normalized})
             return result
 
         # No proof yet: extract phone from form, send OTP
@@ -1189,7 +1222,7 @@ class KwtSmsSignupController(http.Controller):
         config = otp_ctrl._get_otp_config()
 
         # Check rate limits
-        rate_error = otp_ctrl._check_rate_limits(normalized, config)
+        rate_error = otp_ctrl._check_rate_limits(normalized, 'signup', config)
         if rate_error:
             return request.redirect('/web/signup?kwtsms_error=rate_limit')
 
