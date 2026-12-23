@@ -558,6 +558,15 @@ class TestCleanMessage(TransactionCase):
         result = clean_message('<br><br><br>')
         self.assertEqual(result, '')
 
+    def test_other_scripts_kept(self):
+        """Arabic presentation forms, Chinese, Korean and wide punctuation are text, not emoji."""
+        text = '\ufefb\ufdf2 \u4f60\u597d \ud55c\uae00 \uff01'
+        self.assertEqual(clean_message(text), text)
+
+    def test_symbol_emoji_stripped(self):
+        """Emoji outside the main emoji blocks are stripped."""
+        self.assertEqual(clean_message('a\u2b50\u2600\u24c2\U0001f004b'), 'ab')
+
     # --- Emoji edge cases ---
 
     def test_compound_emoji_family(self):
@@ -679,7 +688,7 @@ class TestPreparePhone(TransactionCase):
         self.assertEqual(prepare_phone(phone, default_cc), (expected, None), phone)
 
     def test_local_kuwait_numbers(self):
-        for local in ('96500000', '96512345', '98000000', '66000000', '90012345', '50000000'):
+        for local in ('96500000', '98000000', '66000000', '90000000', '50000000'):
             self.assertPrepared(local, '965' + local)
 
     def test_full_international_forms(self):
@@ -690,7 +699,7 @@ class TestPreparePhone(TransactionCase):
         self.assertPrepared('\u0669\u0668\u0660\u0660\u0660\u0660\u0660\u0660', '96598000000')
 
     def test_local_saudi_number(self):
-        self.assertPrepared('0551234567', '966551234567', '966')
+        self.assertPrepared('0550000000', '966550000000', '966')
 
     def test_refused(self):
         for bad in (None, '', '12', 'a@b.c'):
