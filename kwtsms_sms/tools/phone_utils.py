@@ -346,7 +346,9 @@ def prepare_phone(phone, default_country_code=None):
     if default_country_code and isinstance(phone, str) and '@' not in phone:
         # Before the country check: a local number can start with the digits of a country code.
         digits = normalize_phone(phone)
-        if 7 <= len(digits) <= 9 and not (
+        # A number written with + or 00 already has its country code (\d also matches Arabic digits).
+        international = re.match(r'\D*(\+|[0\u0660\u06f0]{2})', phone)
+        if not international and 7 <= len(digits) <= 9 and not (
                 digits.startswith(default_country_code) and validate_phone_format(digits)[0]):
             phone = default_country_code + digits
 
