@@ -17,6 +17,8 @@ def _undisguise(text):
     before = None
     while text != before:
         before = text
+        # Full-width dots become plain dots first: the message cleaner removes some of them.
+        text = re.sub('[\u3002\uFF0E\uFF61\u2024]', '.', text)
         # The message cleaner and the template run after this: what they remove must not hide a link either.
         text = clean_message(re.sub('[<>{}]+', ' ', text))
         text = ''.join(
@@ -25,7 +27,6 @@ def _undisguise(text):
             and not re.match('[\x80-\x9F\uFE00-\uFE0F\u20E3\u2600-\u27BF\U0001F000-\U0001FAFF]', char)
         )
         text = html.unescape(text)
-    text = re.sub('[\u3002\uFF0E\uFF61\u2024]', '.', text)
     return re.sub(r'&(?=#|amp;|$)', ' ', text, flags=re.I)
 
 
