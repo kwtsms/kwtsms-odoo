@@ -8,6 +8,8 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-23
+
 ### Added
 - Setting "Passwordless Phone Login for Internal Users", off by default.
 
@@ -16,6 +18,9 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ### Fixed
 - Bug fixes.
+
+### Upgrade notice
+- Upgrade the module (Apps > kwtSMS Gateway > Upgrade, or `odoo -u kwtsms_sms -d <your database>`). Your settings and SMS template texts are kept.
 
 ## [0.4.4] - 2026-12-20
 
