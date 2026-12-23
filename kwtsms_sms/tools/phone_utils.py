@@ -171,8 +171,13 @@ _EMOJI_PATTERN = re.compile(
     '\U0001f900-\U0001f9ff'  # Supplemental symbols
     '\U0001fa00-\U0001fa6f'  # Chess symbols
     '\U0001fa70-\U0001faff'  # Symbols extended-A
-    '\U00002702-\U000027b0'  # Dingbats
-    '\U000024c2-\U0001f251'  # Enclosed characters
+    '\U00002600-\U000027bf'  # Misc symbols and dingbats
+    '\U000024c2'             # Circled M
+    '\U000025a0-\U000025ff'  # Geometric shapes
+    '\U00002934\U00002935'   # Curved arrows
+    '\U00002b00-\U00002bff'  # Misc symbols and arrows
+    '\U00003030\U0000303d\U00003297\U00003299'  # Wavy dash, part mark, circled ideographs
+    '\U0001f000-\U0001f2ff'  # Tiles, cards and enclosed characters
     '\U0000200d'             # Zero-width joiner
     '\U0000fe0f'             # Variation selector
     ']+',
@@ -338,16 +343,16 @@ def prepare_phone(phone, default_country_code=None):
         tuple: (prepared_number, None) on success,
                (None, error_reason) on failure.
     """
-    normalized, error = validate_phone(phone)
-    if error:
-        return (None, error)
+    if default_country_code and isinstance(phone, str) and '@' not in phone:
+        # Before the country check: a local number can start with the digits of a country code.
+        digits = normalize_phone(phone)
+        # A number written with + or 00 already has its country code (\d also matches Arabic digits).
+        international = re.match(r'\D*(\+|[0\u0660\u06f0]{2})', phone)
+        if not international and 7 <= len(digits) <= 9 and not (
+                digits.startswith(default_country_code) and validate_phone_format(digits)[0]):
+            phone = default_country_code + digits
 
-    if (default_country_code
-            and not normalized.startswith(default_country_code)
-            and len(normalized) <= 9):
-        normalized = default_country_code + normalized
-
-    return (normalized, None)
+    return validate_phone(phone)
 
 
 def validate_phone_list(phones):

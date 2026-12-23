@@ -3,6 +3,7 @@
 import ast  # read the manifest version for the User-Agent
 import json
 import logging
+import math
 import os  # locate __manifest__.py for the User-Agent
 import re  # mask OTP codes in the SMS log
 import time
@@ -117,7 +118,12 @@ class KwtSmsApi(SmsApiBase):
                 not config.last_verified
                 or config.last_verified < fields.Datetime.now() - timedelta(hours=24)
             )
-            if stale:
+            # After a refresh try, the next one waits 15 minutes, so a failing refresh
+            # does not call the balance API on every send.
+            now_ts = int(time.time())
+            last_try = ICP.get_param('kwtsms.balance_sync_tried', '') or ''
+            if stale and (not last_try.isdigit() or now_ts - int(last_try) >= 900):
+                ICP.set_param('kwtsms.balance_sync_tried', str(now_ts))
                 resp = self.check_balance()
                 if resp.get('result') == 'OK':
                     balance = resp.get('available', 0)
@@ -700,9 +706,13 @@ class KwtSmsApi(SmsApiBase):
         balance_after = response.get('balance-after')
         if balance_after is not None:
             try:
+                value = float(balance_after)
+                # nan, inf and 1e309 parse as floats: never store them
+                if not math.isfinite(value):
+                    return
                 config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
                 # float, decimal credits
-                config.write({'balance_available': float(balance_after)})
+                config.write({'balance_available': value})
             except Exception as e:
                 _logger.warning('kwtSMS: Could not update balance: %s', e)
 
