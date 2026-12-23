@@ -9,6 +9,7 @@ import pytz
 
 from odoo import models, fields, api, _
 from odoo.exceptions import AccessError
+from odoo.addons.kwtsms_sms.tools.sms_names import clean_title
 
 _logger = logging.getLogger(__name__)
 
@@ -1167,7 +1168,7 @@ class KwtSmsGatewayConfig(models.Model):
         for op in orderpoints:
             if op.product_id.qty_available < op.product_min_qty:
                 low_stock.append({
-                    'name': op.product_id.display_name,
+                    'name': clean_title(op.product_id.display_name),
                     'qty': op.product_id.qty_available,
                     'min': op.product_min_qty,
                 })
