@@ -1126,3 +1126,20 @@ class TestResCompanySmsRouting(TransactionCase):
         from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
         result = self.company._get_sms_api_class()
         self.assertNotEqual(result, KwtSmsApi)
+
+
+@tagged('post_install', '-at_install')
+class TestBalanceAfterParsing(TransactionCase):
+    """Non-finite balance-after values must never be stored."""
+
+    def test_nan_and_inf_leave_balance_unchanged(self):
+        from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
+        config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
+        config.write({'balance_available': 42})
+        api = KwtSmsApi(self.env)
+        for bad in ('nan', 'inf', '-inf', '1e309', float('nan')):
+            with self.subTest(value=bad):
+                api._update_balance_from_response({'balance-after': bad})
+                self.assertEqual(config.balance_available, 42)
+        api._update_balance_from_response({'balance-after': '41.5'})
+        self.assertEqual(config.balance_available, 41.5)

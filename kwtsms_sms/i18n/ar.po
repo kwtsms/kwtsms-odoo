@@ -649,8 +649,7 @@ msgid "Contact"
 msgstr "جهة الاتصال"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Could not send code. Please try again."
 msgstr "تعذر إرسال الرمز. يرجى المحاولة مرة أخرى."
 
@@ -929,7 +928,6 @@ msgstr "عنوان الأي بي"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
 msgid "If this number is registered, a code has been sent."
 msgstr "إذا كان هذا الرقم مسجلاً، فقد تم إرسال رمز."
 
@@ -1234,6 +1232,12 @@ msgid "Only administrators can send test SMS."
 msgstr "فقط المديرون يمكنهم إرسال رسالة اختبارية."
 
 #. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
+msgid "Only administrators can manage the gateway login."
+msgstr "فقط المديرون يمكنهم إدارة تسجيل الدخول إلى البوابة."
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_form
 msgid "Open Related Record"
 msgstr "فتح السجل المرتبط"
@@ -1336,6 +1340,16 @@ msgstr "بدون كلمة مرور"
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless
 msgid "Passwordless Phone Login"
 msgstr "الدخول بالهاتف بدون كلمة مرور"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless_internal
+msgid "Passwordless Phone Login for Internal Users"
+msgstr "الدخول بالهاتف بدون كلمة مرور للمستخدمين الداخليين"
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless_internal
+msgid "Lets internal users and administrators sign in with their phone number and an SMS code, without a password. Off by default: phone login is for portal users only."
+msgstr "يسمح للمستخدمين الداخليين والمديرين بالدخول برقم الهاتف ورمز التحقق عبر SMS بدون كلمة مرور. متوقف افتراضيًا: الدخول بالهاتف لمستخدمي بوابة العملاء فقط."
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -1443,6 +1457,7 @@ msgstr "يرجى إدخال اسم المستخدم وكلمة المرور أو
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Please wait before requesting another code."
 msgstr "يرجى الانتظار قبل طلب رمز آخر."
 
@@ -2253,3 +2268,43 @@ msgstr ""
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_invoice_posted_ar
 msgid "فاتورة\nعزيزي {customer_name}, تم اصدار الفاتورة {invoice_name} بمبلغ {amount} من {company_name}. يرجى ترتيب الدفع في اقرب وقت."
 msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number"
+msgstr "رقم الجوال"
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number verified. Enter your password to finish signing up."
+msgstr "تم التحقق من رقم الجوال. أدخل كلمة المرور لإكمال التسجيل."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter a valid mobile number."
+msgstr "يرجى إدخال رقم جوال صحيح."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter your mobile number."
+msgstr "يرجى إدخال رقم الجوال."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please try again."
+msgstr "يرجى المحاولة مرة أخرى."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The mobile number does not match the verified number. Please verify it again."
+msgstr "رقم الجوال لا يطابق الرقم الذي تم التحقق منه. يرجى التحقق منه مرة أخرى."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The verification has expired. Please sign up again."
+msgstr "انتهت صلاحية التحقق. يرجى التسجيل مرة أخرى."
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "We send a verification code to this number by SMS."
+msgstr "سنرسل رمز التحقق إلى هذا الرقم برسالة SMS."
