@@ -12,6 +12,13 @@ class TestSmsNames(TransactionCase):
         self.assertEqual(clean_name('Win a prize evil.com/x'), 'Win a prize evil com x')
         self.assertEqual(clean_name('Ali\r\nPay\tnow <b>'), 'Ali Pay now b')
 
+    def test_hidden_links(self):
+        for value in ('evil&#46;com', 'evil&amp;#46;com', 'evil&period;com', 'evil\u200b.com', 'evil\U0001f600.com', 'evil\u3002com'):
+            self.assertEqual(clean_name(value), 'evil com')
+            self.assertEqual(clean_title(value), 'evil com')
+        for value in ('Water 1.5 L', 'H&M', 'Item #5'):
+            self.assertEqual(clean_title(value), value)
+
     def test_long_arabic_name_cut_on_a_character(self):
         name = 'عبدالرحمن ' * 5
         self.assertEqual(clean_name(name), name[:30].strip())
