@@ -17,8 +17,8 @@ def _undisguise(text):
     before = None
     while text != before:
         before = text
-        # The message cleaner runs after the names are filled in: what it removes must not hide a link either.
-        text = clean_message(re.sub('[<>]+', ' ', text))
+        # The message cleaner and the template run after this: what they remove must not hide a link either.
+        text = clean_message(re.sub('[<>{}]+', ' ', text))
         text = ''.join(
             char for char in text
             if unicodedata.category(char) not in ('Cf', 'So')
@@ -37,5 +37,7 @@ def clean_name(name):
 def clean_title(title):
     """Product name or lead title: links broken up, at most 60 characters."""
     text = re.sub(r'[<>\\\x00-\x1f\x7f]+|://|/', ' ', _undisguise(str(title or '')))
+    # "#word#" is a placeholder and would be removed later; "Item #5" stays.
+    text = re.sub(r'#(?=\w+#)', ' ', text)
     text = re.sub(r'(?<=[^\s\d.])\.(?=[^\W_])|(?<=\d)\.(?=[^\W\d_])', ' ', text)
     return _cut(text, 60)
