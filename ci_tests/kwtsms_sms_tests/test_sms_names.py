@@ -16,6 +16,10 @@ class TestSmsNames(TransactionCase):
         for value in ('evil&#46;com', 'evil&amp;#46;com', 'evil&period;com', 'evil\u200b.com', 'evil\U0001f600.com', 'evil\u3002com'):
             self.assertEqual(clean_name(value), 'evil com')
             self.assertEqual(clean_title(value), 'evil com')
+        # Empty placeholders are removed later, so they must not hold a link apart.
+        self.assertEqual(clean_title('evil.{x}com'), 'evil. x com')
+        self.assertEqual(clean_title('evil.#a#com'), 'evil. a#com')
+        self.assertEqual(clean_name('evil.{x}com'), 'evil x com')
         for value in ('Water 1.5 L', 'H&M', 'Item #5'):
             self.assertEqual(clean_title(value), value)
 
