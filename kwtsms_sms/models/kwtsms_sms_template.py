@@ -7,6 +7,7 @@ from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
 from odoo.addons.kwtsms_sms.tools.phone_utils import count_sms_parts
+from odoo.addons.kwtsms_sms.tools.sms_names import clean_name, clean_title
 
 _logger = logging.getLogger(__name__)
 
@@ -150,7 +151,7 @@ class KwtSmsTemplate(models.Model):
             values['invoice_name'] = record.name or ''
             values['payment_ref'] = record.name or ''
         if hasattr(record, 'partner_id') and record.partner_id:
-            values['customer_name'] = record.partner_id.name or ''
+            values['customer_name'] = clean_name(record.partner_id.name)
         if hasattr(record, 'amount_total'):
             currency = record.currency_id.symbol if hasattr(record, 'currency_id') and record.currency_id else ''
             values['amount'] = '%s %s' % (record.amount_total, currency)
@@ -199,8 +200,18 @@ class KwtSmsTemplate(models.Model):
         if not self.body:
             return ''
 
+        # Buyers type these values; order numbers and the other keys stay as they are.
+        cleaners = {
+            'customer_name': clean_name,
+            'contact_name': clean_name,
+            'supplier_name': clean_name,
+            'lead_name': clean_title,
+        }
+
         result = self.body
         for key, val in context_data.items():
+            if key in cleaners:
+                val = cleaners[key](val)
             result = result.replace('{%s}' % key, str(val))
 
         # Clean up unreplaced placeholders
