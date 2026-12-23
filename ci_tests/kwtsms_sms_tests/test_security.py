@@ -71,6 +71,18 @@ class TestKwtSmsAccessRights(TransactionCase):
         with self.assertRaises(AccessError):
             config.with_user(self.basic_user).unlink()
 
+    def test_internal_passwordless_setting_is_for_admins(self):
+        """A kwtSMS manager can change the other login settings, not the internal users one."""
+        config = self.env['kwtsms.gateway.config']._get_or_create()
+        managed = config.with_user(self.manager_user)
+        managed.write({'cfg_otp_passwordless': True})
+        self.assertNotIn('cfg_otp_passwordless_internal', managed.fields_get())
+        self.assertNotIn('cfg_otp_passwordless_internal', managed.get_view(view_type='form')['arch'])
+        with self.assertRaises(AccessError):
+            managed.write({'cfg_otp_passwordless_internal': True})
+        config.with_user(self.system_user).write({'cfg_otp_passwordless_internal': True})
+        self.assertEqual(self.env['ir.config_parameter'].sudo().get_param('kwtsms.otp_passwordless_internal'), 'True')
+
     def test_gateway_config_system_full_access(self):
         """Test system users have full CRUD on gateway config."""
         # Create
