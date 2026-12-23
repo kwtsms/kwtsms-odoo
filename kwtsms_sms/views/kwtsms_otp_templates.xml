@@ -142,11 +142,6 @@
                             If this number is registered, a code has been sent.
                         </div>
                     </t>
-                    <t t-if="request.params.get('kwtsms_phone_error') == 'send_failed'">
-                        <div class="alert alert-danger mt-2" role="alert">
-                            Could not send code. Please try again.
-                        </div>
-                    </t>
                 </form>
             </t>
         </xpath>
@@ -174,19 +169,9 @@
                         <button type="submit" class="btn btn-outline-secondary btn-sm">Send Reset Code</button>
                     </div>
                 </form>
-                <t t-if="request.params.get('kwtsms_reset_sent')">
-                    <div class="alert alert-info mt-2 small" role="alert">
-                        If this number is registered, a code has been sent.
-                    </div>
-                </t>
                 <t t-if="request.params.get('kwtsms_reset_error') == 'invalid_phone'">
                     <div class="alert alert-danger mt-2 small" role="alert">
                         Please enter a valid phone number.
-                    </div>
-                </t>
-                <t t-if="request.params.get('kwtsms_reset_error') == 'send_failed'">
-                    <div class="alert alert-danger mt-2 small" role="alert">
-                        Could not send code. Please try again.
                     </div>
                 </t>
                 <t t-if="request.params.get('kwtsms_reset_error') == 'expired'">

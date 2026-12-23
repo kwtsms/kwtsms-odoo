@@ -650,8 +650,6 @@ msgid "Contact"
 msgstr "جهة الاتصال"
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Could not send code. Please try again."
 msgstr "تعذر إرسال الرمز. يرجى المحاولة مرة أخرى."
@@ -951,7 +949,6 @@ msgstr "عنوان الأي بي"
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
 msgid "If this number is registered, a code has been sent."
 msgstr "إذا كان هذا الرقم مسجلاً، فقد تم إرسال رمز."
 
