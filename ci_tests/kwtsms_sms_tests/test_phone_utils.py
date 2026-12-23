@@ -9,6 +9,7 @@ from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.kwtsms_sms.tools.phone_utils import (
     normalize_phone,
+    prepare_phone,
     validate_phone,
     validate_phone_list,
     find_country_code,
@@ -668,3 +669,31 @@ class TestCountSmsParts(TransactionCase):
         self.assertEqual(chars, 0)
         self.assertEqual(pages, 0)
         self.assertFalse(is_unicode)
+
+
+@tagged('post_install', '-at_install')
+class TestPreparePhone(TransactionCase):
+    """A local number gets the default country code, even when it starts like another country's code."""
+
+    def assertPrepared(self, phone, expected, default_cc='965'):
+        self.assertEqual(prepare_phone(phone, default_cc), (expected, None), phone)
+
+    def test_local_kuwait_numbers(self):
+        for local in ('96500000', '96512345', '98000000', '66000000', '90012345', '50000000'):
+            self.assertPrepared(local, '965' + local)
+
+    def test_full_international_forms(self):
+        self.assertPrepared('+965 50000000', '96550000000')
+        self.assertPrepared('0096550000000', '96550000000')
+
+    def test_arabic_digits(self):
+        self.assertPrepared('\u0669\u0668\u0660\u0660\u0660\u0660\u0660\u0660', '96598000000')
+
+    def test_local_saudi_number(self):
+        self.assertPrepared('0551234567', '966551234567', '966')
+
+    def test_refused(self):
+        for bad in (None, '', '12', 'a@b.c'):
+            number, error = prepare_phone(bad, '965')
+            self.assertIsNone(number, bad)
+            self.assertTrue(error, bad)
