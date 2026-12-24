@@ -49,7 +49,7 @@ class KwtSmsNotificationMixin(models.AbstractModel):
         message = template.render_template(self)
 
         from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
-        api = KwtSmsApi(self.env)
+        api = KwtSmsApi(self.env, shopper_waits=True)
         api.send(
             phone, message,
             template_id=template.id,
