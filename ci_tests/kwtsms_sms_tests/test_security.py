@@ -71,6 +71,19 @@ class TestKwtSmsAccessRights(TransactionCase):
         with self.assertRaises(AccessError):
             config.with_user(self.basic_user).unlink()
 
+    def test_internal_passwordless_setting_is_for_admins(self):
+        """A kwtSMS manager can change the other login settings, not the internal users one."""
+        config = self.env['kwtsms.gateway.config']._get_or_create()
+        managed = config.with_user(self.manager_user)
+        managed.write({'cfg_otp_passwordless': True})
+        self.assertNotIn('cfg_otp_passwordless_internal', managed.fields_get())
+        self.assertNotIn('cfg_otp_passwordless_internal', managed.get_view(view_type='form')['arch'])
+        with self.assertRaises(AccessError):
+            managed.write({'cfg_otp_passwordless_internal': True})
+        config.with_user(self.system_user).write({'cfg_otp_passwordless_internal': True})
+        config.invalidate_recordset()
+        self.assertTrue(config.cfg_otp_passwordless_internal)
+
     def test_gateway_config_system_full_access(self):
         """Test system users have full CRUD on gateway config."""
         # Create
@@ -455,3 +468,59 @@ class TestKwtSmsManagerGroup(TransactionCase):
         })
         self.assertTrue(user.has_group('base.group_user'))
         self.assertTrue(user.has_group('kwtsms_sms.group_kwtsms_manager'))
+
+
+@tagged('post_install', '-at_install')
+class TestGatewayLoginAndPhoneFields(TransactionCase):
+    """Login actions need Settings admin rights; admin phones are restricted."""
+
+    PHONE_FIELDS = (
+        'cfg_admin_phone', 'cfg_admin_phone_sales', 'cfg_admin_phone_inventory',
+        'cfg_admin_phone_accounting', 'cfg_admin_phone_crm',
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.ICP = cls.env['ir.config_parameter'].sudo()
+        cls.manager = cls.env['res.users'].create({
+            'name': 'Gateway Manager',
+            'login': 'gw_manager@example.com',
+            'group_ids': [(6, 0, [
+                cls.env.ref('kwtsms_sms.group_kwtsms_manager').id,
+            ])],
+        })
+        cls.config = cls.env['kwtsms.gateway.config'].sudo()._get_or_create()
+
+    def test_manager_without_system_group_cannot_use_login_actions(self):
+        """All four login actions raise AccessError; stored login unchanged."""
+        self.assertFalse(self.manager.has_group('base.group_system'))
+        self.ICP.set_str('kwtsms.api_username', 'keepuser')
+        self.ICP.set_str('kwtsms.api_password', 'keeppass')
+        config = self.config.with_user(self.manager)
+        for name in ('action_login', 'action_login_verify', 'action_logout',
+                     'action_refresh_dashboard'):
+            with self.subTest(action=name):
+                with self.assertRaises(AccessError):
+                    getattr(config, name)()
+        self.assertEqual(self.ICP.get_str('kwtsms.api_username'), 'keepuser')
+        self.assertEqual(self.ICP.get_str('kwtsms.api_password'), 'keeppass')
+
+    def test_admin_phone_fields_are_group_restricted(self):
+        """Admin phone fields are limited to system admins and managers."""
+        fields_ = self.env['kwtsms.gateway.config']._fields
+        for name in self.PHONE_FIELDS:
+            with self.subTest(field=name):
+                groups = fields_[name].groups
+                self.assertIn('base.group_system', groups)
+                self.assertIn('kwtsms_sms.group_kwtsms_manager', groups)
+
+    def test_plain_internal_user_cannot_read_admin_phone(self):
+        """An internal user outside the groups gets AccessError on the field."""
+        user = self.env['res.users'].create({
+            'name': 'Plain Internal',
+            'login': 'plain_internal@example.com',
+            'group_ids': [(6, 0, [self.env.ref('base.group_user').id])],
+        })
+        with self.assertRaises(AccessError):
+            self.config.with_user(user).read(['cfg_admin_phone'])

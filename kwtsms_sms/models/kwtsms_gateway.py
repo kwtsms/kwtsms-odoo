@@ -8,6 +8,8 @@ from datetime import timedelta
 import pytz
 
 from odoo import models, fields, api, _
+from odoo.exceptions import AccessError
+from odoo.addons.kwtsms_sms.tools.sms_names import clean_title
 
 _logger = logging.getLogger(__name__)
 
@@ -139,31 +141,36 @@ class KwtSmsGatewayConfig(models.Model):
         inverse='_inverse_cfg_auto_payment_received',
     )
 
-    # Admin notification phone fields
+    # Admin notification phone fields (restricted: not readable by every internal user)
     cfg_admin_phone = fields.Char(
         string='Admin Phone (General)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_sales = fields.Char(
         string='Admin Phone (Sales)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_sales',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_inventory = fields.Char(
         string='Admin Phone (Inventory)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_inventory',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_accounting = fields.Char(
         string='Admin Phone (Accounting)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_accounting',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
     cfg_admin_phone_crm = fields.Char(
         string='Admin Phone (CRM)',
         compute='_compute_cfg_admin_phones',
         inverse='_inverse_cfg_admin_phone_crm',
+        groups='base.group_system,kwtsms_sms.group_kwtsms_manager',
     )
 
     # Admin notification toggles
@@ -262,6 +269,14 @@ class KwtSmsGatewayConfig(models.Model):
         string='Passwordless Phone Login',
         compute='_compute_cfg_otp_toggles',
         inverse='_inverse_cfg_otp_passwordless',
+    )
+    cfg_otp_passwordless_internal = fields.Boolean(
+        string='Passwordless Phone Login for Internal Users',
+        help='Lets internal users and administrators sign in with their phone number and an SMS code, '
+             'without a password. Off by default: phone login is for portal users only.',
+        compute='_compute_cfg_otp_toggles',
+        inverse='_inverse_cfg_otp_passwordless_internal',
+        groups='base.group_system',
     )
     cfg_otp_signup = fields.Boolean(
         string='OTP for Signup',
@@ -381,6 +396,8 @@ class KwtSmsGatewayConfig(models.Model):
             record.cfg_otp_portal_login = ICP.get_str('kwtsms.otp_portal_login', 'False') == 'True'
             record.cfg_otp_backend_login = ICP.get_str('kwtsms.otp_backend_login', 'False') == 'True'
             record.cfg_otp_passwordless = ICP.get_str('kwtsms.otp_passwordless', 'False') == 'True'
+            record.cfg_otp_passwordless_internal = ICP.get_str(
+                'kwtsms.otp_passwordless_internal', 'False') == 'True'
             record.cfg_otp_signup = ICP.get_str('kwtsms.otp_signup', 'False') == 'True'
             record.cfg_otp_password_reset = ICP.get_str('kwtsms.otp_password_reset', 'False') == 'True'
 
@@ -581,6 +598,12 @@ class KwtSmsGatewayConfig(models.Model):
         ICP = self.env['ir.config_parameter'].sudo()
         for record in self:
             ICP.set_str('kwtsms.otp_passwordless', 'True' if record.cfg_otp_passwordless else 'False')
+
+    def _inverse_cfg_otp_passwordless_internal(self):
+        ICP = self.env['ir.config_parameter'].sudo()
+        for record in self:
+            value = 'True' if record.cfg_otp_passwordless_internal else 'False'
+            ICP.set_str('kwtsms.otp_passwordless_internal', value)
 
     def _inverse_cfg_otp_signup(self):
         ICP = self.env['ir.config_parameter'].sudo()
@@ -785,8 +808,14 @@ class KwtSmsGatewayConfig(models.Model):
     # Actions: Login, Logout, Refresh, Test SMS
     # ═══════════════════════════════════════
 
+    def _check_gateway_admin(self):
+        """Only Settings administrators may change or use the stored API login."""
+        if not self.env.user.has_group('base.group_system'):
+            raise AccessError(_('Only administrators can manage the gateway login.'))
+
     def action_login(self):
         """Save credentials, verify connection, auto-select first sender ID."""
+        self._check_gateway_admin()
         self.ensure_one()
         self.action_login_verify()
 
@@ -809,6 +838,7 @@ class KwtSmsGatewayConfig(models.Model):
         Returns:
             dict: Notification action with success or error message.
         """
+        self._check_gateway_admin()
         self.ensure_one()
         ICP = self.env['ir.config_parameter'].sudo()
         username = ICP.get_str('kwtsms.api_username', '')
@@ -870,6 +900,7 @@ class KwtSmsGatewayConfig(models.Model):
 
     def action_logout(self):
         """Log out: clear credentials and reset gateway state."""
+        self._check_gateway_admin()
         ICP = self.env['ir.config_parameter'].sudo()
         ICP.set_str('kwtsms.api_username', '')
         ICP.set_str('kwtsms.api_password', '')
@@ -892,6 +923,7 @@ class KwtSmsGatewayConfig(models.Model):
 
     def action_refresh_dashboard(self):
         """Refresh dashboard data by re-verifying credentials and fetching latest data."""
+        self._check_gateway_admin()
         self.ensure_one()
         ICP = self.env['ir.config_parameter'].sudo()
         username = ICP.get_str('kwtsms.api_username', '')
@@ -1137,7 +1169,7 @@ class KwtSmsGatewayConfig(models.Model):
         for op in orderpoints:
             if op.product_id.qty_available < op.product_min_qty:
                 low_stock.append({
-                    'name': op.product_id.display_name,
+                    'name': clean_title(op.product_id.display_name),
                     'qty': op.product_id.qty_available,
                     'min': op.product_min_qty,
                 })

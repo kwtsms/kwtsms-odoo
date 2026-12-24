@@ -115,7 +115,7 @@
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                     <div class="mb-3">
                         <label for="phone" class="form-label">Login with Phone</label>
-                        <div class="input-group">
+                        <div class="input-group" dir="ltr">
                             <span class="input-group-text">+</span>
                             <input type="text" name="country_code"
                                    class="form-control" style="max-width: 80px;"
@@ -142,11 +142,6 @@
                             If this number is registered, a code has been sent.
                         </div>
                     </t>
-                    <t t-if="request.params.get('kwtsms_phone_error') == 'send_failed'">
-                        <div class="alert alert-danger mt-2" role="alert">
-                            Could not send code. Please try again.
-                        </div>
-                    </t>
                 </form>
             </t>
         </xpath>
@@ -162,7 +157,7 @@
                 <form id="kwtsms_reset_form" method="POST" action="/kwtsms/otp/reset-password"
                       class="mt-2 d-none">
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                    <div class="input-group mb-2">
+                    <div class="input-group mb-2" dir="ltr">
                         <span class="input-group-text">+</span>
                         <input type="text" name="country_code" class="form-control"
                                style="max-width: 80px;"
@@ -174,19 +169,9 @@
                         <button type="submit" class="btn btn-outline-secondary btn-sm">Send Reset Code</button>
                     </div>
                 </form>
-                <t t-if="request.params.get('kwtsms_reset_sent')">
-                    <div class="alert alert-info mt-2 small" role="alert">
-                        If this number is registered, a code has been sent.
-                    </div>
-                </t>
                 <t t-if="request.params.get('kwtsms_reset_error') == 'invalid_phone'">
                     <div class="alert alert-danger mt-2 small" role="alert">
                         Please enter a valid phone number.
-                    </div>
-                </t>
-                <t t-if="request.params.get('kwtsms_reset_error') == 'send_failed'">
-                    <div class="alert alert-danger mt-2 small" role="alert">
-                        Could not send code. Please try again.
                     </div>
                 </t>
                 <t t-if="request.params.get('kwtsms_reset_error') == 'expired'">
@@ -199,6 +184,35 @@
                         Password reset successful. Please log in.
                     </div>
                 </t>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Signup page: the mobile number the code goes to, plus the signup OTP messages -->
+    <template id="kwtsms_signup_phone" inherit_id="auth_signup.signup" name="kwtSMS Signup Phone">
+        <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
+            <t t-set="kwtsms_icp" t-value="request.env['ir.config_parameter'].sudo()"/>
+            <t t-if="kwtsms_icp.get_str('kwtsms.otp_signup', 'False') == 'True' and kwtsms_icp.get_str('kwtsms.enabled', 'False') == 'True'">
+                <t t-set="kwtsms_error" t-value="request.params.get('kwtsms_error')"/>
+                <div class="mb-3 field-kwtsms-phone">
+                    <label for="kwtsms_signup_phone" class="form-label">Mobile number</label>
+                    <input type="tel" name="phone" id="kwtsms_signup_phone" class="form-control"
+                           t-att-value="(request.session.get('kwtsms_otp_signup_data') or {}).get('phone')"
+                           required="required" inputmode="tel" autocomplete="tel"/>
+                    <div class="form-text">We send a verification code to this number by SMS.</div>
+                </div>
+                <div t-if="request.session.get('kwtsms_otp_verified_phone')" class="alert alert-success" role="status">
+                    Mobile number verified. Enter your password to finish signing up.
+                </div>
+                <div t-if="kwtsms_error" class="alert alert-danger" role="alert">
+                    <t t-if="kwtsms_error == 'no_phone'">Please enter your mobile number.</t>
+                    <t t-elif="kwtsms_error == 'invalid_phone'">Please enter a valid mobile number.</t>
+                    <t t-elif="kwtsms_error == 'rate_limit'">Please wait before requesting another code.</t>
+                    <t t-elif="kwtsms_error == 'send_failed'">Could not send code. Please try again.</t>
+                    <t t-elif="kwtsms_error == 'expired'">The verification has expired. Please sign up again.</t>
+                    <t t-elif="kwtsms_error == 'phone_mismatch'">The mobile number does not match the verified number. Please verify it again.</t>
+                    <t t-else="">Please try again.</t>
+                </div>
             </t>
         </xpath>
     </template>

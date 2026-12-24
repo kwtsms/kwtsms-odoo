@@ -400,6 +400,25 @@ class TestKwtSmsApi(TransactionCase):
         })
 
     @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.KwtSmsApi._api_call')
+    def test_failed_balance_refresh_waits_15_minutes(self, mock_api_call):
+        """A failed stale-balance refresh is not tried again for 15 minutes."""
+        import time as time_mod
+        mock_api_call.return_value = {'result': 'ERROR', 'code': 'ERR003', 'description': 'auth'}
+        config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
+        config.write({'balance_available': 5, 'last_verified': False})
+        ICP = self.env['ir.config_parameter'].sudo()
+        ICP.set_str('kwtsms.balance_sync_tried', '0')
+
+        api = self._get_api()
+        self.assertIsNone(api._preflight_checks())
+        self.assertIsNone(api._preflight_checks())
+        self.assertEqual(mock_api_call.call_count, 1)
+
+        ICP.set_str('kwtsms.balance_sync_tried', str(int(time_mod.time()) - 900))
+        self.assertIsNone(api._preflight_checks())
+        self.assertEqual(mock_api_call.call_count, 2)
+
+    @patch('odoo.addons.kwtsms_sms.tools.kwtsms_api.KwtSmsApi._api_call')
     def test_fetch_sender_ids(self, mock_api_call):
         """Test fetch_sender_ids sends correct payload."""
         mock_api_call.return_value = {
@@ -1123,3 +1142,20 @@ class TestResCompanySmsRouting(TransactionCase):
         from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
         result = self.company._get_sms_api_class()
         self.assertNotEqual(result, KwtSmsApi)
+
+
+@tagged('post_install', '-at_install')
+class TestBalanceAfterParsing(TransactionCase):
+    """Non-finite balance-after values must never be stored."""
+
+    def test_nan_and_inf_leave_balance_unchanged(self):
+        from odoo.addons.kwtsms_sms.tools.kwtsms_api import KwtSmsApi
+        config = self.env['kwtsms.gateway.config'].sudo()._get_or_create()
+        config.write({'balance_available': 42})
+        api = KwtSmsApi(self.env)
+        for bad in ('nan', 'inf', '-inf', '1e309', float('nan')):
+            with self.subTest(value=bad):
+                api._update_balance_from_response({'balance-after': bad})
+                self.assertEqual(config.balance_available, 42)
+        api._update_balance_from_response({'balance-after': '41.5'})
+        self.assertEqual(config.balance_available, 41.5)
