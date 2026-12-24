@@ -8,3 +8,4 @@ from . import test_e2e_edge_cases
 from . import test_admin_notifications
 from . import test_otp_models
 from . import test_otp_controller
+from . import test_sms_names

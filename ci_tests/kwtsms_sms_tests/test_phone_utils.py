@@ -9,6 +9,7 @@ from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.kwtsms_sms.tools.phone_utils import (
     normalize_phone,
+    prepare_phone,
     validate_phone,
     validate_phone_list,
     find_country_code,
@@ -557,6 +558,15 @@ class TestCleanMessage(TransactionCase):
         result = clean_message('<br><br><br>')
         self.assertEqual(result, '')
 
+    def test_other_scripts_kept(self):
+        """Arabic presentation forms, Chinese, Korean and wide punctuation are text, not emoji."""
+        text = '\ufefb\ufdf2 \u4f60\u597d \ud55c\uae00 \uff01'
+        self.assertEqual(clean_message(text), text)
+
+    def test_symbol_emoji_stripped(self):
+        """Emoji outside the main emoji blocks are stripped."""
+        self.assertEqual(clean_message('a\u2b50\u2600\u24c2\U0001f004b'), 'ab')
+
     # --- Emoji edge cases ---
 
     def test_compound_emoji_family(self):
@@ -668,3 +678,35 @@ class TestCountSmsParts(TransactionCase):
         self.assertEqual(chars, 0)
         self.assertEqual(pages, 0)
         self.assertFalse(is_unicode)
+
+
+@tagged('post_install', '-at_install')
+class TestPreparePhone(TransactionCase):
+    """A local number gets the default country code, even when it starts like another country's code."""
+
+    def assertPrepared(self, phone, expected, default_cc='965'):
+        self.assertEqual(prepare_phone(phone, default_cc), (expected, None), phone)
+
+    def test_local_kuwait_numbers(self):
+        for local in ('96500000', '98000000', '66000000', '90000000', '50000000'):
+            self.assertPrepared(local, '965' + local)
+
+    def test_full_international_forms(self):
+        self.assertPrepared('+965 50000000', '96550000000')
+        self.assertPrepared('0096550000000', '96550000000')
+
+    def test_plus_or_00_is_never_local(self):
+        for phone in ('+29800000', '0029800000', ' (+298) 00000', '\u0660\u0660\u0662\u0669\u0668\u0660\u0660\u0660\u0660\u0660'):
+            self.assertNotEqual(prepare_phone(phone, '965')[0], '96529800000', phone)
+
+    def test_arabic_digits(self):
+        self.assertPrepared('\u0669\u0668\u0660\u0660\u0660\u0660\u0660\u0660', '96598000000')
+
+    def test_local_saudi_number(self):
+        self.assertPrepared('0550000000', '966550000000', '966')
+
+    def test_refused(self):
+        for bad in (None, '', '12', 'a@b.c'):
+            number, error = prepare_phone(bad, '965')
+            self.assertIsNone(number, bad)
+            self.assertTrue(error, bad)
