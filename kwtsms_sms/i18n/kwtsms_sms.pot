@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:21+0000\n"
-"PO-Revision-Date: 2026-12-08 09:21+0000\n"
+"POT-Creation-Date: 2026-12-16 12:34+0000\n"
+"PO-Revision-Date: 2026-12-16 12:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -711,8 +711,7 @@ msgid "Contact"
 msgstr ""
 
 #. module: kwtsms_sms
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Could not send code. Please try again."
 msgstr ""
 
@@ -1015,7 +1014,6 @@ msgstr ""
 
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
-#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
 msgid "If this number is registered, a code has been sent."
 msgstr ""
 
@@ -1222,6 +1220,16 @@ msgid "Minimum 8 characters"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Mobile number verified. Enter your password to finish signing up."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_log__name
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_sms_template__name
@@ -1315,6 +1323,12 @@ msgstr ""
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_otp_verification_ar
 #: model:kwtsms.sms.template,name:kwtsms_sms.template_otp_verification_en
 msgid "OTP: Verification Code"
+msgstr ""
+
+#. module: kwtsms_sms
+#. odoo-python
+#: code:addons/kwtsms_sms/models/kwtsms_gateway.py:0
+msgid "Only administrators can manage the gateway login."
 msgstr ""
 
 #. module: kwtsms_sms
@@ -1432,6 +1446,16 @@ msgid "Passwordless Phone Login"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless_internal
+msgid "Passwordless Phone Login for Internal Users"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model:ir.model.fields,help:kwtsms_sms.field_kwtsms_gateway_config__cfg_otp_passwordless_internal
+msgid "Lets internal users and administrators sign in with their phone number and an SMS code, without a password. Off by default: phone login is for portal users only."
+msgstr ""
+
+#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
 msgid "Passwords do not match."
@@ -1519,6 +1543,11 @@ msgid "Please enter a phone number."
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter a valid mobile number."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_phone_option
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_login_reset_phone
 msgid "Please enter a valid phone number."
@@ -1537,8 +1566,19 @@ msgid "Please enter your API username and password first."
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please enter your mobile number."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "Please try again."
+msgstr ""
+
+#. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
 msgid "Please wait before requesting another code."
 msgstr ""
 
@@ -1972,6 +2012,18 @@ msgid "Test message"
 msgstr ""
 
 #. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid ""
+"The mobile number does not match the verified number. Please verify it "
+"again."
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "The verification has expired. Please sign up again."
+msgstr ""
+
+#. module: kwtsms_sms
 #: model:ir.model.fields,field_description:kwtsms_sms.field_kwtsms_gateway_config__sms_this_month
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_dashboard_form
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.view_kwtsms_sms_log_search
@@ -2109,6 +2161,11 @@ msgstr ""
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
 msgid "Verify Your Identity"
+msgstr ""
+
+#. module: kwtsms_sms
+#: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_signup_phone
+msgid "We send a verification code to this number by SMS."
 msgstr ""
 
 #. module: kwtsms_sms
