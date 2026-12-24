@@ -20,6 +20,10 @@ _logger = logging.getLogger(__name__)
 
 API_BASE_URL = 'https://www.kwtsms.com/API'
 API_TIMEOUT = 30
+# Limit in seconds while a shopper waits for the page (order, delivery, invoice messages)
+SHOPPER_TIMEOUT = 5
+# After a call without an answer, the next one for a shopper waits this many seconds
+SILENT_SECONDS = 60
 BATCH_SIZE = 200
 BATCH_DELAY = 0.5
 MAX_SMS_PAGES = 7
@@ -45,6 +49,8 @@ def _user_agent():
 
 
 _USER_AGENT = None
+# Time of the last call without an answer in this worker, 0 after an answer
+_silent_since = 0
 
 # Map kwtSMS error codes to Odoo SMS failure types
 KWTSMS_ERROR_MAP = {
@@ -78,8 +84,9 @@ FAILURE_TO_STATE = {
 class KwtSmsApi(SmsApiBase):
     """kwtSMS gateway API client for Odoo SMS framework."""
 
-    def __init__(self, env, account=None):
+    def __init__(self, env, account=None, shopper_waits=False):
         super().__init__(env, account=account)
+        self._shopper_waits = shopper_waits
         ICP = self.env['ir.config_parameter'].sudo()
         self._username = ICP.get_param('kwtsms.api_username', '')
         self._password = ICP.get_param('kwtsms.api_password', '')
@@ -121,6 +128,9 @@ class KwtSmsApi(SmsApiBase):
             # does not call the balance API on every send.
             now_ts = int(time.time())
             last_try = ICP.get_param('kwtsms.balance_sync_tried', '') or ''
+            # A shopper waits for one call only: the send updates the balance too.
+            if self._shopper_waits and balance > 0:
+                stale = False
             if stale and (not last_try.isdigit() or now_ts - int(last_try) >= 900):
                 ICP.set_param('kwtsms.balance_sync_tried', str(now_ts))
                 resp = self.check_balance()
@@ -570,6 +580,14 @@ class KwtSmsApi(SmsApiBase):
         Returns:
             dict: Parsed JSON response, or error dict on failure.
         """
+        global _silent_since
+        if self._shopper_waits and time.time() - _silent_since < SILENT_SECONDS:
+            return {
+                'result': 'ERROR',
+                'code': 'NOT_TRIED',
+                'description': 'Not sent: kwtSMS did not answer the call before.',
+            }
+
         url = f'{API_BASE_URL}/{endpoint}/'
         data = json.dumps(payload).encode('utf-8')
 
@@ -586,10 +604,12 @@ class KwtSmsApi(SmsApiBase):
         )
 
         try:
-            with urllib.request.urlopen(req, timeout=API_TIMEOUT) as resp:
+            with urllib.request.urlopen(req, timeout=SHOPPER_TIMEOUT if self._shopper_waits else API_TIMEOUT) as resp:
                 body = resp.read().decode('utf-8')
+                _silent_since = 0
                 return json.loads(body)
         except urllib.error.HTTPError as e:
+            _silent_since = 0
             _logger.error('kwtSMS API HTTP error %s for /%s/', e.code, endpoint)
             # Always try to read and return the gateway's own error message
             try:
@@ -609,8 +629,9 @@ class KwtSmsApi(SmsApiBase):
                 'code': 'HTTP_%s' % e.code,
                 'description': 'Gateway returned HTTP %s. Please try again.' % e.code,
             }
-        except urllib.error.URLError as e:
-            _logger.error('kwtSMS API connection error for /%s/: %s', endpoint, e.reason)
+        except (urllib.error.URLError, TimeoutError) as e:
+            _silent_since = time.time()
+            _logger.error('kwtSMS API connection error for /%s/: %s', endpoint, getattr(e, 'reason', e))
             return {
                 'result': 'ERROR',
                 'code': 'NETWORK_ERROR',
