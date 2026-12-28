@@ -1939,8 +1939,8 @@ msgstr "اليوم"
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
-msgid "Too many attempts. Try again in %d minutes."
-msgstr "محاولات كثيرة جداً. أعد المحاولة لاحقاً (المدة بالدقائق: %d)."
+msgid "Too many attempts. Try again in %s."
+msgstr "محاولات كثيرة جداً. أعد المحاولة بعد %s."
 
 #. module: kwtsms_sms
 #. odoo-python

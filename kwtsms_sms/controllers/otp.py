@@ -38,6 +38,17 @@ _PHONE_FLOW_PREFIX = {
 }
 
 
+def _minutes_text(minutes, lang):
+    """A number of minutes in words; the Arabic noun changes with the number."""
+    if not (lang or '').startswith('ar'):
+        return '1 minute' if minutes == 1 else '%d minutes' % minutes
+    if minutes == 1:
+        return 'دقيقة واحدة'
+    if minutes == 2:
+        return 'دقيقتين'
+    return ('%d دقائق' if 3 <= minutes % 100 <= 10 else '%d دقيقة') % minutes
+
+
 def _start_new_flow():
     """A new phone login, reset or signup drops whatever an earlier attempt left in the session."""
     for key in ('pre_uid', 'pre_login') + _FLOW_KEYS:
@@ -602,8 +613,8 @@ class KwtSmsOtpController(http.Controller):
                 )
                 return self._render_otp_page({
                     'error': _(
-                        'Too many attempts. Try again in %d minutes.'
-                    ) % config['lockout_minutes'],
+                        'Too many attempts. Try again in %s.'
+                    ) % _minutes_text(config['lockout_minutes'], request.env.lang),
                     'phone_masked': self._mask_phone(phone),
                 })
             else:
@@ -715,8 +726,8 @@ class KwtSmsOtpController(http.Controller):
                 )
                 return self._render_otp_page({
                     'error': _(
-                        'Too many attempts. Try again in %d minutes.'
-                    ) % config['lockout_minutes'],
+                        'Too many attempts. Try again in %s.'
+                    ) % _minutes_text(config['lockout_minutes'], request.env.lang),
                     'phone_masked': self._mask_phone(phone),
                 })
             else:
@@ -862,8 +873,8 @@ class KwtSmsOtpController(http.Controller):
                 )
                 return self._render_otp_page({
                     'error': _(
-                        'Too many attempts. Try again in %d minutes.'
-                    ) % config['lockout_minutes'],
+                        'Too many attempts. Try again in %s.'
+                    ) % _minutes_text(config['lockout_minutes'], request.env.lang),
                     'phone_masked': self._mask_phone(phone),
                 })
             else:
