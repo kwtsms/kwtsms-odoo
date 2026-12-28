@@ -1711,3 +1711,16 @@ class TestOtpUniformAnswers(TransactionCase):
             # the limit per IP address still counts every code
             self.config.update(ip_daily_limit=1)
             self.assertTrue(ctrl._check_rate_limits(phone, 'signup', self.config))
+
+
+@tagged('post_install', '-at_install')
+class TestMinutesText(TransactionCase):
+    """The Arabic noun changes with the number."""
+
+    def test_minutes_text(self):
+        from odoo.addons.kwtsms_sms.controllers.otp import _minutes_text
+        self.assertEqual([_minutes_text(n, 'en_US') for n in (1, 15)], ['1 minute', '15 minutes'])
+        self.assertEqual(
+            [_minutes_text(n, 'ar_001') for n in (1, 2, 5, 10, 15, 100, 105)],
+            ['دقيقة واحدة', 'دقيقتين', '5 دقائق', '10 دقائق', '15 دقيقة', '100 دقيقة', '105 دقائق'],
+        )
