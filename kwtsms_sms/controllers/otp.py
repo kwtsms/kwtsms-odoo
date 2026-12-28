@@ -3,6 +3,7 @@
 import json
 import logging
 import secrets
+import time
 from datetime import datetime, timedelta
 
 from odoo import http, fields, _
@@ -136,10 +137,42 @@ class KwtSmsOtpController(http.Controller):
         session.pop('kwtsms_otp_passwordless_phone', None)
         return True
 
+    def _take_lock(self, name, seconds=0):
+        """Lock ``name`` until this request ends. False when another request keeps it."""
+        deadline = time.monotonic() + seconds
+        while True:
+            request.env.cr.execute(
+                'SELECT pg_try_advisory_xact_lock(hashtextextended(%s, 0))',
+                ('kwtsms_otp:' + name,),
+            )
+            if request.env.cr.fetchone()[0]:
+                return True
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.05)
+
     def _check_rate_limits(self, phone, otp_type, config):
-        """Check rate limits. Returns error string or None if OK."""
-        Token = request.env['kwtsms.otp.token'].sudo()
+        """Check rate limits. Returns error string or None if OK.
+
+        Requests in the same moment pass one after the other: the locks are held until
+        this request has saved its code. A request cannot see what another one saved after
+        it began, so the limits are read again on a new cursor once the locks are taken.
+        """
         ip = self._get_ip()
+        Token = request.env['kwtsms.otp.token'].sudo()
+        error = self._limit_error(Token, phone, otp_type, config, ip)
+        if error:
+            return error
+        step = 'second' if otp_type in _SECOND_STEP_TYPES else 'first'
+        if not self._take_lock('%s:%s' % (step, phone)) or not self._take_lock('ip:%s' % ip, 5):
+            return _('Please wait before requesting another code.')
+        with request.env.registry.cursor() as cr:
+            return self._limit_error(
+                Token.with_env(Token.env(cr=cr)), phone, otp_type, config, ip,
+            )
+
+    def _limit_error(self, Token, phone, otp_type, config, ip):
+        """The limit this request breaks, as text, or None."""
 
         # Per-phone cooldown
         cooldown_cutoff = fields.Datetime.now() - timedelta(
