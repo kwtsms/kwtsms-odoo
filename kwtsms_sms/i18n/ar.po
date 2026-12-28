@@ -2142,7 +2142,7 @@ msgstr "kwtSMS: تحديث الكل"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
 msgid "s"
-msgstr ""
+msgstr "ث"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_large_order_en
