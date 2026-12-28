@@ -1724,3 +1724,11 @@ class TestMinutesText(TransactionCase):
             [_minutes_text(n, 'ar_001') for n in (1, 2, 5, 10, 15, 100, 105)],
             ['دقيقة واحدة', 'دقيقتين', '5 دقائق', '10 دقائق', '15 دقيقة', '100 دقيقة', '105 دقائق'],
         )
+
+    def test_lost_send_does_not_say_try_again(self):
+        import urllib.error
+        from odoo.addons.kwtsms_sms.tools import kwtsms_api
+        client = kwtsms_api.KwtSmsApi(self.env)
+        with patch.object(kwtsms_api.urllib.request, 'urlopen', side_effect=urllib.error.URLError('lost')):
+            self.assertIn('may have been sent', client._api_call('send', {})['description'])
+            self.assertNotIn('may have been sent', client._api_call('balance', {})['description'])

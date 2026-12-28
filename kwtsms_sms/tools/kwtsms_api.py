@@ -636,7 +636,11 @@ class KwtSmsApi(SmsApiBase):
             return {
                 'result': 'ERROR',
                 'code': 'NETWORK_ERROR',
-                'description': 'Connection error. Please try again.',
+                # a send may have gone out before the connection was lost
+                'description': (
+                    'No answer from kwtSMS. The SMS may have been sent. Check your kwtSMS account before you send it again.'
+                    if endpoint == 'send' else 'Connection error. Please try again.'
+                ),
             }
         except json.JSONDecodeError:
             _logger.error('kwtSMS API returned invalid JSON for /%s/', endpoint)
