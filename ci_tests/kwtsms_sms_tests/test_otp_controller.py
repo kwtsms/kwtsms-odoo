@@ -1731,3 +1731,11 @@ class TestMinutesText(TransactionCase):
         self.assertGreaterEqual(len(views), 5)
         for view in views:
             self.assertNotRegex(view.arch_db, 't-(esc|raw)=')
+
+    def test_lost_send_does_not_say_try_again(self):
+        import urllib.error
+        from odoo.addons.kwtsms_sms.tools import kwtsms_api
+        client = kwtsms_api.KwtSmsApi(self.env)
+        with patch.object(kwtsms_api.urllib.request, 'urlopen', side_effect=urllib.error.URLError('lost')):
+            self.assertIn('may have been sent', client._api_call('send', {})['description'])
+            self.assertNotIn('may have been sent', client._api_call('balance', {})['description'])
