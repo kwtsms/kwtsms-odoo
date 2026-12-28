@@ -715,6 +715,16 @@ class TestOtpRateLimitHardening(TransactionCase):
                 self._token(state)
                 self.assertTrue(self._check())
 
+    def test_request_in_the_same_moment_is_refused(self):
+        """While another request for this phone is not finished, no second code."""
+        with self.env.registry.cursor() as other:
+            other.execute(
+                'SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))',
+                ('kwtsms_otp:second:' + self.PHONE,),
+            )
+            self.assertEqual(self._check(), 'Please wait before requesting another code.')
+        self.assertFalse(self._check())
+
     def _backdate_tokens(self, seconds=120):
         """Move this phone's codes into the past, so the cooldown cannot hit them."""
         # create_date is set by the ORM; a same-second create_date can still match the cooldown
