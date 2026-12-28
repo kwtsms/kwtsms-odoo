@@ -638,7 +638,8 @@ class KwtSmsApi(SmsApiBase):
                 'code': 'NETWORK_ERROR',
                 # a send may have gone out before the connection was lost
                 'description': (
-                    'No answer from kwtSMS. The SMS may have been sent. Check your kwtSMS account before you send it again.'
+                    'No answer from kwtSMS. The SMS may have been sent. '
+                    'Check your kwtSMS account before you send it again.'
                     if endpoint == 'send' else 'Connection error. Please try again.'
                 ),
             }

@@ -44,7 +44,7 @@
                             <button type="submit" class="btn btn-link">Resend Code</button>
                         </form>
                     </t>
-                    <t t-else="">
+                    <t t-elif="cooldown_remaining">
                         <span class="text-muted">
                             Resend available in <span id="cooldown_timer" t-att-data-seconds="cooldown_remaining">
                                 <t t-out="cooldown_remaining"/>
