@@ -1724,3 +1724,10 @@ class TestMinutesText(TransactionCase):
             [_minutes_text(n, 'ar_001') for n in (1, 2, 5, 10, 15, 100, 105)],
             ['دقيقة واحدة', 'دقيقتين', '5 دقائق', '10 دقائق', '15 دقيقة', '100 دقيقة', '105 دقائق'],
         )
+
+    def test_pages_use_t_out(self):
+        """Odoo 20 ignores t-esc and t-raw: the text would stay empty."""
+        views = self.env['ir.ui.view'].search([('key', '=like', 'kwtsms_sms.%'), ('type', '=', 'qweb')])
+        self.assertGreaterEqual(len(views), 5)
+        for view in views:
+            self.assertNotRegex(view.arch_db, 't-(esc|raw)=')

@@ -17,7 +17,7 @@
                           t-on-input="this.onMessageInput"
                           placeholder="Test message"
                           style="max-width: 100%; min-height: 60px;"
-                          t-esc="this.state.message"/>
+                          t-out="this.state.message"/>
             </div>
             <div class="mt-2">
                 <button class="btn btn-primary"
@@ -37,7 +37,7 @@
                  role="alert">
                 <i t-if="this.state.resultType === 'success'" class="oi me-1" data-icon="check_circle"/>
                 <i t-if="this.state.resultType === 'danger'" class="oi me-1" data-icon="error"/>
-                <t t-esc="this.state.resultMessage"/>
+                <t t-out="this.state.resultMessage"/>
             </div>
         </div>
     </t>
