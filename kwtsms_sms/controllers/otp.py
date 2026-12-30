@@ -3,6 +3,7 @@
 import json
 import logging
 import secrets
+import time
 from datetime import datetime, timedelta
 
 from odoo import http, fields, _
@@ -34,6 +35,17 @@ _PHONE_FLOW_PREFIX = {
     'passwordless': 'kwtsms_otp_passwordless_',
     'password_reset': 'kwtsms_otp_reset_',
 }
+
+
+def _minutes_text(minutes, lang):
+    """A number of minutes in words; the Arabic noun changes with the number."""
+    if not (lang or '').startswith('ar'):
+        return '1 minute' if minutes == 1 else '%d minutes' % minutes
+    if minutes == 1:
+        return 'دقيقة واحدة'
+    if minutes == 2:
+        return 'دقيقتين'
+    return ('%d دقائق' if 3 <= minutes % 100 <= 10 else '%d دقيقة') % minutes
 
 
 def _start_new_flow():
@@ -136,10 +148,42 @@ class KwtSmsOtpController(http.Controller):
         session.pop('kwtsms_otp_passwordless_phone', None)
         return True
 
+    def _take_lock(self, name, seconds=0):
+        """Lock ``name`` until this request ends. False when another request keeps it."""
+        deadline = time.monotonic() + seconds
+        while True:
+            request.env.cr.execute(
+                'SELECT pg_try_advisory_xact_lock(hashtextextended(%s, 0))',
+                ('kwtsms_otp:' + name,),
+            )
+            if request.env.cr.fetchone()[0]:
+                return True
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.05)
+
     def _check_rate_limits(self, phone, otp_type, config):
-        """Check rate limits. Returns error string or None if OK."""
-        Token = request.env['kwtsms.otp.token'].sudo()
+        """Check rate limits. Returns error string or None if OK.
+
+        Requests in the same moment pass one after the other: the locks are held until
+        this request has saved its code. A request cannot see what another one saved after
+        it began, so the limits are read again on a new cursor once the locks are taken.
+        """
         ip = self._get_ip()
+        Token = request.env['kwtsms.otp.token'].sudo()
+        error = self._limit_error(Token, phone, otp_type, config, ip)
+        if error:
+            return error
+        step = 'second' if otp_type in _SECOND_STEP_TYPES else 'first'
+        if not self._take_lock('%s:%s' % (step, phone)) or not self._take_lock('ip:%s' % ip, 5):
+            return _('Please wait before requesting another code.')
+        with request.env.registry.cursor() as cr:
+            return self._limit_error(
+                Token.with_env(Token.env(cr=cr)), phone, otp_type, config, ip,
+            )
+
+    def _limit_error(self, Token, phone, otp_type, config, ip):
+        """The limit this request breaks, as text, or None."""
 
         # Per-phone cooldown
         cooldown_cutoff = fields.Datetime.now() - timedelta(
@@ -566,8 +610,8 @@ class KwtSmsOtpController(http.Controller):
                 )
                 return self._render_otp_page({
                     'error': _(
-                        'Too many attempts. Try again in %d minutes.'
-                    ) % config['lockout_minutes'],
+                        'Too many attempts. Try again in %s.'
+                    ) % _minutes_text(config['lockout_minutes'], request.env.lang),
                     'phone_masked': self._mask_phone(phone),
                 })
             else:
@@ -679,8 +723,8 @@ class KwtSmsOtpController(http.Controller):
                 )
                 return self._render_otp_page({
                     'error': _(
-                        'Too many attempts. Try again in %d minutes.'
-                    ) % config['lockout_minutes'],
+                        'Too many attempts. Try again in %s.'
+                    ) % _minutes_text(config['lockout_minutes'], request.env.lang),
                     'phone_masked': self._mask_phone(phone),
                 })
             else:
@@ -826,8 +870,8 @@ class KwtSmsOtpController(http.Controller):
                 )
                 return self._render_otp_page({
                     'error': _(
-                        'Too many attempts. Try again in %d minutes.'
-                    ) % config['lockout_minutes'],
+                        'Too many attempts. Try again in %s.'
+                    ) % _minutes_text(config['lockout_minutes'], request.env.lang),
                     'phone_masked': self._mask_phone(phone),
                 })
             else:
