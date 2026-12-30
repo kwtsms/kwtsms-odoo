@@ -716,6 +716,16 @@ class TestOtpRateLimitHardening(TransactionCase):
                 self._token(state)
                 self.assertTrue(self._check())
 
+    def test_request_in_the_same_moment_is_refused(self):
+        """While another request for this phone is not finished, no second code."""
+        with self.env.registry.cursor() as other:
+            other.execute(
+                'SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))',
+                ('kwtsms_otp:second:' + self.PHONE,),
+            )
+            self.assertEqual(self._check(), 'Please wait before requesting another code.')
+        self.assertFalse(self._check())
+
     def _backdate_tokens(self, seconds=120):
         """Move this phone's codes into the past, so the cooldown cannot hit them."""
         # create_date is set by the ORM; a same-second create_date can still match the cooldown
@@ -1701,3 +1711,24 @@ class TestOtpUniformAnswers(TransactionCase):
             # the limit per IP address still counts every code
             self.config.update(ip_daily_limit=1)
             self.assertTrue(ctrl._check_rate_limits(phone, 'signup', self.config))
+
+
+@tagged('post_install', '-at_install')
+class TestMinutesText(TransactionCase):
+    """The Arabic noun changes with the number."""
+
+    def test_minutes_text(self):
+        from odoo.addons.kwtsms_sms.controllers.otp import _minutes_text
+        self.assertEqual([_minutes_text(n, 'en_US') for n in (1, 15)], ['1 minute', '15 minutes'])
+        self.assertEqual(
+            [_minutes_text(n, 'ar_001') for n in (1, 2, 5, 10, 15, 100, 105)],
+            ['دقيقة واحدة', 'دقيقتين', '5 دقائق', '10 دقائق', '15 دقيقة', '100 دقيقة', '105 دقائق'],
+        )
+
+    def test_lost_send_does_not_say_try_again(self):
+        import urllib.error
+        from odoo.addons.kwtsms_sms.tools import kwtsms_api
+        client = kwtsms_api.KwtSmsApi(self.env)
+        with patch.object(kwtsms_api.urllib.request, 'urlopen', side_effect=urllib.error.URLError('lost')):
+            self.assertIn('may have been sent', client._api_call('send', {})['description'])
+            self.assertNotIn('may have been sent', client._api_call('balance', {})['description'])

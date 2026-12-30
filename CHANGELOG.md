@@ -8,6 +8,14 @@ with Odoo version prefix (e.g., 19.0.1.0.0).
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-30
+
+### Changed
+- The checkout waits at most 5 seconds for kwtSMS when the service does not answer.
+
+### Fixed
+- Bug fixes.
+
 ## [0.4.5] - 2026-12-24
 
 ### Added

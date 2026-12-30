@@ -2051,7 +2051,7 @@ msgstr ""
 #: code:addons/kwtsms_sms/controllers/otp.py:0
 #: code:addons/kwtsms_sms/controllers/otp.py:0
 #, python-format
-msgid "Too many attempts. Try again in %d minutes."
+msgid "Too many attempts. Try again in %s."
 msgstr ""
 
 #. module: kwtsms_sms
