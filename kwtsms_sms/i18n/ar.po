@@ -1913,8 +1913,8 @@ msgstr "اليوم"
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
-msgid "Too many attempts. Try again in %d minutes."
-msgstr "محاولات كثيرة جداً. أعد المحاولة لاحقاً (المدة بالدقائق: %d)."
+msgid "Too many attempts. Try again in %s."
+msgstr "محاولات كثيرة جداً. أعد المحاولة بعد %s."
 
 #. module: kwtsms_sms
 #. odoo-python
@@ -2142,7 +2142,7 @@ msgstr "kwtSMS: تحديث الكل"
 #. module: kwtsms_sms
 #: model_terms:ir.ui.view,arch_db:kwtsms_sms.kwtsms_otp_verify_template
 msgid "s"
-msgstr ""
+msgstr "ث"
 
 #. module: kwtsms_sms
 #: model:kwtsms.sms.template,body:kwtsms_sms.template_admin_large_order_en

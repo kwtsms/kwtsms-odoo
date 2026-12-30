@@ -1993,7 +1993,7 @@ msgstr ""
 #. module: kwtsms_sms
 #. odoo-python
 #: code:addons/kwtsms_sms/controllers/otp.py:0
-msgid "Too many attempts. Try again in %d minutes."
+msgid "Too many attempts. Try again in %s."
 msgstr ""
 
 #. module: kwtsms_sms
